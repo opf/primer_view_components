@@ -17,6 +17,12 @@ module Primer
         end
       end
 
+      def test_renders_filter_placeholder
+        render_inline(Primer::Alpha::SelectPanel.new(fetch_strategy: :local, filter_placeholder: "Search items"))
+
+        assert_selector("select-panel input[placeholder='Search items']")
+      end
+
       def test_does_not_render_a_filter_input
         render_inline(Primer::Alpha::SelectPanel.new(fetch_strategy: :local, show_filter: false))
 
