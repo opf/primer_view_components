@@ -2646,6 +2646,12 @@
         "description": "Whether or not to show the filter input."
       },
       {
+        "name": "filter_placeholder",
+        "type": "String",
+        "default": "`nil`",
+        "description": "Placeholder text to display in the filter input."
+      },
+      {
         "name": "open_on_load",
         "type": "Boolean",
         "default": "`false`",
