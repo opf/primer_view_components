@@ -35,7 +35,7 @@ module Primer
       def initialize(**system_arguments)
         @system_arguments = deny_tag_argument(**system_arguments)
         @system_arguments[:tag] = :nav
-        @system_arguments[:aria] = ARIA_LABEL
+        @system_arguments[:aria] = merge_aria({ aria: ARIA_LABEL }, @system_arguments)
         @system_arguments[:system_arguments_denylist] = ARGS_DENYLIST
       end
 
