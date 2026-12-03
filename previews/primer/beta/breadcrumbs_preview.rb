@@ -7,8 +7,11 @@ module Primer
       # @label Playground
       #
       # @param number_of_links [Integer] number
-      def playground(number_of_links: 2)
-        render(Primer::Beta::Breadcrumbs.new) do |component|
+      # @param aria_label [String] text
+      def playground(number_of_links: 2, aria_label: nil)
+        system_arguments = aria_label.present? ? { aria: { label: aria_label } } : {}
+
+        render(Primer::Beta::Breadcrumbs.new(**system_arguments)) do |component|
           Array.new(number_of_links&.to_i || 3) do |i|
             component.with_item(href: "##{i}") { "Breadcrumb Item #{i + 1}" }
           end
@@ -45,16 +48,6 @@ module Primer
           Array.new(number_of_links&.to_i || 3) do |i|
             component.with_item(href: "##{i}", target: "_blank") { "Breadcrumb Item #{i + 1}" }
           end
-        end
-      end
-
-      # @label With a custom aria-label
-      #
-      # @param aria_label [String] text
-      def with_custom_aria_label(aria_label: "Project hierarchy")
-        render(Primer::Beta::Breadcrumbs.new(aria: { label: aria_label })) do |component|
-          component.with_item(href: "#1") { "Breadcrumb Item 1" }
-          component.with_item(href: "#2") { "Breadcrumb Item 2" }
         end
       end
 
