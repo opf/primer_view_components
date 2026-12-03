@@ -4907,6 +4907,19 @@
         }
       },
       {
+        "preview_path": "primer/alpha/tree_view/loading_failure_custom_message",
+        "name": "loading_failure_custom_message",
+        "snapshot": "false",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
         "preview_path": "primer/alpha/tree_view/loading_spinner",
         "name": "loading_spinner",
         "snapshot": "interactive",

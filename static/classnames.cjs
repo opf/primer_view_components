@@ -404,6 +404,7 @@ module.exports = new Set([
   'ToggleSwitch-track',
   'TreeItemSkeletonTextStyles',
   'TreeViewFailureMessage',
+  'TreeViewFailureMessageButton',
   'TreeViewItem',
   'TreeViewItem-singleSelectCheckmark',
   'TreeViewItemCheckbox',
