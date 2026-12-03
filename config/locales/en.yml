@@ -46,6 +46,8 @@ en:
 
   tree_view:
     label_empty_sub_tree: "No items"
+    default_error_text: "Something went wrong"
+    default_retry_button_label: "Retry"
 
   keybinding_hint:
     then: "then"

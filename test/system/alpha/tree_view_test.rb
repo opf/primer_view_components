@@ -480,7 +480,6 @@ module Alpha
       activate_at_path("primer")
 
       assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Something went wrong"
-      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage .TreeViewFailureMessageButton", text: "Retry"
     end
 
     def test_loading_spinner_retry_after_failure
@@ -491,6 +490,19 @@ module Alpha
 
       remove_fail_param_from_fragment_src_for("primer")
       click_on("Retry")
+
+      assert_path("primer", "alpha")
+      refute_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage"
+    end
+
+    def test_loading_failure_custom_message_retry
+      visit_preview(:loading_failure_custom_message, text: "Could not load the folder", retry_button_label: "Try again")
+
+      activate_at_path("primer")
+      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Could not load the folder"
+
+      remove_fail_param_from_fragment_src_for("primer")
+      click_on("Try again")
 
       assert_path("primer", "alpha")
       refute_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage"
@@ -534,7 +546,6 @@ module Alpha
       activate_at_path("primer")
 
       assert_selector "#{selector_for("primer", "loader")} .TreeViewFailureMessage", text: "Something went wrong"
-      assert_selector "#{selector_for("primer", "loader")} .TreeViewFailureMessage .TreeViewFailureMessageButton", text: "Retry"
     end
 
     def test_loading_skeleton_retry_after_failure
