@@ -17,7 +17,11 @@ module Primer
         def initialize(text: DEFAULT_TEXT, retry_button_label: DEFAULT_RETRY_BUTTON_LABEL, **system_arguments)
           @text = text
           @retry_button_label = retry_button_label
-          @retry_button_arguments = system_arguments.delete(:retry_button_arguments)
+          @retry_button_arguments = system_arguments.delete(:retry_button_arguments) || {}
+          @retry_button_arguments[:classes] = class_names(
+            @retry_button_arguments[:classes],
+            "TreeViewFailureMessageButton"
+          )
           @system_arguments = deny_tag_argument(**system_arguments)
           @system_arguments[:tag] = :div
           @system_arguments[:classes] = class_names(

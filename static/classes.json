@@ -833,6 +833,9 @@
   "TreeViewFailureMessage": [
     "Primer::Alpha::TreeView"
   ],
+  "TreeViewFailureMessageButton": [
+    "Primer::Alpha::TreeView"
+  ],
   "TreeViewRootUlStyles": [
     "Primer::Alpha::TreeView"
   ],

@@ -480,6 +480,7 @@ module Alpha
       activate_at_path("primer")
 
       assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Something went wrong"
+      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage .TreeViewFailureMessageButton", text: "Retry"
     end
 
     def test_loading_spinner_retry_after_failure
@@ -533,6 +534,7 @@ module Alpha
       activate_at_path("primer")
 
       assert_selector "#{selector_for("primer", "loader")} .TreeViewFailureMessage", text: "Something went wrong"
+      assert_selector "#{selector_for("primer", "loader")} .TreeViewFailureMessage .TreeViewFailureMessageButton", text: "Retry"
     end
 
     def test_loading_skeleton_retry_after_failure

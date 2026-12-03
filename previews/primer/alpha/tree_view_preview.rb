@@ -89,6 +89,17 @@ module Primer
       def loading_failure
       end
 
+      # @label Loading failure with custom message
+      #
+      # @param text [String] text
+      # @param retry_button_label [String] text
+      def loading_failure_custom_message(text: "Could not load the folder contents", retry_button_label: "Try again")
+        render_with_template(
+          template: "primer/alpha/tree_view_preview/loading_failure",
+          locals: { text: text, retry_button_label: retry_button_label }
+        )
+      end
+
       # @label Loading spinner
       #
       # @snapshot interactive
