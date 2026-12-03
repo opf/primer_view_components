@@ -116,6 +116,15 @@ module Primer
         refute_text :all, "Something went wrong"
       end
 
+      def test_loading_failure_custom_retry_button_label_only
+        render_preview(:loading_failure_custom_message, params: { text: "", retry_button_label: "Try again" })
+
+        assert_selector("[data-target='tree-view-sub-tree-node.loadingFailureMessage']", visible: :hidden) do |node|
+          node.assert_selector(".TreeViewFailureMessage", text: "Something went wrong", visible: :hidden)
+          node.assert_selector("button.TreeViewFailureMessageButton", text: "Try again", visible: :hidden)
+        end
+      end
+
       def test_leaf_leading_action
         render_preview(:leaf_node_playground, params: { leading_action_icon: :grabber })
 
