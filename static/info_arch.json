@@ -13958,6 +13958,19 @@
         }
       },
       {
+        "preview_path": "primer/beta/breadcrumbs/with_custom_aria_label",
+        "name": "with_custom_aria_label",
+        "snapshot": "false",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
         "preview_path": "primer/beta/breadcrumbs/with_long_items",
         "name": "with_long_items",
         "snapshot": "true",

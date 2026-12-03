@@ -48,6 +48,16 @@ module Primer
         end
       end
 
+      # @label With a custom aria-label
+      #
+      # @param aria_label [String] text
+      def with_custom_aria_label(aria_label: "Project hierarchy")
+        render(Primer::Beta::Breadcrumbs.new(aria: { label: aria_label })) do |component|
+          component.with_item(href: "#1") { "Breadcrumb Item 1" }
+          component.with_item(href: "#2") { "Breadcrumb Item 2" }
+        end
+      end
+
       # @label With long items (no truncation)
       # @snapshot
       def with_long_items
