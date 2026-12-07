@@ -5,7 +5,7 @@ module Primer
   module ViewComponents
     module VERSION
       MAJOR = 0
-      MINOR = 97
+      MINOR = 98
       PATCH = 0
 
       STRING = [MAJOR, MINOR, PATCH].join(".")

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.98.0
+
+### Minor Changes
+
+- [#562](https://github.com/opf/primer_view_components/pull/562) [`811d881`](https://github.com/opf/primer_view_components/commit/811d881d6263af0ac40567d7bfb5ac7ffe1ed7a4) Thanks [@planktonic](https://github.com/planktonic)! - Allow overriding the `aria-label` of `Primer::Beta::Breadcrumbs`, for example `aria: { label: "Project path" }`, so that several breadcrumbs on one page can have distinct accessible names. Without an override, the label stays "Breadcrumb".
+
+### Patch Changes
+
+- [#562](https://github.com/opf/primer_view_components/pull/562) [`811d881`](https://github.com/opf/primer_view_components/commit/811d881d6263af0ac40567d7bfb5ac7ffe1ed7a4) Thanks [@planktonic](https://github.com/planktonic)! - Align the Retry button of `Primer::Alpha::TreeView::LoadingFailureMessage` with the failure text using CSS instead of an inline style and a spacer element. The button now has a `TreeViewFailureMessageButton` class, merged with any `classes` passed in `retry_button_arguments`.
+
 ## 0.97.0
 
 ### Minor Changes
