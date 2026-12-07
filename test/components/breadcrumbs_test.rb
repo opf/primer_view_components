@@ -39,6 +39,26 @@ class PrimerBreadcrumbsTest < Minitest::Test
     assert_selector("nav[aria-label='Breadcrumb'] .breadcrumb-item", text: "Home")
   end
 
+  def test_renders_custom_aria_label
+    render_inline(Primer::Beta::Breadcrumbs.new(aria: { label: "Project hierarchy" })) do |component|
+      component.with_item(href: "/") { "Home" }
+    end
+
+    assert_selector("nav[aria-label='Project hierarchy']")
+    refute_selector("nav[aria-label='Breadcrumb']")
+  end
+
+  # This is testing an issue when we were directly assigning the aria attribute in the component,
+  # where the aria-label attribute could be rendered twice. We now use merge_aria(), which fixes the issue.
+  def test_renders_custom_flat_aria_label_only_once
+    render_inline(Primer::Beta::Breadcrumbs.new("aria-label": "Project hierarchy")) do |component|
+      component.with_item(href: "/") { "Home" }
+    end
+
+    assert_selector("nav[aria-label='Project hierarchy']")
+    assert_equal 1, rendered_content.scan("aria-label=").size
+  end
+
   def test_renders_multiple_items
     render_inline(Primer::Beta::Breadcrumbs.new) do |component|
       component.with_item(href: "/") { "Home" }

@@ -89,7 +89,7 @@ module Primer
 
         assert_selector("tree-view-include-fragment", visible: :hidden) do |node|
           node.assert_selector("[data-target='tree-view-sub-tree-node.loadingIndicator'] svg", visible: :hidden)
-          node.assert_selector("button[data-target='tree-view-sub-tree-node.retryButton']", visible: :hidden)
+          node.assert_selector("button.TreeViewFailureMessageButton[data-target='tree-view-sub-tree-node.retryButton']", visible: :hidden)
         end
       end
 
@@ -99,6 +99,29 @@ module Primer
         assert_selector("tree-view-include-fragment", visible: :hidden) do |node|
           node.assert_selector("[data-target='tree-view-sub-tree-node.loadingIndicator'] .TreeViewItemSkeleton", visible: :hidden)
           node.assert_selector("button[data-target='tree-view-sub-tree-node.retryButton']", visible: :hidden)
+        end
+      end
+
+      def test_loading_failure_custom_message
+        render_preview(:loading_failure_custom_message, params: { text: "Could not load the folder", retry_button_label: "Try again" })
+
+        assert_selector("[data-target='tree-view-sub-tree-node.loadingFailureMessage']", visible: :hidden) do |node|
+          node.assert_selector(".TreeViewFailureMessage", text: "Could not load the folder", visible: :hidden)
+          node.assert_selector(
+            "button.TreeViewFailureMessageButton[data-target='tree-view-sub-tree-node.retryButton']",
+            text: "Try again",
+            visible: :hidden
+          )
+        end
+        refute_text :all, "Something went wrong"
+      end
+
+      def test_loading_failure_custom_retry_button_label_only
+        render_preview(:loading_failure_custom_message, params: { text: "", retry_button_label: "Try again" })
+
+        assert_selector("[data-target='tree-view-sub-tree-node.loadingFailureMessage']", visible: :hidden) do |node|
+          node.assert_selector(".TreeViewFailureMessage", text: "Something went wrong", visible: :hidden)
+          node.assert_selector("button.TreeViewFailureMessageButton", text: "Try again", visible: :hidden)
         end
       end
 

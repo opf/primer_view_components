@@ -7,8 +7,11 @@ module Primer
       # @label Playground
       #
       # @param number_of_links [Integer] number
-      def playground(number_of_links: 2)
-        render(Primer::Beta::Breadcrumbs.new) do |component|
+      # @param aria_label [String] text
+      def playground(number_of_links: 2, aria_label: nil)
+        system_arguments = aria_label.present? ? { aria: { label: aria_label } } : {}
+
+        render(Primer::Beta::Breadcrumbs.new(**system_arguments)) do |component|
           Array.new(number_of_links&.to_i || 3) do |i|
             component.with_item(href: "##{i}") { "Breadcrumb Item #{i + 1}" }
           end

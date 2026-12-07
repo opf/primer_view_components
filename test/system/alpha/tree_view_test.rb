@@ -495,6 +495,19 @@ module Alpha
       refute_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage"
     end
 
+    def test_loading_failure_custom_message_retry
+      visit_preview(:loading_failure_custom_message, text: "Could not load the folder", retry_button_label: "Try again")
+
+      activate_at_path("primer")
+      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Could not load the folder"
+
+      remove_fail_param_from_fragment_src_for("primer")
+      click_on("Try again")
+
+      assert_path("primer", "alpha")
+      refute_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage"
+    end
+
     def test_empty_after_loading_spinner
       visit_preview(:loading_spinner, simulate_empty: true)
 
