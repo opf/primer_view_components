@@ -307,21 +307,134 @@
     color: var(--fgColor-muted);
     pointer-events: none;
 
-    &:has( .FormControl-input-trailingVisualText) {
-      max-width: 25%;
-      padding-left: var(--base-size-8);
-    }
-
-    &:has( .FormControl-input-trailingVisualLabel) {
-      max-width: 25%;
-      padding-left: var(--base-size-8);
-    }
-
     & .FormControl-input-trailingVisualLabel {
       overflow: hidden;
       text-overflow: ellipsis;
     }
   }
+
+  /* Text and label trailing visuals are sized to their content. The wrapper draws the field chrome
+  ** (border, background, focus ring) and the input fills whatever space the visual leaves. */
+  &.FormControl-input-wrap--trailingVisual:has(
+      .FormControl-input-trailingVisualText,
+      .FormControl-input-trailingVisualLabel
+    ) {
+    display: flex;
+    box-sizing: border-box;
+    height: var(--control-medium-size);
+    color: var(--fgColor-default);
+    background-color: var(--bgColor-default);
+    border: var(--borderWidth-thin) solid var(--control-borderColor-rest, var(--color-border-default));
+    border-radius: var(--borderRadius-medium);
+    box-shadow: var(--shadow-inset);
+    transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+    transition-property: color, background-color, box-shadow, border-color;
+    align-items: center;
+
+    /* the wrapper has a border now, the absolutely positioned leading visual is relative to the padding box */
+    & .FormControl-input-leadingVisualWrap {
+      margin: calc(-1 * var(--borderWidth-thin)) 0 0 calc(-1 * var(--borderWidth-thin));
+    }
+
+    & auto-check {
+      display: flex;
+      min-width: 0;
+      flex: 1 1 auto;
+      align-self: stretch;
+    }
+
+    & .FormControl-input {
+      width: auto;
+      min-width: 0;
+      height: auto;
+      padding-inline-end: 0;
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      flex: 1 1 auto;
+      align-self: stretch;
+
+      &:focus,
+      &:focus-visible {
+        border-color: transparent;
+        box-shadow: none;
+      }
+    }
+
+    & .FormControl-input-trailingVisualWrap {
+      position: static;
+      min-width: 0;
+      max-width: 50%;
+      padding-inline: var(--base-size-8) calc(var(--base-size-8) - var(--borderWidth-thin));
+      flex: 0 0 auto;
+    }
+
+    &.FormControl-input-wrap--small {
+      height: var(--control-small-size);
+
+      & .FormControl-input-trailingVisualWrap {
+        padding-inline-end: calc(var(--control-medium-paddingInline-condensed) - var(--base-size-2) - var(--borderWidth-thin));
+      }
+    }
+
+    &.FormControl-input-wrap--large {
+      height: var(--control-large-size);
+
+      & .FormControl-input-trailingVisualWrap {
+        padding-inline-end: calc(var(--control-medium-paddingInline-normal) - var(--borderWidth-thin));
+      }
+    }
+
+    &:has(.FormControl-input[readonly]) {
+      background-color: var(--control-bgColor-disabled);
+    }
+
+    &:has(.FormControl-inset) {
+      background-color: var(--bgColor-muted);
+
+      &:has(.FormControl-input:focus-visible) {
+        background-color: var(--bgColor-default);
+      }
+    }
+
+    &:has(.FormControl-error) {
+      border-color: var(--control-borderColor-danger);
+    }
+
+    &:has(.FormControl-success) {
+      border-color: var(--control-borderColor-success);
+    }
+
+    &:has(.FormControl-warning) {
+      border-color: var(--control-borderColor-warning);
+    }
+
+    &:not(:focus-within):has(.FormControl-input[invalid='true']) {
+      border-color: var(--control-borderColor-danger);
+    }
+
+    &:not(:focus-within):has(.FormControl-input[invalid='false']) {
+      border-color: var(--control-borderColor-success);
+    }
+
+    &:has(.FormControl-input:focus-visible) {
+      @mixin focusBoxShadowInset;
+    }
+
+    &:has(.FormControl-input[disabled]) {
+      color: var(--control-fgColor-disabled);
+      cursor: not-allowed;
+      background-color: var(--control-bgColor-disabled);
+      border-color: var(--control-borderColor-disabled);
+      box-shadow: none;
+
+      & .FormControl-input-trailingVisualWrap {
+        color: var(--control-fgColor-disabled);
+      }
+    }
+  }
+
   /* TODO: replace with new Button component */
   & .FormControl-input-trailingAction {
     position: absolute;
@@ -415,14 +528,6 @@
   &.FormControl-input-wrap--trailingVisual {
     & .FormControl-input {
       padding-inline-end: calc(var(--control-medium-paddingInline-condensed) + var(--base-size-16) + var(--control-medium-gap));
-    }
-
-    &:has(.FormControl-input-trailingVisualText) .FormControl-input {
-      padding-inline-end: 25%
-    }
-
-    &:has(.FormControl-input-trailingVisualLabel) .FormControl-input {
-      padding-inline-end: 25%
     }
   }
 
@@ -550,14 +655,6 @@
     &.FormControl-input-wrap--trailingVisual {
       & .FormControl-input {
         padding-inline-end: calc(var(--control-large-paddingInline-normal) + var(--base-size-16) + var(--control-large-gap));
-      }
-
-      &:has(.FormControl-input-trailingVisualText) .FormControl-input {
-        padding-inline-end: 25%
-      }
-
-      &:has(.FormControl-input-trailingVisualLabel) .FormControl-input {
-        padding-inline-end: 25%
       }
     }
 
