@@ -11,6 +11,7 @@ module Primer
       # @param simulate_failure toggle
       # @param simulate_no_results toggle
       # @param no_results_label text
+      # @param filter_placeholder text
       # @param dynamic_label toggle
       # @param dynamic_label_prefix text
       # @param dynamic_aria_label_prefix text
@@ -25,6 +26,7 @@ module Primer
         simulate_failure: false,
         simulate_no_results: false,
         no_results_label: "No results found",
+        filter_placeholder: nil,
         dynamic_label: false,
         dynamic_label_prefix: nil,
         dynamic_aria_label_prefix: nil,
@@ -42,6 +44,7 @@ module Primer
             simulate_failure: simulate_failure,
             simulate_no_results: simulate_no_results,
             no_results_label: no_results_label,
+            filter_placeholder: filter_placeholder,
             dynamic_label: dynamic_label,
             dynamic_label_prefix: dynamic_label_prefix,
             dynamic_aria_label_prefix: dynamic_aria_label_prefix,
