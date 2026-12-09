@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.98.1
+
+### Patch Changes
+
+- [#561](https://github.com/opf/primer_view_components/pull/561) [`d095bd8`](https://github.com/opf/primer_view_components/commit/d095bd895e43d0b4a717945369d1abb4b7a5230a) Thanks [@dombesz](https://github.com/dombesz)! - Add a `filter_placeholder` option to `Primer::Alpha::SelectPanel`, letting consumers set placeholder text on the filter input.
+
 ## 0.98.0
 
 ### Minor Changes
