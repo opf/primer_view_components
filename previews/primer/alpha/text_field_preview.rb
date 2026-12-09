@@ -26,6 +26,8 @@ module Primer
       # @param leading_visual_icon octicon
       # @param leading_spinner toggle
       # @param character_limit number
+      # @param trailing_visual_text text
+      # @param trailing_visual_label text
       # @param input_width [Symbol] select [auto, xsmall, small, medium, large, xlarge, xxlarge]
       def playground(
         name: "my-text-field",
@@ -48,6 +50,8 @@ module Primer
         leading_visual_icon: nil,
         leading_spinner: false,
         character_limit: nil,
+        trailing_visual_text: nil,
+        trailing_visual_label: nil,
         input_width: nil
       )
         system_arguments = {
@@ -78,6 +82,12 @@ module Primer
             icon: leading_visual_icon,
             size: :small
           }
+        end
+
+        if trailing_visual_text.present?
+          system_arguments[:trailing_visual] = { text: { text: trailing_visual_text } }
+        elsif trailing_visual_label.present?
+          system_arguments[:trailing_visual] = { label: { text: trailing_visual_label } }
         end
 
         # You're required to specify a leading visual if a leading spinner is requested
