@@ -111,10 +111,9 @@ export class NavListElement extends HTMLElement {
 
     if (this.itemIsExpanded(button) && e.key === 'Escape') {
       this.collapseItem(button)
+      /* eslint-disable-next-line no-restricted-syntax */
+      e.stopPropagation()
     }
-
-    /* eslint-disable-next-line no-restricted-syntax */
-    e.stopPropagation()
   }
 
   #findSelectedNavItemById(itemId: string): HTMLElement | null {
