@@ -150,12 +150,17 @@ function collapsedParent(node: Element, root: Element): Element | null {
 }
 
 function getFirstChildElement(element: HTMLElement): HTMLElement | undefined {
-  const firstChild = element.querySelector('[role=treeitem]')
+  // the node's sub-tree (`[role=group]`) is a sibling of the node's own content
+  // container, not a descendant of the treeitem element itself
+  const group = element.closest('li')?.querySelector(':scope > [role=group]')
+  const firstChild = group?.querySelector('[role=treeitem]')
   return firstChild instanceof HTMLElement ? firstChild : undefined
 }
 
 function getParentElement(element: HTMLElement): HTMLElement | undefined {
   const group = element.closest('[role=group]')
-  const parent = group?.closest('[role=treeitem]')
+  // the parent node's own treeitem is the first treeitem inside the parent's
+  // <li>, appearing before the group (sub-tree) itself in document order
+  const parent = group?.parentElement?.querySelector('[role=treeitem]')
   return parent instanceof HTMLElement ? parent : undefined
 }
