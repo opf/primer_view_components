@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.98.2
+
+### Patch Changes
+
+- [#567](https://github.com/opf/primer_view_components/pull/567) [`6d13cd5`](https://github.com/opf/primer_view_components/commit/6d13cd5f9cc3532694e5087ece2e2e4939a89731) Thanks [@HDinger](https://github.com/HDinger)! - Improve keyboard navigation within TreeView
+
 ## 0.98.1
 
 ### Patch Changes
