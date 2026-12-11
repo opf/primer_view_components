@@ -471,6 +471,33 @@ module Alpha
       assert_path_selected("src", "button.rb")
     end
 
+    def test_arrow_down_moves_past_a_collapsed_node_inside_a_modal_dialog
+      # regression test for #OP-18026
+      visit_preview(:in_modal_dialog)
+      click_button("Open")
+
+      keyboard.type(:tab)
+      assert_equal label_of(active_element), "Before"
+
+      keyboard.type(:down)
+      assert_equal label_of(active_element), "Collapsed parent"
+
+      keyboard.type(:down)
+      assert_equal label_of(active_element), "After"
+    end
+
+    def test_arrow_up_reaches_a_collapsed_node_inside_a_modal_dialog
+      # regression test for #OP-18026
+      visit_preview(:in_modal_dialog)
+      click_button("Open")
+
+      activate_at_path("After")
+      assert_equal label_of(active_element), "After"
+
+      keyboard.type(:up)
+      assert_equal label_of(active_element), "Collapsed parent"
+    end
+
     def test_sub_tree_node_links_navigate_on_enter
       visit_preview(:links)
 
