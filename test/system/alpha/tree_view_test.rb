@@ -363,6 +363,36 @@ module Alpha
       assert_equal label_of(active_element), "Level 4"
     end
 
+    def test_right_arrow_moves_focus_to_loading_indicator_while_sub_tree_is_loading
+      visit_preview(:loading_spinner)
+
+      keyboard.type(:tab, :enter)
+      assert_path("primer", "loader")
+
+      keyboard.type(:right)
+      assert_path_selected("primer", "loader")
+    end
+
+    def test_left_arrow_moves_focus_to_parent_from_loading_indicator_while_sub_tree_is_loading
+      visit_preview(:loading_spinner)
+
+      keyboard.type(:tab, :enter)
+      assert_path("primer", "loader")
+
+      keyboard.type(:right, :left)
+      assert_path_selected("primer")
+    end
+
+    def test_right_arrow_moves_focus_to_failure_message_after_loading_fails
+      visit_preview(:loading_spinner, simulate_failure: true)
+
+      keyboard.type(:tab, :enter)
+      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Something went wrong"
+
+      keyboard.type(:right)
+      assert_path_selected("primer", "failure_msg")
+    end
+
     def test_left_arrow_moves_focus_to_parent_when_focused_on_child_leaf_node
       visit_preview(:default, expanded: true)
 

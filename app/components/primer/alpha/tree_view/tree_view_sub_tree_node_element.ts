@@ -278,9 +278,23 @@ export class TreeViewSubTreeNodeElement extends HTMLElement {
         break
 
       // the request failed
-      case 'error':
+      case 'error': {
+        // the loading indicator is about to be hidden; if it's currently
+        // focused, the browser would otherwise drop focus entirely, so move
+        // it to the now-visible failure message instead
+        const activeElementIsLoader =
+          document.activeElement === this.loadingIndicator?.closest('[role=treeitem]') ||
+          (document.activeElement === this.subTree && this.#isIncludeFragment())
+
         this.loadingState = 'error'
+
+        if (activeElementIsLoader) {
+          const failureItem = this.loadingFailureMessage?.closest('[role=treeitem]') as HTMLElement | null
+          failureItem?.focus()
+        }
+
         break
+      }
 
       // request succeeded but element has not yet been replaced
       case 'include-fragment-replace':
