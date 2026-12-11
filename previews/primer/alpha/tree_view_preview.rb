@@ -227,6 +227,12 @@ module Primer
         render_with_template
       end
 
+      # @label In modal dialog
+      # @hidden
+      def in_modal_dialog
+        render_with_template
+      end
+
       private
 
       def populate(node, data, node_arguments)
