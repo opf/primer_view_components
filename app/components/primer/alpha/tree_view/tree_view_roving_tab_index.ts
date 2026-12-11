@@ -150,12 +150,26 @@ function collapsedParent(node: Element, root: Element): Element | null {
 }
 
 function getFirstChildElement(element: HTMLElement): HTMLElement | undefined {
-  const firstChild = element.querySelector('[role=treeitem]')
+  // the node's sub-tree (`[role=group]`) is normally a direct sibling of the
+  // node's own content container. While the sub-tree is still loading asynchronously, though, the
+  // group is nested one level deeper inside a `tree-view-include-fragment`
+  // wrapper (which is itself `role="treeitem"`), so search descendants of the
+  // enclosing <li> rather than requiring the group to be a direct child
+  const group = element.closest('li')?.querySelector('[role=group]')
+  // skip hidden children, eg. the loading indicator stays in the DOM
+  // (hidden) after a failed load, with the error message as its visible
+  // sibling taking its place
+  const firstChild = group?.querySelector('[role=treeitem]:not([hidden])')
   return firstChild instanceof HTMLElement ? firstChild : undefined
 }
 
 function getParentElement(element: HTMLElement): HTMLElement | undefined {
   const group = element.closest('[role=group]')
-  const parent = group?.closest('[role=treeitem]')
+  // the parent node's own treeitem is the first treeitem inside the parent's
+  // <li>, appearing before the group (sub-tree) itself in document order;
+  // `closest('li')` (rather than `parentElement`) is needed because, while
+  // loading asynchronously, the group sits one level deeper inside a
+  // `tree-view-include-fragment` wrapper
+  const parent = group?.closest('li')?.querySelector('[role=treeitem]')
   return parent instanceof HTMLElement ? parent : undefined
 }

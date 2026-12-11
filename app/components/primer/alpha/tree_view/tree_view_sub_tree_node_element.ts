@@ -278,9 +278,23 @@ export class TreeViewSubTreeNodeElement extends HTMLElement {
         break
 
       // the request failed
-      case 'error':
+      case 'error': {
+        // the loading indicator is about to be hidden; if it's currently
+        // focused, the browser would otherwise drop focus entirely, so move
+        // it to the now-visible failure message instead
+        const activeElementIsLoader =
+          document.activeElement === this.loadingIndicator?.closest('[role=treeitem]') ||
+          (document.activeElement === this.subTree && this.#isIncludeFragment())
+
         this.loadingState = 'error'
+
+        if (activeElementIsLoader) {
+          const failureItem = this.loadingFailureMessage?.closest('[role=treeitem]') as HTMLElement | null
+          failureItem?.focus()
+        }
+
         break
+      }
 
       // request succeeded but element has not yet been replaced
       case 'include-fragment-replace':
@@ -321,7 +335,7 @@ export class TreeViewSubTreeNodeElement extends HTMLElement {
 
   #handleKeyboardEvent(event: KeyboardEvent) {
     const node = (event.target as HTMLElement).closest('[role=treeitem]')
-    if (!node || this.treeView?.getNodeType(node) !== 'sub-tree') {
+    if (!node || node !== this.node || this.treeView?.getNodeType(node) !== 'sub-tree') {
       return
     }
 
@@ -348,15 +362,23 @@ export class TreeViewSubTreeNodeElement extends HTMLElement {
         break
 
       case 'ArrowRight':
-        // eslint-disable-next-line no-restricted-syntax
-        event.stopPropagation()
-        this.expand()
+        if (!this.expanded) {
+          // eslint-disable-next-line no-restricted-syntax
+          event.stopPropagation()
+          this.expand()
+        }
+        // if already expanded, let the event bubble so the roving tab index
+        // can move focus to the first child node
         break
 
       case 'ArrowLeft':
-        // eslint-disable-next-line no-restricted-syntax
-        event.stopPropagation()
-        this.collapse()
+        if (this.expanded) {
+          // eslint-disable-next-line no-restricted-syntax
+          event.stopPropagation()
+          this.collapse()
+        }
+        // if already collapsed, let the event bubble so the roving tab index
+        // can move focus to the parent node
         break
 
       case ' ':

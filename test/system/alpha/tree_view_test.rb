@@ -337,6 +337,108 @@ module Alpha
       refute_path("src", "button.rb")
     end
 
+    def test_right_arrow_moves_focus_to_first_child_when_already_expanded
+      visit_preview(:auto_expansion)
+
+      keyboard.type(:tab)
+      assert_equal label_of(active_element), "Level 1"
+
+      keyboard.type(:right)
+      assert_equal label_of(active_element), "Level 2"
+
+      keyboard.type(:right)
+      assert_equal label_of(active_element), "Level 3"
+
+      keyboard.type(:right)
+      assert_equal label_of(active_element), "Level 4"
+    end
+
+    def test_right_arrow_does_nothing_on_end_node
+      visit_preview(:auto_expansion)
+
+      keyboard.type(:tab, :right, :right, :right)
+      assert_equal label_of(active_element), "Level 4"
+
+      keyboard.type(:right)
+      assert_equal label_of(active_element), "Level 4"
+    end
+
+    def test_right_arrow_moves_focus_to_loading_indicator_while_sub_tree_is_loading
+      visit_preview(:loading_spinner)
+
+      keyboard.type(:tab, :enter)
+      assert_path("primer", "loader")
+
+      keyboard.type(:right)
+      assert_path_selected("primer", "loader")
+    end
+
+    def test_left_arrow_moves_focus_to_parent_from_loading_indicator_while_sub_tree_is_loading
+      visit_preview(:loading_spinner)
+
+      keyboard.type(:tab, :enter)
+      assert_path("primer", "loader")
+
+      keyboard.type(:right, :left)
+      assert_path_selected("primer")
+    end
+
+    def test_right_arrow_moves_focus_to_failure_message_after_loading_fails
+      visit_preview(:loading_spinner, simulate_failure: true)
+
+      keyboard.type(:tab, :enter)
+      assert_selector "#{selector_for("primer", "failure_msg")} .TreeViewFailureMessage", text: "Something went wrong"
+
+      keyboard.type(:right)
+      assert_path_selected("primer", "failure_msg")
+    end
+
+    def test_left_arrow_moves_focus_to_parent_when_focused_on_child_leaf_node
+      visit_preview(:default, expanded: true)
+
+      keyboard.type(:tab)
+      assert_equal label_of(active_element), "icon_button.rb"
+
+      keyboard.type(:left)
+      assert_equal label_of(active_element), "src"
+    end
+
+    def test_left_arrow_moves_focus_to_parent_when_focused_on_closed_child_sub_tree_node
+      visit_preview(:auto_expansion)
+
+      keyboard.type(:tab, :right, :right)
+      assert_equal label_of(active_element), "Level 3"
+
+      # close Level 3 without losing focus, then verify a second left arrow
+      # press moves focus to the parent instead of doing nothing
+      keyboard.type(:left)
+      assert_equal label_of(active_element), "Level 3"
+      refute_path("Level 1", "Level 2", "Level 3", "Level 4")
+
+      keyboard.type(:left)
+      assert_equal label_of(active_element), "Level 2"
+    end
+
+    def test_left_arrow_does_nothing_on_closed_root_node
+      visit_preview(:default)
+
+      keyboard.type(:tab)
+      assert_equal label_of(active_element), "src"
+
+      keyboard.type(:left)
+      assert_equal label_of(active_element), "src"
+    end
+
+    def test_left_arrow_does_nothing_on_root_leaf_node
+      visit_preview(:default)
+
+      keyboard.type(:tab, :down)
+      assert_equal label_of(active_element), "action_menu.rb"
+
+      keyboard.type(:left)
+      assert_equal label_of(active_element), "action_menu.rb"
+    end
+
     def test_arrow_down_selects_next_visible_node
       visit_preview(:default)
 
