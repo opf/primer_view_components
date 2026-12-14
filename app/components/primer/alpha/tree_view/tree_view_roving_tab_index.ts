@@ -70,7 +70,7 @@ function getNextFocusableElement(activeElement: HTMLElement, event: KeyboardEven
       return getParentElement(activeElement)
   }
 
-  // ArrowUp and ArrowDown behavior is the same regardless of element state
+  // ArrowUp, ArrowDown, Home and End behavior is the same regardless of element state
   switch (event.key) {
     case 'ArrowUp':
       // Focus previous visible element
@@ -79,6 +79,14 @@ function getNextFocusableElement(activeElement: HTMLElement, event: KeyboardEven
     case 'ArrowDown':
       // Focus next visible element
       return getVisibleElement(activeElement, 'next')
+
+    case 'Home':
+      // Focus first visible element
+      return getBoundaryVisibleElement(activeElement, 'first')
+
+    case 'End':
+      // Focus last visible element
+      return getBoundaryVisibleElement(activeElement, 'last')
 
     case 'Backspace':
       return getParentElement(activeElement)
@@ -100,15 +108,19 @@ export function getElementState(element: HTMLElement): 'open' | 'closed' | 'end'
   }
 }
 
+function createTreeItemWalker(root: Node): TreeWalker {
+  return document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, node => {
+    if (!(node instanceof HTMLElement)) return NodeFilter.FILTER_SKIP
+    return node.getAttribute('role') === 'treeitem' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+  })
+}
+
 function getVisibleElement(element: HTMLElement, direction: 'next' | 'previous'): HTMLElement | undefined {
   const root = element.closest('[role=tree]')
 
   if (!root) return
 
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, node => {
-    if (!(node instanceof HTMLElement)) return NodeFilter.FILTER_SKIP
-    return node.getAttribute('role') === 'treeitem' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
-  })
+  const walker = createTreeItemWalker(root)
 
   let current = walker.firstChild()
 
@@ -124,6 +136,40 @@ function getVisibleElement(element: HTMLElement, direction: 'next' | 'previous')
   }
 
   return next instanceof HTMLElement ? next : undefined
+}
+
+function getBoundaryVisibleElement(element: HTMLElement, boundary: 'first' | 'last'): HTMLElement | undefined {
+  const root = element.closest('[role=tree]')
+
+  if (!root) return
+
+  const walker = createTreeItemWalker(root)
+
+  if (boundary === 'first') {
+    let first = walker.firstChild()
+
+    // If first element is nested inside a collapsed subtree, continue iterating
+    while (first instanceof HTMLElement && collapsedParent(first, root)) {
+      first = walker.nextNode()
+    }
+
+    return first instanceof HTMLElement ? first : undefined
+  }
+
+  let last: Node | null = null
+  let current = walker.nextNode()
+
+  while (current) {
+    last = current
+    current = walker.nextNode()
+  }
+
+  // If last element is nested inside a collapsed subtree, continue iterating backwards
+  while (last instanceof HTMLElement && collapsedParent(last, root)) {
+    last = walker.previousNode()
+  }
+
+  return last instanceof HTMLElement ? last : undefined
 }
 
 function collapsedParent(node: Element, root: Element): Element | null {

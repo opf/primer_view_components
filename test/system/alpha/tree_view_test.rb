@@ -498,6 +498,30 @@ module Alpha
       assert_equal label_of(active_element), "Collapsed parent"
     end
 
+    def test_home_moves_focus_to_first_node_inside_a_modal_dialog
+      # regression test for #OP-18026
+      visit_preview(:in_modal_dialog)
+      click_button("Open")
+
+      activate_at_path("After")
+      assert_equal label_of(active_element), "After"
+
+      keyboard.type(:home)
+      assert_equal label_of(active_element), "Before"
+    end
+
+    def test_end_moves_focus_to_last_node_inside_a_modal_dialog
+      # regression test for #OP-18026
+      visit_preview(:in_modal_dialog)
+      click_button("Open")
+
+      keyboard.type(:tab)
+      assert_equal label_of(active_element), "Before"
+
+      keyboard.type(:end)
+      assert_equal label_of(active_element), "After"
+    end
+
     def test_sub_tree_node_links_navigate_on_enter
       visit_preview(:links)
 
