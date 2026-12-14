@@ -44,7 +44,7 @@ For past dates, the relative time component outputs different formats depending 
 | Past year       | localised                        | `on Nov 18, 2021` (US English), `on 18 Nov, 2021` (British English), `on 2021 Nov 18` (Korean) |
 
 <p>
-  <img width="960" alt="Relative time examples" src="https://github.com/primer/design/assets/912236/d1e21038-edb6-4897-8ae7-778fd377a3ae" />
+  <img width="960" alt="Relative time examples" src="/images/guidelines/d1e21038-edb6-4897-8ae7-778fd377a3ae.png" />
 </p>
 
 #### Future dates
@@ -62,11 +62,11 @@ Future dates also use different formats depending on the time difference. If the
 
 The relative dates can be used within a sentence, following the action that it's relative to, or as an independent elements when the content and the surrounding elements make it clear what the time is related to.
 
-<img alt="" src="https://github.com/primer/design/assets/912236/2f59aa2a-c8b0-4345-896c-a7feb74615c2" />
+<img alt="" src="/images/guidelines/2f59aa2a-c8b0-4345-896c-a7feb74615c2.png" />
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Use standalone relative dates on items where its title references the action.</p>
 
-<img alt="" src="https://user-images.githubusercontent.com/912236/208956687-503e9f34-2e95-46d1-9333-cd9cc7238ed3.png" />
+<img alt="" src="/images/guidelines/208956687-503e9f34-2e95-46d1-9333-cd9cc7238ed3.png" />
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Use standalone relative dates a timeline item where the section title references the action.</p>
 
@@ -74,21 +74,21 @@ The relative dates can be used within a sentence, following the action that it's
 
 The relative dates are used as plain text in most cases. However, they can be used to point to a list of historical changes, a timeline, or as an anchor link for nested information in a view. For example, a date could be used to link to a comment in a conversation thread.
 
-<img width="960" alt="A relative time as a link to a comment in a conversation." src="https://user-images.githubusercontent.com/912236/208957419-46174cce-00c1-4d18-8551-62c7a89c8148.png" />
+<img width="960" alt="A relative time as a link to a comment in a conversation." src="/images/guidelines/208957419-46174cce-00c1-4d18-8551-62c7a89c8148.png" />
 
 #### Responsive design and micro format
 
 Relative dates must remain readable and accessible in different screen sizes. We encourage to use long date formats (e.g. `2 months ago`) instead of the `micro` format (e.g. `2mo`) on mobile screens or narrow spaces, as it can be difficult for users to understand, it doesn't support browser translation, and causes issues with assistive technologies. For example, some screen readers, such as VoiceOver for mac, will read out `1m` as `1 meter`.
 
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="https://user-images.githubusercontent.com/912236/209098128-37111f46-3b53-4201-82d3-be5721effe5a.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use readable, long date formats, and adapt the layout to the available space.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="https://user-images.githubusercontent.com/912236/209098133-3452047c-4931-4460-bb3b-d4b9d9e51fb4.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use narrow date formats, specially if there's a prominent space available or the layout can be adapted to the screen size.</p> </div> </div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="/images/guidelines/209098128-37111f46-3b53-4201-82d3-be5721effe5a.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use readable, long date formats, and adapt the layout to the available space.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="/images/guidelines/209098133-3452047c-4931-4460-bb3b-d4b9d9e51fb4.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use narrow date formats, specially if there's a prominent space available or the layout can be adapted to the screen size.</p> </div> </div>
 
 ### Precise dates
 
 For dates that needs to represent a precise date and time which the user should be aware of, dates should be displayed in a precise format that includes the weekday, date, month and if appropriate the hours minutes and seconds. This will take the format of `weekday, MMM D, YYYY, HH:MM:SS [AP]M`. The placement of these items may be different depending on locale.
 
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="https://github.com/primer/design/assets/912236/151e9910-54a1-4f47-b6a3-f2ce084b9831" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates for future relevant dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="https://user-images.githubusercontent.com/912236/209115031-e493457c-f62b-454a-ab52-4ec62b17ce11.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for future specific dates.</p> </div> </div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="/images/guidelines/151e9910-54a1-4f47-b6a3-f2ce084b9831.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates for future relevant dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="/images/guidelines/209115031-e493457c-f62b-454a-ab52-4ec62b17ce11.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for future specific dates.</p> </div> </div>
 
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="https://user-images.githubusercontent.com/912236/209114717-1019f9f1-d0ae-4342-8ae3-849eda5dd835.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates when the user needs to know the exact time of past dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="https://user-images.githubusercontent.com/912236/209114722-6eedf092-49b2-4c61-8657-1a462710ebee.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for past specific dates.</p> </div> </div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <img src="/images/guidelines/209114717-1019f9f1-d0ae-4342-8ae3-849eda5dd835.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates when the user needs to know the exact time of past dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <img src="/images/guidelines/209114722-6eedf092-49b2-4c61-8657-1a462710ebee.png" role="presentation" /> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for past specific dates.</p> </div> </div>
 
 ### Elapsed or remaining dates
 
@@ -99,7 +99,7 @@ For dates which represent the start or (expected) end of a currently running tas
 | second    | Xy Xm Xd Xh Xm Xs | `4s`, `5m 32s`, `1d 4h 32s`           |
 | day       | Xy Xm Xd          | `2y 3m`, `2y 8m 5d`, `2m 2d`, `1y 4d` |
 
-  <img alt="" src="https://user-images.githubusercontent.com/912236/209115404-1100b345-da19-4d17-b42b-b78c2619cec9.png" />
+  <img alt="" src="/images/guidelines/209115404-1100b345-da19-4d17-b42b-b78c2619cec9.png" />
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Use elapsed dates to represent the duration of a single or multiple running tasks.</p>
 
