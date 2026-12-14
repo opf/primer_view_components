@@ -3210,6 +3210,127 @@ module Alpha
       assert_selector "li[data-item-id=hidden]"
     end
 
+    def hide_item_with_css(item_id)
+      page.execute_script(<<~JS, item_id)
+        document.querySelector(`li[data-item-id="${arguments[0]}"]`).style.display = 'none'
+      JS
+    end
+
+    def test_arrow_keys_skip_hidden_item
+      visit_preview(:single_select)
+
+      open_menu_via_keyboard
+      assert_focused_text "Fast forward"
+
+      arrow_down_to("Disabled")
+
+      # "Hidden" follows "Disabled", so wrapping must skip it
+      keyboard.type(:down)
+      assert_focused_text "Fast forward"
+
+      keyboard.type(:up)
+      assert_focused_text "Disabled"
+
+      keyboard.type(:end)
+      assert_focused_text "Disabled"
+    end
+
+    def test_arrow_keys_skip_item_hidden_with_css
+      visit_preview(:single_select)
+      hide_item_with_css("recursive")
+
+      open_menu_via_keyboard
+      assert_focused_text "Fast forward"
+
+      keyboard.type(:down)
+      assert_focused_text "Ours"
+
+      keyboard.type(:up)
+      assert_focused_text "Fast forward"
+    end
+
+    def test_opening_menu_focuses_first_item_shown_when_first_is_hidden_with_css
+      visit_preview(:single_select)
+      hide_item_with_css("fast_forward")
+
+      focus_on_invoker_button
+      activate_via_enter
+      assert_selector "anchored-position:popover-open"
+      assert_focused_text "Recursive"
+
+      keyboard.type(:down)
+      assert_focused_text "Ours"
+
+      keyboard.type(:home)
+      assert_focused_text "Recursive"
+    end
+
+    def test_loaded_menu_focuses_first_item_shown_when_first_is_hidden_with_css
+      visit_preview(:deferred_refresh)
+
+      # Matches the response's first item ("Copy link"), but not the loading
+      # spinner, which sits inside the <include-fragment>
+      page.execute_script(<<~JS)
+        const style = document.createElement('style')
+        style.textContent = 'action-menu .Overlay-body > action-list li:first-child { display: none }'
+        document.head.append(style)
+      JS
+
+      # Holds the response until the menu has opened and focused the spinner,
+      # so focus after the load is up to the load, not to the opening
+      set_menu_src(gate: "g")
+      focus_on_invoker_button
+      activate_via_enter
+      Primer::RequestGate.wait_until_started("g")
+      assert_spinner_focused
+      wait_for_frames
+
+      Primer::RequestGate.release("g")
+
+      assert_selector "action-menu ul li", text: "Quote reply"
+      refute_selector "action-menu ul li", text: "Copy link"
+      assert_focused_text "Quote reply"
+      assert_primary_menu_stays_open
+
+      keyboard.type(:down)
+      assert_focused_text "Reference in new issue"
+
+      keyboard.type(:home)
+      assert_focused_text "Quote reply"
+    end
+
+    def test_arrow_keys_skip_item_hidden_while_menu_is_open
+      visit_preview(:single_select)
+
+      open_menu_via_keyboard
+      assert_focused_text "Fast forward"
+
+      evaluate_multiline_script(<<~JS)
+        const menu = document.querySelector('action-menu')
+        menu.hideItem(menu.getItemById('recursive'))
+      JS
+      refute_selector "li[data-item-id=recursive]"
+
+      keyboard.type(:down)
+      assert_focused_text "Ours"
+    end
+
+    def test_arrow_keys_reach_item_shown_while_menu_is_open
+      visit_preview(:single_select)
+
+      open_menu_via_keyboard
+      assert_focused_text "Fast forward"
+
+      evaluate_multiline_script(<<~JS)
+        const menu = document.querySelector('action-menu')
+        menu.showItem(menu.getItemById('hidden'))
+      JS
+      assert_selector "li[data-item-id=hidden]"
+
+      keyboard.type(:up)
+      assert_focused_text "Hidden"
+    end
+
     def test_disable_item_via_js_api
       visit_preview(:single_select)
 
