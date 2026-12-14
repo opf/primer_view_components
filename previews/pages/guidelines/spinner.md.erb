@@ -19,7 +19,7 @@ A spinner is an indeterminate loading indicator, meaning it's best for cases whe
 
 A spinner may be shown on it's own or paired with a loading message. Spinners may be used as a placeholder for loading content, or just as an indicator that some action is being processed.
 
-More detailed guidance about designing for loading states can be found in our [loading guidelines](https://primer.style/product/ui-patterns/loading/).
+More detailed guidance about designing for loading states can be found in our [loading guidelines](../patterns/loading).
 
 <video controls muted loop src="/images/guidelines/50234598-852a-46fc-be07-72bb6f35691b.mp4" poster="" style="max-width:100%;width:456"></video>
 
@@ -33,7 +33,7 @@ The size of the spinner can be adjusted. The **medium** (default) variant works 
 
 ## Accessibility and usability expectations
 
-Use the `Spinner` component to provide a visible loading indicator for situations where an asynchronous API call or process may take a moderate amount of time (between 1 and 3 seconds) – see [Adapting to different wait times](https://primer.style/product/ui-patterns/loading/#adapting-to-different-wait-times).
+Use the `Spinner` component to provide a visible loading indicator for situations where an asynchronous API call or process may take a moderate amount of time (between 1 and 3 seconds) – see [Adapting to different wait times](../patterns/loading#adapting-to-different-wait-times).
 
 ## Built-in accessibility features
 
@@ -49,13 +49,13 @@ The spinner icon uses the default `currentColor` of its parent container. Unless
 
 Do not rely solely on the `Spinner` component as a loading indicator, as it currently isn't exposed to screen readers, and has no built-in announcement.
 
-Only use it as part of a fully realised solution (including `aria-live` notifications) for conveying loading/processing states. Refer to the [loading guidelines](https://primer.style/product/ui-patterns/loading/) for more details.
+Only use it as part of a fully realised solution (including `aria-live` notifications) for conveying loading/processing states. Refer to the [loading guidelines](../patterns/loading) for more details.
 
 ## How to test the component
 
 ### Integration tests
 
-- The component only provides a visual indicator, and passes color contrast. Additional solutions are required (such as the use of `aria-live` notifications in our [loading guidelines](https://primer.style/product/ui-patterns/loading/)) to convey the loading state for screen reader users.
+- The component only provides a visual indicator, and passes color contrast. Additional solutions are required (such as the use of `aria-live` notifications in our [loading guidelines](../patterns/loading)) to convey the loading state for screen reader users.
 
 - If you are using custom colors, verify that the spinner's "spinning" section meets the minimum color contrast requirement of `3:1` against the background it's presented on
 
@@ -65,4 +65,4 @@ Only use it as part of a fully realised solution (including `aria-live` notifica
 
 ## Related links
 
-- [Loading guidelines](https://primer.style/product/ui-patterns/loading/)
+- [Loading guidelines](../patterns/loading)
