@@ -1,0 +1,4 @@
+- text: My text field
+- textbox "My text field":
+  - /placeholder: "This is a long placeholder to test truncation. This is a long placeholder to test truncation. This is a long placeholder to test truncation. This is a long placeholder to test truncation. This is a long placeholder to test truncation. "
+- text: minute
