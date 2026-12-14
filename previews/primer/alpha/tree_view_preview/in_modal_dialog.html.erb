@@ -1,0 +1,15 @@
+<%= render(Primer::Alpha::Dialog.new(title: "Dialog")) do |dialog| %>
+  <% dialog.with_show_button { "Open" } %>
+  <% dialog.with_body do %>
+    <%= render(Primer::Alpha::TreeView.new) do |tree| %>
+      <% tree.with_leaf(label: "Before") %>
+
+      <% tree.with_sub_tree(label: "Collapsed parent") do |sub_tree| %>
+        <% sub_tree.with_leaf(label: "Hidden child 1") %>
+        <% sub_tree.with_leaf(label: "Hidden child 2") %>
+      <% end %>
+
+      <% tree.with_leaf(label: "After") %>
+    <% end %>
+  <% end %>
+<% end %>
