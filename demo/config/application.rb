@@ -82,6 +82,19 @@ module Demo
       }
       Lookbook.add_panel(:assets, "lookbook/panels/assets", asset_panel_config)
 
+      guidelines_pages_for = lambda do |data|
+        component_name = data.preview.preview_class_name.to_s.delete_suffix("Preview")
+        Lookbook.pages.select { |page| Array(page.data[:components]).include?(component_name) }
+      end
+
+      Lookbook.update_panel(:notes, {
+        partial: "lookbook/panels/notes",
+        disabled: lambda do |data|
+          guidelines_pages_for.call(data).none? && data.scenarios.none? { |scenario| scenario.notes.present? }
+        end,
+        locals: ->(data) { { guidelines_pages: guidelines_pages_for.call(data) } }
+      })
+
       config.lookbook.project_name = "Primer ViewComponents v#{Primer::ViewComponents::VERSION::STRING}"
       config.lookbook.preview_display_options = {
         theme: [
