@@ -73,6 +73,14 @@ export class PrimerTextFieldElement extends HTMLElement {
     this.inputElement.dispatchEvent(new Event('input', {bubbles: true, cancelable: false}))
   }
 
+  // Clicks on the wrapper that do not reach the input (e.g. a content-sized trailing text) still focus it.
+  // Clicks on the input itself are left to the browser, which keeps the segment focus of date/time inputs.
+  focusInput(event: MouseEvent): void {
+    if (event.target !== this.inputElement) {
+      this.inputElement.focus()
+    }
+  }
+
   clearError(): void {
     this.inputElement.removeAttribute('invalid')
     this.validationElement.hidden = true

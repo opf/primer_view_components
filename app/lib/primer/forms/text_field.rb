@@ -32,6 +32,7 @@ module Primer
           class: class_names(wrap_classes),
           hidden: @input.hidden?
         }
+        @field_wrap_arguments[:data] = { action: "click:primer-text-field#focusInput" } if @input.trailing_visual?
       end
 
       def auto_check_authenticity_token

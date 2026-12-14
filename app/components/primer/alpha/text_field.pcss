@@ -322,6 +322,7 @@
     display: flex;
     box-sizing: border-box;
     height: var(--control-medium-size);
+    cursor: text;
     color: var(--fgColor-default);
     background-color: var(--bgColor-default);
     border: var(--borderWidth-thin) solid var(--control-borderColor-rest, var(--color-border-default));
@@ -525,7 +526,10 @@
 	└──────────────────┴────────┘
   */
 
-  &.FormControl-input-wrap--trailingVisual {
+  /* text and label trailing visuals are in the flow (see above), only absolutely positioned visuals need reserved space */
+  &.FormControl-input-wrap--trailingVisual:not(
+      :has(.FormControl-input-trailingVisualText, .FormControl-input-trailingVisualLabel)
+    ) {
     & .FormControl-input {
       padding-inline-end: calc(var(--control-medium-paddingInline-condensed) + var(--base-size-16) + var(--control-medium-gap));
     }
@@ -652,7 +656,9 @@
       }
     }
 
-    &.FormControl-input-wrap--trailingVisual {
+    &.FormControl-input-wrap--trailingVisual:not(
+        :has(.FormControl-input-trailingVisualText, .FormControl-input-trailingVisualLabel)
+      ) {
       & .FormControl-input {
         padding-inline-end: calc(var(--control-large-paddingInline-normal) + var(--base-size-16) + var(--control-large-gap));
       }
