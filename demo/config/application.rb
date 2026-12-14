@@ -87,11 +87,9 @@ module Demo
         Lookbook.pages.select { |page| Array(page.data[:components]).include?(component_name) }
       end
 
-      Lookbook.update_panel(:notes, {
-        partial: "lookbook/panels/notes",
-        disabled: lambda do |data|
-          guidelines_pages_for.call(data).none? && data.scenarios.none? { |scenario| scenario.notes.present? }
-        end,
+      Lookbook.add_panel(:guidelines, "lookbook/panels/guidelines", {
+        label: "Guidelines",
+        disabled: ->(data) { guidelines_pages_for.call(data).none? },
         locals: ->(data) { { guidelines_pages: guidelines_pages_for.call(data) } }
       })
 
