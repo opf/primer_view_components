@@ -8,11 +8,15 @@ Lookbook has three folders of design documentation from Primer, next to the comp
 | Primitives | `previews/pages/primitives/` | Primer's design tokens: color, size and typography |
 | Patterns | `previews/pages/patterns/` | UI patterns such as saving, loading, navigation and forms |
 
-Images and videos for all three are in `demo/public/images/guidelines/`.
-
 ## Where the content comes from
 
-The pages were converted once from the [primer/design](https://github.com/primer/design) repository at commit [`87f799f`](https://github.com/primer/design/tree/87f799f202ec95df15c99f473c9c0c803da8e6b3/content), its last commit before GitHub archived it in July 2025. primer/design is © GitHub, Inc. under the MIT License. Each section's About page carries the attribution; keep it there.
+The pages were converted once from the [primer/design](https://github.com/primer/design) repository at commit [`87f799f`](https://github.com/primer/design/tree/87f799f202ec95df15c99f473c9c0c803da8e6b3/content), its last commit before GitHub archived it in July 2025.
+
+## Licenses
+
+* **Text** is © GitHub, Inc. under primer/design's [MIT License](https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE). Each section's About page carries the attribution; keep it there. This repository's [`LICENSE.txt`](../../LICENSE.txt) is the same MIT license with the same copyright holder.
+* **Inline SVG icons** are Octicons, which are part of the primer/design files and also MIT-licensed in [primer/octicons](https://github.com/primer/octicons/blob/main/LICENSE).
+* **Images and videos** aren't covered by any license. primer/design shows them from GitHub attachment uploads (`user-images.githubusercontent.com`, `github.com/user-attachments/…` and `github.com/primer/{design,primitives,react}/assets/…`), not from files in the repository, so the repository's MIT license doesn't apply to them. [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users) only allow public content to be used through GitHub itself. The pages therefore don't copy or embed them: each one is a link ("Image on GitHub", "Video on GitHub") to the original upload. Keep it that way, unless GitHub confirms a license that covers them.
 
 Some of primer.style isn't included:
 
@@ -26,7 +30,7 @@ The files in this repository are the only copy of the content: edit them directl
 
 The pages are Lookbook pages (Markdown with ERB, `.md.erb`). Lookbook picks up changes without a restart. A few things to keep in mind:
 
-* **Images and videos** must be served by the demo app: put the file in `demo/public/images/guidelines/` and reference it as `/images/guidelines/<file>`. Don't link to images on external servers. `demo/` isn't in the gemspec's `files`, so media aren't shipped in the gem.
+* **Images and videos:** don't add copies of Primer's images or videos, and don't embed them from GitHub; link to them, as the existing pages do. Your own images need a license that allows them to be shipped in this MIT-licensed gem, because `previews/` is in the gemspec's `files`.
 * **Links between pages** are relative (`button`, `../patterns/saving`), so they work wherever Lookbook is mounted. Pages that aren't included here link to [primer.style](https://primer.style).
 * **Live examples:** guideline pages start with `<%= embed ...Preview, :playground %>`, which renders the component's `playground` preview. Escape any literal `<%` in text as `<%%`.
 
@@ -47,7 +51,7 @@ When you add a component, add its class to the `components` list of the matching
 
 ## OpenProject's Lookbook
 
-OpenProject's Lookbook doesn't show these pages yet. It only loads pages from its own `lookbook/docs`, the Guidelines tab is part of the demo app rather than the gem, and the media aren't shipped in the gem. Showing them there would need OpenProject to add `previews/pages` from the gem to its `page_paths`, register the panel, and serve the media.
+OpenProject's Lookbook doesn't show these pages yet. It only loads pages from its own `lookbook/docs`, and the Guidelines tab is part of the demo app rather than the gem. Showing them there would need OpenProject to add `previews/pages` from the gem to its `page_paths` and register the panel; the pages themselves ship in the gem.
 
 ## Dependencies
 
