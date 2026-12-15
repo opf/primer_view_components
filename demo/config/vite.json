@@ -1,7 +1,10 @@
 {
   "all": {
     "sourceCodeDir": "app/javascript",
-    "watchAdditionalPaths": []
+    "watchAdditionalPaths": [
+      "../app/components/**/*.ts",
+      "../app/lib/**/*.ts"
+    ]
   },
   "development": {
     "autoBuild": true,
