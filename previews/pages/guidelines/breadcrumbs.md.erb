@@ -7,7 +7,7 @@ data:
 
 Breadcrumbs display the current page or context within the site, allowing them to navigate different levels of the hierarchy.
 
-**Rails:** `Primer::Beta::Breadcrumbs` &nbsp;·&nbsp; **Source:** [primer/design `content/components/breadcrumbs.mdx`](https://github.com/primer/design/blob/main/content/components/breadcrumbs.mdx)
+**Rails:** `Primer::Beta::Breadcrumbs`
 
 <%= embed Primer::Beta::BreadcrumbsPreview, :playground, panels: %i[source params] %>
 
@@ -91,3 +91,7 @@ In the current React implementation, you need to explicitly mark the last item a
 - The breadcrumb items have an appropriate structure, such as an `<ol>` ordered list
 - For the Rails implementation, the last item link is programmatically identified as a link to the current page using `aria-current="page"`
 - For the React implementation, if a breadcrumb item has been marked as `selected`, the last item link in the rendered output is programmatically identified as a link to the current page using `aria-current="page"`
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-05-09: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/breadcrumbs.mdx">primer/design <code>content/components/breadcrumbs.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/e61f4098810feb26ef58f6de20adad57e6d0584f"><code>e61f409</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>
