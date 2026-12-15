@@ -473,8 +473,7 @@ export class ActionMenuElement extends HTMLElement {
       if (isPrimaryMenu) this.#loader.sync(true)
 
       window.requestAnimationFrame(() => {
-        const firstItem = menu.querySelector(ActionMenuElement.menuItemSelectors.join(',')) as HTMLElement | null
-        firstItem?.focus()
+        this.#firstShownItemIn(menu)?.focus()
       })
     } else if (menu === this.overlay && !document.querySelector(':popover-open') && this.#focusLostTo(menu)) {
       // A light-dismissed menu (e.g. a click outside it) leaves focus on the body;
@@ -624,7 +623,7 @@ export class ActionMenuElement extends HTMLElement {
       return
     }
 
-    const firstItem = this.#firstItem
+    const firstItem = this.#firstShownItemIn(this)
 
     if (firstItem) {
       firstItem.focus()
@@ -747,8 +746,13 @@ export class ActionMenuElement extends HTMLElement {
     }
   }
 
-  get #firstItem(): HTMLElement | null {
-    return this.querySelector(ActionMenuElement.menuItemSelectors.join(','))
+  // Skips items hidden by other means than a hidden attribute on their <li>,
+  // eg. CSS or a hidden ancestor further up. focus() on those does nothing.
+  #firstShownItemIn(root: ParentNode): HTMLElement | null {
+    for (const item of root.querySelectorAll<HTMLElement>(ActionMenuElement.menuItemSelectors.join(','))) {
+      if (item.checkVisibility()) return item
+    }
+    return null
   }
 
   get items(): HTMLElement[] {
