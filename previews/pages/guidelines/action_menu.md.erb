@@ -40,45 +40,6 @@ Menus are a commonly used feature across multiple platforms, and both [Apple](ht
 
 ## Composition
 
-### Open
-
-Action menus can be opened through a [button](button), [icon button](icon_button) or by right clicking list items that have a custom context menu associated with them.
-
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/18661030/226486473-9cf0c64f-5ae6-40a5-bd0f-87d3ed34f90d.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a button to open a menu.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/18661030/226486474-08b75358-bfcb-483d-bba0-25947a71c8de.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don’t use a link to open a menu.</p> </div> </div>
-
-When using a button the menu can be opened by clicking or tapping it. When it's focused it can also be opened by hitting `return`, `space` or any `arrow` key.
-
-<a href="https://user-images.githubusercontent.com/18661030/226486479-52730f0f-cc41-41e0-a996-a974899cbc4e.png">Image on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Open by clicking the trigger button with a mouse</p>
-
-<a href="https://user-images.githubusercontent.com/18661030/226486480-4a807f86-b2b0-4d12-8a43-8cc95d36d995.png">Image on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Open by focusing the trigger button and hitting return, space, or any arrow key</p>
-
-### Close
-
-The menu will close when pressing the `esc` or `tab` key or when pressing `enter` when a item is focused.
-Additionally clicking outside the menu item or clicking on a item will close the menu as well.
-
-<a href="https://user-images.githubusercontent.com/18661030/226486482-fc457572-342d-42d3-9da6-fa87ef009cea.png">Image on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Close the menu by clicking on an item, clicking on the trigger, or clicking anywhere outside the menu.</p>
-
-<a href="https://user-images.githubusercontent.com/18661030/226486483-e3d658ea-4148-47d6-95ed-5ca90cc55b38.png">Image on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Close the menu by hitting enter on an item, esc or tab.</p>
-
-#### Single and multi select
-
-<a href="https://user-images.githubusercontent.com/18661030/226487362-b66daa5f-40b3-4f73-908c-19a74cabd435.mp4">Video on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Single select menu closes upon selection and may update the button label.</p>
-
-<a href="https://user-images.githubusercontent.com/18661030/226487367-680395c7-1859-40a0-bbfc-53f37a686662.mp4">Video on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Multi select menu closes upon selection and can be re-opened to select more options.</p>
-
 ### Avoid input controls
 
 The focus should always remain on menu items, and therefore the menu shouldn't include additional form elements like `button`, `input`, or `checkbox`.
@@ -139,6 +100,48 @@ Leave this space for submenu indicators.
 On smaller viewports, the menu should always be re-positioned to fit within the viewport. This could mean that a submenu overlaps it's parent menu.
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/980622/233361999-3b5ab994-152d-455e-b9bc-a9170a1951b1.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Reposition menus to stay within the viewport, especially on narrow viewports.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/980622/233361993-cf3e0b21-e584-4780-a0e1-42f03fc4d395.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't position menus off screen, especially on narrow viewports.</p> </div> </div>
+
+## Behavior
+
+### Open
+
+Action menus can be opened through a [button](button), [icon button](icon_button) or by right clicking list items that have a custom context menu associated with them.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/18661030/226486473-9cf0c64f-5ae6-40a5-bd0f-87d3ed34f90d.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a button to open a menu.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/18661030/226486474-08b75358-bfcb-483d-bba0-25947a71c8de.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don’t use a link to open a menu.</p> </div> </div>
+
+When using a button the menu can be opened by clicking or tapping it. When it's focused it can also be opened by hitting `return`, `space` or any `arrow` key.
+
+<a href="https://user-images.githubusercontent.com/18661030/226486479-52730f0f-cc41-41e0-a996-a974899cbc4e.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Open by clicking the trigger button with a mouse</p>
+
+<a href="https://user-images.githubusercontent.com/18661030/226486480-4a807f86-b2b0-4d12-8a43-8cc95d36d995.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Open by focusing the trigger button and hitting return, space, or any arrow key</p>
+
+### Close
+
+The menu will close when pressing the `esc` or `tab` key or when pressing `enter` when a item is focused.
+Additionally clicking outside the menu item or clicking on a item will close the menu as well.
+
+<a href="https://user-images.githubusercontent.com/18661030/226486482-fc457572-342d-42d3-9da6-fa87ef009cea.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Close the menu by clicking on an item, clicking on the trigger, or clicking anywhere outside the menu.</p>
+
+<a href="https://user-images.githubusercontent.com/18661030/226486483-e3d658ea-4148-47d6-95ed-5ca90cc55b38.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Close the menu by hitting enter on an item, esc or tab.</p>
+
+#### Single and multi select
+
+<a href="https://user-images.githubusercontent.com/18661030/226487362-b66daa5f-40b3-4f73-908c-19a74cabd435.mp4">Video on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Single select menu closes upon selection and may update the button label.</p>
+
+<a href="https://user-images.githubusercontent.com/18661030/226487367-680395c7-1859-40a0-bbfc-53f37a686662.mp4">Video on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Multi select menu closes upon selection and can be re-opened to select more options.</p>
+
 
 ## Options
 
