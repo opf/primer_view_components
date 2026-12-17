@@ -1,0 +1,100 @@
+---
+title: "Select"
+data:
+  components:
+    - Primer::Alpha::Select
+---
+
+Select is an input for selecting a single option from a menu.
+
+**Rails:** `Primer::Alpha::Select`
+
+<%= embed Primer::Alpha::SelectPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/2313998/226014184-d7b0bf58-1ea0-4ce7-b79a-f0bdacdb49de.png">Image on GitHub</a>
+
+## Usage
+
+Use select to allow users to pick a single option from a dropdown menu of predetermined options.
+
+### States
+
+<a href="https://user-images.githubusercontent.com/2313998/226014188-07ffaaaf-e5a8-4e63-930f-86f95f83c018.png">Image on GitHub</a>
+
+**Focused:** The input has been navigated to and is ready to accept input.
+
+**Disabled:** The input cannot accept input or become focused.
+
+**Invalid:** The value failed validation.
+
+**Valid:** The value passed validation.
+
+For more information about the "valid" and "invalid" states, see the [validation section](../patterns/forms#validation) of the form design pattern guidelines.
+
+### Best practices
+
+- Use a select input for longer lists of options. If there are 6 or fewer options and you don't need to conserve vertical space, consider using a [radio group](radio_group) instead.
+- Provide a default selected option when possible
+- Order the menu options in a logical order to make it easier for users to find the option they're looking for. Default to alphabetical order.
+
+## Anatomy
+
+<a href="https://user-images.githubusercontent.com/2313998/226014190-e6c9f284-c3b7-4037-8967-3d2fe075a509.png">Image on GitHub</a>
+
+**Label (required):** A short title that labels the group of options and helps users understand the relationship between the options in the group
+
+**Required indicator:** Indicates that a selection is required
+
+**Input (required):** Displays the selected value and is used to toggle the dropdown menu
+
+**Caption:** May be used to provide additional context about the options when the label alone is not sufficient. Caption text should be as short as possible. Caption text may be displayed at the same time as a validation message, or it may be hidden if it only provides redundant information.
+
+**Validation message:** A single validation message may be displayed to provide helpful information for a user to complete their task. It is most commonly used to explain why a value is invalid so they can correct it and submit the form.
+
+## Options
+
+### Sizes
+
+<a href="https://user-images.githubusercontent.com/2313998/226014192-ccc2b121-2d94-4f1e-a3fe-2eab07369744.png">Image on GitHub</a>
+
+A text input can be made smaller or larger depending on the context it's being used in.
+
+You could make an input smaller if it is being used in a tight space with other small elements. You could make an input larger if it's in an open space or it feels out of proportion with adjacent large elements.
+
+### Width
+
+<a href="https://user-images.githubusercontent.com/2313998/226014194-14b3273f-f16c-4795-bce7-a449eb5bb5ad.png">Image on GitHub</a>
+
+By default, a select input will be as wide as the text of it's longest option.
+
+You can render a select input to fill the width of it's parent element.
+
+### With a placeholder
+
+<a href="https://user-images.githubusercontent.com/2313998/226014196-d2cf9c41-3366-4c79-a56f-a8646a769f2b.png">Image on GitHub</a>
+
+You may show placeholder text when no option is selected. The placeholder option is hidden from the dropdown menu when a selection is required.
+
+## Interactions
+
+This is just a native [select](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select), so the interactions will match the paradigms of the user's OS and browser.
+
+## Accessibility
+
+Select placeholders cannot be used in place of labels and should be used sparingly. They also should not convey critical information.
+
+Select options should not be prefixed with emoji, as that disrupts typeahead behavior.
+
+## Related links
+
+- [Forms](../patterns/forms)
+- [Action menu](action_menu)
+- [Autocomplete](autocomplete)
+- [Checkbox group](checkbox_group)
+- [Radio group](radio_group)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-08-16: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/select.mdx">primer/design <code>content/components/select.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/51f3d247b23ad414cb4d4859c9d07d42798a0bce"><code>51f3d24</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

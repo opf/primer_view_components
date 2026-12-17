@@ -1,0 +1,26 @@
+<%
+  page_controller = Lookbook.config.page_controller.constantize.new.tap { |c| c.request = request }
+
+  render_guidelines = lambda do |page|
+    base_path = File.dirname(lookbook_page_path(page.lookup_path))
+    fragment = Nokogiri::HTML5.fragment(page_controller.render_page(page))
+    fragment.css("lookbook-embed").each(&:remove)
+    fragment.css("a[href]").each do |link|
+      href = link["href"]
+      next if href.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|/|#)}i)
+
+      link["href"] = URI.join("http://lookbook#{base_path}/", href).to_s.delete_prefix("http://lookbook")
+    end
+    fragment.to_html.html_safe
+  end
+%>
+<div class="p-4 w-full min-h-full h-max bg-lookbook-prose-bg">
+  <% guidelines_pages.each do |page| %>
+    <%= lookbook_render :prose, markdown: false, class: "max-w-none" do %>
+      <p>
+        <%= link_to "Open #{page.title} guidelines as a page", lookbook_page_path(page.lookup_path), target: "_top" %>
+      </p>
+      <%= render_guidelines.call(page) %>
+    <% end %>
+  <% end %>
+</div>

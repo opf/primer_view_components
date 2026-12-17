@@ -1,0 +1,60 @@
+---
+title: "Text"
+data:
+  components:
+    - Primer::Beta::Text
+---
+
+Text styles a string.
+
+**Rails:** `Primer::Beta::Text`
+
+<%= embed Primer::Beta::TextPreview, :playground, panels: %i[source params] %>
+
+---
+
+## Usage
+
+This component is used to style text using Primer's typographic styles as defined in our design token library, [Primer Primitives](../primitives/about).
+
+## Options
+
+### Color
+
+Text can be colored using any of the [functional color tokens](../primitives/color#functional-variables). Only foreground colors should be used.
+
+### Other typographic styles
+
+See Primer Primitives [typography](../primitives/typography#styles) for more details about Primer's typography system.
+
+## Accessibility and usability expectations
+
+The component provides no semantic information. It's only function is to provide access to color tokens for styling text content.
+
+It is up to the designer / implemented to select the appropriate color token for the text content to ensure that it has sufficient contrast against the background color.
+
+### Built-in accessibility features
+
+None.
+
+### Implementation requirements
+
+When using the component, ensure that the color token used for the text content has sufficient contrast against the background color.
+
+### How to test the component
+
+#### Integration tests
+
+None
+
+#### Component tests
+
+- The text output has sufficient contrast against the background color.
+
+## Related links
+
+- [Primer Primitives](../primitives/about)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-06-13: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/text.mdx">primer/design <code>content/components/text.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/a83633380f877d7798de9395d0b214104ead89d7"><code>a836333</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>
