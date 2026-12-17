@@ -26,6 +26,8 @@ module Primer
       # @param leading_visual_icon octicon
       # @param leading_spinner toggle
       # @param character_limit number
+      # @param trailing_visual_text text
+      # @param trailing_visual_label text
       # @param input_width [Symbol] select [auto, xsmall, small, medium, large, xlarge, xxlarge]
       def playground(
         name: "my-text-field",
@@ -48,6 +50,8 @@ module Primer
         leading_visual_icon: nil,
         leading_spinner: false,
         character_limit: nil,
+        trailing_visual_text: nil,
+        trailing_visual_label: nil,
         input_width: nil
       )
         system_arguments = {
@@ -78,6 +82,12 @@ module Primer
             icon: leading_visual_icon,
             size: :small
           }
+        end
+
+        if trailing_visual_text.present?
+          system_arguments[:trailing_visual] = { text: { text: trailing_visual_text } }
+        elsif trailing_visual_label.present?
+          system_arguments[:trailing_visual] = { label: { text: trailing_visual_label } }
         end
 
         # You're required to specify a leading visual if a leading spinner is requested
@@ -193,16 +203,51 @@ module Primer
         render(Primer::Alpha::TextField.new(trailing_visual: { icon: { icon: :search } }, name: "my-text-field-11", label: "My text field"))
       end
 
+      # @label With trailing icon in a large input with long value
+      # @snapshot
+      def with_trailing_icon_large_with_long_value
+        render(Primer::Alpha::TextField.new(trailing_visual: { icon: { icon: :search } }, size: :large, input_width: :small, value: "123456789012345678901234567890", name: "my-text-field-11b", label: "My text field"))
+      end
+
       # @label With trailing text
       # @snapshot
       def with_trailing_text
         render(Primer::Alpha::TextField.new(trailing_visual: { text: { text: "minute" } }, name: "my-text-field-12", label: "My text field"))
       end
 
+      # @label With trailing text with long placeholder
+      # @snapshot
+      def with_trailing_text_and_long_placeholder
+        render(Primer::Alpha::TextField.new(
+          trailing_visual: { text: { text: "minute" } },
+          placeholder: "This is a long placeholder to test truncation. " * 5,
+          name: "my-text-field-12b",
+          label: "My text field"
+        ))
+      end
+
       # @label With trailing long text
       # @snapshot
       def with_trailing_long_text
         render(Primer::Alpha::TextField.new(trailing_visual: { text: { text: "Long trailing text" } }, name: "my-text-field-13", label: "My text field"))
+      end
+
+      # @label With trailing text in an xsmall input
+      # @snapshot
+      def with_trailing_text_xsmall
+        render(Primer::Alpha::TextField.new(trailing_visual: { text: { text: "days" } }, input_width: :xsmall, value: "30", name: "my-text-field-13b", label: "My text field"))
+      end
+
+      # @label With trailing text in a large input with long value
+      # @snapshot
+      def with_trailing_text_large_with_long_value
+        render(Primer::Alpha::TextField.new(trailing_visual: { text: { text: "days" } }, size: :large, input_width: :small, value: "123456789012345678901234567890", name: "my-text-field-13c", label: "My text field"))
+      end
+
+      # @label Disabled with trailing text
+      # @snapshot
+      def disabled_with_trailing_text
+        render(Primer::Alpha::TextField.new(trailing_visual: { text: { text: "days" } }, disabled: true, value: "30", name: "my-text-field-13d", label: "My text field"))
       end
 
       # @label With trailing counter

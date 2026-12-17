@@ -9920,6 +9920,19 @@
         }
       },
       {
+        "preview_path": "primer/alpha/text_field/with_trailing_icon_large_with_long_value",
+        "name": "with_trailing_icon_large_with_long_value",
+        "snapshot": "true",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
         "preview_path": "primer/alpha/text_field/with_trailing_text",
         "name": "with_trailing_text",
         "snapshot": "true",
@@ -9933,8 +9946,60 @@
         }
       },
       {
+        "preview_path": "primer/alpha/text_field/with_trailing_text_and_long_placeholder",
+        "name": "with_trailing_text_and_long_placeholder",
+        "snapshot": "true",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
         "preview_path": "primer/alpha/text_field/with_trailing_long_text",
         "name": "with_trailing_long_text",
+        "snapshot": "true",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
+        "preview_path": "primer/alpha/text_field/with_trailing_text_xsmall",
+        "name": "with_trailing_text_xsmall",
+        "snapshot": "true",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
+        "preview_path": "primer/alpha/text_field/with_trailing_text_large_with_long_value",
+        "name": "with_trailing_text_large_with_long_value",
+        "snapshot": "true",
+        "skip_rules": {
+          "wont_fix": [
+            "region"
+          ],
+          "will_fix": [
+            "color-contrast"
+          ]
+        }
+      },
+      {
+        "preview_path": "primer/alpha/text_field/disabled_with_trailing_text",
+        "name": "disabled_with_trailing_text",
         "snapshot": "true",
         "skip_rules": {
           "wont_fix": [
