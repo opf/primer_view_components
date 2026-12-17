@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.98.3
+
+### Patch Changes
+
+- [#570](https://github.com/opf/primer_view_components/pull/570) [`cd98cbc`](https://github.com/opf/primer_view_components/commit/cd98cbc2dfa37ecc1690ff9dfe471a19ded49527) Thanks [@lwassermann](https://github.com/lwassermann)! - ActionMenu: Skip hidden items in keyboard navigation and when focusing the first item, including items hidden or shown while the menu is open
+
+- [#564](https://github.com/opf/primer_view_components/pull/564) [`462b26d`](https://github.com/opf/primer_view_components/commit/462b26dd954b2764e4277cdd8718e474bcf457e0) Thanks [@cbliard](https://github.com/cbliard)! - TextField: size text and label trailing visuals to their content instead of a fixed 25% of the field width, so short units like "days" are no longer truncated and the input uses the remaining space
+
 ## 0.98.2
 
 ### Patch Changes
