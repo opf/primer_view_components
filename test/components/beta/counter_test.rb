@@ -136,6 +136,20 @@ class PrimerBetaCounterTest < Minitest::Test
     assert_selector("[title='?']", text: "?")
   end
 
+  def test_renders_custom_title_with_sr_only_label
+    render_inline(Primer::Beta::Counter.new(count: 20, title: "Custom title"))
+
+    assert_selector("[title='Custom title']", text: "20")
+    assert_selector(".sr-only", text: "Custom title", visible: :all)
+  end
+
+  def test_does_not_render_sr_only_label_if_count_is_nil
+    render_inline(Primer::Beta::Counter.new(count: nil, title: "Custom title"))
+
+    assert_selector("[title='Custom title']")
+    assert_no_selector(".sr-only", visible: :all)
+  end
+
   def test_status
     assert_component_state(Primer::Beta::Counter, :beta)
   end
