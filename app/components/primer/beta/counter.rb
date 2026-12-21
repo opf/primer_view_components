@@ -44,10 +44,13 @@ module Primer
         @hide_if_zero = hide_if_zero
         @text = text
         @round = round
+        @custom_title = system_arguments[:title]
         @system_arguments = deny_tag_argument(**system_arguments)
 
         @has_limit = !@limit.nil?
-        @system_arguments[:title] = title
+
+        @system_arguments[:title] = @custom_title || title
+
         @system_arguments[:tag] = :span
         @system_arguments[:classes] = class_names(
           "Counter",
@@ -58,7 +61,15 @@ module Primer
       end
 
       def call
-        render(Primer::BaseComponent.new(**@system_arguments)) { value }
+        rendered_value = value
+
+        render(Primer::BaseComponent.new(**@system_arguments)) do
+          if @custom_title.present? && rendered_value.present?
+            safe_join([rendered_value, content_tag(:span, @custom_title, class: "sr-only")])
+          else
+            rendered_value
+          end
+        end
       end
 
       private

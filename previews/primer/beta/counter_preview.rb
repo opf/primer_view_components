@@ -11,8 +11,9 @@ module Primer
       # @param hide_if_zero toggle
       # @param round toggle
       # @param scheme [Symbol] select [[Default, default], [Primary, primary], [Secondary, secondary]]]
-      def playground(count: 1_000, limit: nil, round: false, hide_if_zero: false, scheme: :default)
-        render(Primer::Beta::Counter.new(count: count, round: round, limit: limit, hide_if_zero: hide_if_zero, scheme: scheme))
+      # @param title [String] text
+      def playground(count: 1_000, limit: nil, round: false, hide_if_zero: false, scheme: :default, title: nil)
+        render(Primer::Beta::Counter.new(count: count, round: round, limit: limit, hide_if_zero: hide_if_zero, scheme: scheme, title: title))
       end
 
       # @label Default Options
