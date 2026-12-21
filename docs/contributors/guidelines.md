@@ -1,12 +1,13 @@
 # Guideline, primitives and pattern pages
 
-Lookbook has three folders of design documentation from Primer, next to the component previews:
+Lookbook has four folders of design documentation from Primer, next to the component previews:
 
-| Lookbook section | Files                        | Content                                                                               |
-| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------- |
-| Guidelines       | `previews/pages/guidelines/` | Usage and accessibility guidelines for each component that has a Rails implementation |
-| Primitives       | `previews/pages/primitives/` | Primer's design tokens: color, size and typography                                    |
-| Patterns         | `previews/pages/patterns/`   | UI patterns such as saving, loading, navigation and forms                             |
+| Lookbook section | Files                           | Content                                                             |
+| ---------------- | ------------------------------- | ------------------------------------------------------------------- |
+| Guidelines       | `previews/pages/guidelines/`    | Usage guidelines for each component that has a Rails implementation |
+| Accessibility    | `previews/pages/accessibility/` | Accessibility guidelines for each component that has them           |
+| Primitives       | `previews/pages/primitives/`    | Primer's design tokens: color, size and typography                  |
+| Patterns         | `previews/pages/patterns/`      | UI patterns such as saving, loading, navigation and forms           |
 
 ## Where the content comes from
 
@@ -34,11 +35,11 @@ The pages are Lookbook pages (Markdown with ERB, `.md.erb`). Lookbook picks up c
 
 * **Images and videos:** don't add copies of Primer's images or videos, and don't embed them from GitHub; link to them, as the existing pages do. Your own images need a license that allows them to be shipped in this MIT-licensed gem, because `previews/` is in the gemspec's `files`.
 * **Links between pages** are relative (`button`, `../patterns/saving`), so they work wherever Lookbook is mounted. Pages that aren't included here link to [primer.style](https://primer.style).
-* **Live examples:** guideline pages start with `<%= embed ...Preview, :playground %>`, which renders the component's `playground` preview. Escape any literal `<%` in text as `<%%`.
+* **Live examples:** guideline and accessibility pages start with `<%= embed ...Preview, :playground %>`, which renders the component's `playground` preview. Escape any literal `<%` in text as `<%%`.
 
-## The Guidelines tab
+## The Guidelines and Accessibility tabs
 
-Each guideline page lists the components it covers in its front matter:
+Each guideline and accessibility page lists the components it covers in its front matter:
 
 ```yaml
 data:
@@ -47,6 +48,12 @@ data:
     - Primer::ButtonComponent
 ```
 
-The demo app adds a Guidelines tab to the preview inspector that shows the pages listing the preview’s component. It renders the same page files, leaving out the live example, so there is still only one copy of the content. The tab is registered in `demo/config/application.rb` and rendered by `demo/app/views/lookbook/panels/_guidelines.html.erb`.
+The demo app adds Guidelines and Accessibility tabs to the preview inspector. Each one shows the pages in its folder (`guidelines/` or `accessibility/`) that list the preview’s component. It renders the same page files, leaving out the live example because the preview is already shown, so there is still only one copy of the content. The tabs are registered in `demo/config/application.rb` and rendered by `demo/app/views/lookbook/panels/_component_pages.html.erb`.
 
-When you add a component, add its class to the `components` list of the matching guideline page to give its previews a Guidelines tab.
+When you add a component, add its class to the `components` list of the matching guideline and accessibility pages to give its previews these tabs.
+
+## Accessibility pages
+
+Primer's guidelines put the accessibility guidance at the end of each component's page, in an `## Accessibility` or `## Accessibility and usability expectations` section that runs up to the related links or the copyright notice. Here that section is a separate page in `previews/pages/accessibility/`, with the same name, front matter, live example and copyright notice as the guideline page it was taken from. Guideline pages without accessibility guidance have no accessibility page.
+
+The Navigation pattern page keeps its accessibility section, because it isn't about a single component.

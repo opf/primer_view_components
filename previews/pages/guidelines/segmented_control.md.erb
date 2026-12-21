@@ -170,47 +170,6 @@ There are cases where a segmented control needs to be placed in a spot that is t
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/2313998/182705447-1f9ef99d-b6f2-4a98-af13-d34654236d30.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Replace the segmented control with an action menu or use icons that are easily understood without text labels.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/2313998/182705446-bfa04d0b-dbfa-4d1b-b732-c50503d65735.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Wrap the buttons to multiple lines, use an overflow button, or remove buttons</p> </div> </div>
 
-## Accessibility
-
-A segmented control is treated like a [list](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul) where each [list item](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li) contains a button.
-
-Do not treat a segmented control like any of the following ARIA roles:
-
-- [`radiogroup`](https://developer.mozilla.org/en-US/docs/web/accessibility/aria/roles/radiogroup_role), which would require a save button to apply the changes.
-- [`tablist`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role), which is used to switch between [tab panels](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role) of different content.
-- [`toolbar`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role), which is a collection of function buttons.
-
-These other roles have their own keyboard navigation rules and are treated differently by screen readers and other assistive technologies. Designs that treat segmented controls like tabs or radio buttons would be confusing for users who interact with the web using assistive technologies.
-
-### Keyboard navigation
-
-#### `Tab`
-
-`Tab` behaves just like it would in a list of focusable elements.
-
-When tabbing into the segmented control from an adjacent focusable element, the first or last button receives focus.
-
-- Focus will be brought to the first segmented control button if focus is being moved from _before_ the segmented control.
-- Focus will be brought to the last segmented control button if focus is being moved from _after_ the segmented control.
-
-#### `Enter` or `Space`
-
-Pressing `Enter` or `Space` while focused on a deselected button selects that button. This is the default behavior for buttons.
-
-If the focused button is already selected, pressing `Enter` or `Space` should not deselect the button.
-
-#### `Arrow Left` or `Arrow Right`
-
-Unlike radio groups and toolbars, the left and right arrow keys do not change the focus or selection.
-
-<a href="https://user-images.githubusercontent.com/2313998/183119490-af7db406-63e5-4395-ba2f-76941691b497.mp4">Video on GitHub</a>
-
-### Touch targets
-
-Ensure segmented control buttons have a large enough touch target size. On devices that have a pointer with limited accuracy (such as touchscreen phones), provide a larger touch target area. The buttons should respond to hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
-
-  <a href="https://user-images.githubusercontent.com/2313998/182705453-f0a68ed8-4e07-4ce3-8c09-0ead2d08b816.png">Image on GitHub</a>
-
 ## Related links
 
 - [Radio group](radio_group)

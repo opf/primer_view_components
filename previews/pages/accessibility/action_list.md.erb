@@ -1,0 +1,34 @@
+---
+title: "Action list"
+data:
+  components:
+    - Primer::Alpha::ActionList
+---
+
+<%= embed Primer::Alpha::ActionListPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### Conveying filter results to assistive technologies
+
+If an action list is being used to display a filtered list of options, a screen reader should announce when filtering is completed.
+
+### Tooltips and dialogs on inactive items
+
+If an action list item is inactive, it will no longer be an `<a>` or `<button>`, so it will not be focusable.
+
+Having a tooltip on the leading visual is the only way to distinguish between the inactive items, and for keyboard-only screen reader users, it's the only way to see these are inactive.
+
+The tooltip and optional dialog should be triggered by a button element that wraps the leading visual.
+
+<a href="https://github.com/primer/design/assets/2313998/181c60b1-4dc3-484d-a9d1-eb4fb14e55c2">Image on GitHub: An action list with the first item in an inactive state. There is an annotation with HTML markup showing an SVG element wrapped in a button element.</a>
+
+### Inline descriptions
+
+All `ActionList.Description` are rendered inline (next to the label) by default. For the cases where the description is too long to fit within one line, the content will wrap to a new line. In some cases, it may be desired to have the description be truncated with an ellipsis. This can be achieved by setting the `truncate` prop on the `ActionList.Description` component. Please note that truncating an inline description is only acceptable if the full, non-truncated text can be seen in a subsequent page or screen. It is at the consumer's discretion to use this feature accessibily.
+
+Please note the `truncate` option is currently implemented in Primer React only, and is not available in Primer View Components, where the `InlineDescription` will wrap by default.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-11-15: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/action-list.mdx">primer/design <code>content/components/action-list.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/85ebf8f904e6e380a0405731a1fb885f841d1f02"><code>85ebf8f</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

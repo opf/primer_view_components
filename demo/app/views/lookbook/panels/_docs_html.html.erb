@@ -1,0 +1,16 @@
+<%#
+  Outputs rendered documentation HTML for an inspector panel. Live examples
+  are left out, because the preview is already shown, and relative links are
+  made absolute against base_path, so they work from the inspector.
+%>
+<%
+  fragment = Nokogiri::HTML5.fragment(html)
+  fragment.css("lookbook-embed").each(&:remove)
+  fragment.css("a[href]").each do |link|
+    href = link["href"]
+    next if href.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|/|#)}i)
+
+    link["href"] = URI.join("http://lookbook#{base_path}/", href).to_s.delete_prefix("http://lookbook")
+  end
+%>
+<%= fragment.to_html.html_safe %>

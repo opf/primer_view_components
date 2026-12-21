@@ -1,0 +1,44 @@
+---
+title: "Spinner"
+data:
+  components:
+    - Primer::Beta::Spinner
+---
+
+<%= embed Primer::Beta::SpinnerPreview, :playground, panels: %i[source params] %>
+
+## Accessibility and usability expectations
+
+Use the `Spinner` component to provide a visible loading indicator for situations where an asynchronous API call or process may take a moderate amount of time (between 1 and 3 seconds).
+
+## Built-in accessibility features
+
+The component only provides a visual, animated spinner icon. This icon is not exposed to screen readers, as it's an `<svg>` without a `role`, `aria-label`, or any text content.
+
+```html
+<svg height="32px" width="32px" viewBox="0 0 16 16" fill="none" class="Spinner__StyledSpinner…"> … </svg>
+```
+
+The spinner icon uses the default `currentColor` of its parent container. Unless authors specifically override the default colors, the icon meets minimum color contrast requirements on the canvas default white background.
+
+## Implementation requirements
+
+Do not rely solely on the `Spinner` component as a loading indicator, as it currently isn't exposed to screen readers, and has no built-in announcement.
+
+Only use it as part of a fully realised solution (including `aria-live` notifications) for conveying loading/processing states.
+
+## How to test the component
+
+### Integration tests
+
+- The component only provides a visual indicator, and passes color contrast. Additional solutions are required (such as the use of `aria-live` notifications) to convey the loading state for screen reader users.
+
+- If you are using custom colors, verify that the spinner's "spinning" section meets the minimum color contrast requirement of `3:1` against the background it's presented on
+
+### Component tests
+
+- The component renders an `<svg>` element without any text content (as otherwise this would be announced by screen readers)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-05-03: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/spinner.mdx">primer/design <code>content/components/spinner.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/30aa82ef23e741d275de6a66f50ab65d74515b83"><code>30aa82e</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

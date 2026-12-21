@@ -27,16 +27,6 @@ Form controls allow users to provide data. At a minimum, they include an input a
 
 To learn more about anatomy, input methods, forms structure, validation, and more, please refer to our [Forms guidance](../patterns/forms).
 
-## Accessibility
-
-### Required Fields
-
-When using symbols -e.g., an asterisk (*)- to indicate particular fields are required within a form, consider adding a "Required fields are marked with an asterisk (\*)" message at the top of the form for extra clarity.
-
-When marking a control as required, opt to mark the form control as required instead of the input contained within it. The form control will ensure that the required state is passed down to the input element.
-
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <pre><code>      &lt;FormControl required&gt; &lt;FormControl.Label&gt; Form Input Label &lt;/FormControl.Label&gt; &lt;Checkbox /&gt; &lt;/FormControl&gt; </code></pre> <p style="color:#59636e;font-size:14px;margin-top:4px">Set the required field in the form control</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <pre><code>      &lt;FormControl&gt; &lt;FormControl.Label&gt; Form Input Label &lt;/FormControl.Label&gt; &lt;Checkbox required /&gt; &lt;/FormControl&gt; </code></pre> <p style="color:#59636e;font-size:14px;margin-top:4px">Don’t set the required field on the underlying input</p> </div> </div>
-
 ## Related links
 
 - [Forms](../patterns/forms)

@@ -1,0 +1,25 @@
+---
+title: "Nav list"
+data:
+  components:
+    - Primer::Alpha::NavList
+    - Primer::Beta::NavList
+---
+
+<%= embed Primer::Beta::NavListPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+Nav lists should always be labeled for assistive technologies, even if the label is visually hidden. Nav list items are links, so they should never contain buttons or other clickable elements.
+
+### Inactive Items
+
+Inactive nav list items are not rendered as `<a>` tags since we don't know the href value. The only focusabe part of the item is the leading visual. See the [action list accessibility guidelines](action_list#tooltips-and-dialogs-on-inactive-items) for more details.
+
+### Leading Visuals
+
+Leading visuals are intended to be decorative only; the context of the leading visual should be provided in the text of `NavList.Item`. Only the text in `NavList.item` and any trailing visuals within `NavList.Item` are included in its accessible name, while anything inside `NavList.LeadingVisual` will be ignored.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-09-16: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/nav-list.mdx">primer/design <code>content/components/nav-list.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/b2f6ee8f23d4dffd9df66ce2d635dfbf3f3e1ccb"><code>b2f6ee8</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

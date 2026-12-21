@@ -1,0 +1,53 @@
+---
+title: "Segmented control"
+data:
+  components:
+    - Primer::Alpha::SegmentedControl
+---
+
+<%= embed Primer::Alpha::SegmentedControlPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+A segmented control is treated like a [list](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul) where each [list item](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li) contains a button.
+
+Do not treat a segmented control like any of the following ARIA roles:
+
+- [`radiogroup`](https://developer.mozilla.org/en-US/docs/web/accessibility/aria/roles/radiogroup_role), which would require a save button to apply the changes.
+- [`tablist`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role), which is used to switch between [tab panels](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role) of different content.
+- [`toolbar`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role), which is a collection of function buttons.
+
+These other roles have their own keyboard navigation rules and are treated differently by screen readers and other assistive technologies. Designs that treat segmented controls like tabs or radio buttons would be confusing for users who interact with the web using assistive technologies.
+
+### Keyboard navigation
+
+#### `Tab`
+
+`Tab` behaves just like it would in a list of focusable elements.
+
+When tabbing into the segmented control from an adjacent focusable element, the first or last button receives focus.
+
+- Focus will be brought to the first segmented control button if focus is being moved from _before_ the segmented control.
+- Focus will be brought to the last segmented control button if focus is being moved from _after_ the segmented control.
+
+#### `Enter` or `Space`
+
+Pressing `Enter` or `Space` while focused on a deselected button selects that button. This is the default behavior for buttons.
+
+If the focused button is already selected, pressing `Enter` or `Space` should not deselect the button.
+
+#### `Arrow Left` or `Arrow Right`
+
+Unlike radio groups and toolbars, the left and right arrow keys do not change the focus or selection.
+
+<a href="https://user-images.githubusercontent.com/2313998/183119490-af7db406-63e5-4395-ba2f-76941691b497.mp4">Video on GitHub</a>
+
+### Touch targets
+
+Ensure segmented control buttons have a large enough touch target size. On devices that have a pointer with limited accuracy (such as touchscreen phones), provide a larger touch target area. The buttons should respond to hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
+
+  <a href="https://user-images.githubusercontent.com/2313998/182705453-f0a68ed8-4e07-4ce3-8c09-0ead2d08b816.png">Image on GitHub</a>
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-06-17: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/segmented-control.mdx">primer/design <code>content/components/segmented-control.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/a87a128234f39f34af3a02410d7daa63b8a0ca0c"><code>a87a128</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

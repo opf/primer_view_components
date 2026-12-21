@@ -113,38 +113,6 @@ Icon buttons using the `invisible` variant have no space between them. Button va
 
 <a href="https://github.com/primer/design/assets/2313998/6888cee3-5d24-4ec5-b141-8d7175a27d62">Image on GitHub</a>
 
-## Accessibility
-
-### Role
-
-An action bar has an ARIA role of [`toolbar`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role) by default. The `toolbar` role only has a single tab stop. Focus is moved within the action bar using the left and right arrow keys, the "Home" key, and the "End" key.
-
-### Keyboard navigation for action bars with a role of `toolbar`
-
-| Key                | description                                                                                                                                                                                                                                                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Tab`              | Moves focus into and out of the action bar. Note that there should only be **one tab-stop** and pressing tab again should focus the next focusable element after the action bar. Also the first button is focused if the action bar is receiving focus for the first time after page load. Otherwise, the most recently focused button receives focus. |
-| `→`                | Right arrow moves focus to the **next** button. If the last button has focus, focus loops back to the first button.                                                                                                                                                                                                                                    |
-| `←`                | Left arrow moves focus to the **previous** button. If the first button has focus, focus moves to the last button.                                                                                                                                                                                                                                      |
-| `Home`             | Moves focus to the **first** button.                                                                                                                                                                                                                                                                                                                   |
-| `End`              | Moves focus to the **last** button.                                                                                                                                                                                                                                                                                                                    |
-| `Enter` or `Space` | Triggers the button **action**.                                                                                                                                                                                                                                                                                                                        |
-
-The `toolbar` role should be overridden if you're using an action bar in a context where the behavior of left arrow, right arrow, "Home", and "End" keys conflict with their behavior in a `toolbar`. For example, as list item actions within a list where focus may be moved between items using arrow, "Home", and "End" keys.
-
-In cases where we don't use the `toolbar` role, no role is applied and each buttons has one tab stop (their default keyboard navigation behavior).
-
-### Touch targets
-
-When the user is on a device with coarse pointer (such as a touch screen), the button target needs to be enlarged so users can easily tap the correct target button.
-
-Ensure action bar buttons have a large enough touch target size (44px by 44px). The buttons should respond to
-hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control. To avoid
-overlapping of touch targets, additional space between each button is needed (for example a 12px gap for medium
-sized buttons).
-
-  <a href="https://user-images.githubusercontent.com/378023/193507314-1f1cc55d-ca4e-4832-a6de-785546e079ca.png">Image on GitHub</a>
-
 ---
 
 <small>Copyright © GitHub, Inc. Content as of 2024-02-29: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/action-bar.mdx">primer/design <code>content/components/action-bar.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/304ecacdc82ed23c21189b8c452506f5965b32e5"><code>304ecac</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>
