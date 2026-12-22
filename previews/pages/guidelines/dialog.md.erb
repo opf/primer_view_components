@@ -97,11 +97,20 @@ The edges of dialog are free of text and heavy visuals to visually distinguish t
 
 ## Size
 
-Dialog offers a range of sizes, set with `size:`: `:small`, `:medium`, `:medium_portrait`, `:large` and `:xlarge`, with the default size set to `:medium`. The `:auto` size fits the dialog to its content, up to the size of the viewport.
+Dialog offers a range of sizes, set with `size:`. Each size defines a width and a maximum height:
 
-Each size defines a width and a maximum height. By default the dialog height will adjust to the body content. If the maximum height is reached, the body contents will scroll.
+| Size | `size:` | Width | Max height |
+|---|---|---|---|
+| Small | `:small` | 320px | 432px |
+| Medium (default) | `:medium` | 480px | 320px |
+| Medium portrait | `:medium_portrait` | 480px | 600px |
+| Large | `:large` | 640px | 432px |
+| Extra large | `:xlarge` | 960px | 600px |
+| Auto | `:auto` | Fits the content | Height of the viewport |
 
-A dialog sizing is constrained by the viewport dimensions. Dialogs will not grow beyond the boundaries of the viewport.
+The dialog height adjusts to the body content. If the maximum height is reached, the body contents will scroll.
+
+A dialog sizing is constrained by the viewport dimensions. Dialogs will not grow beyond the boundaries of the viewport: a dialog's width and height are at most the viewport's width and height minus `2rem`, leaving a `1rem` gap on each side. Every dialog is at least 192px wide.
 
 Small viewports force dialogs to remain small. All dialogs need to work on viewports of at least `320px` of width, and `256px` of height.
 
@@ -134,6 +143,10 @@ Before using an extra large dialog, consider whether or not the content would be
 <a href="https://user-images.githubusercontent.com/18661030/187482817-9d82fe3e-c24d-4eca-9b4b-c74fa32450d4.png">Image on GitHub</a>
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Extra large dialogs have a width of 960px, and a max height of 600px.</p>
+
+### Auto
+
+An auto-sized dialog takes the width and height of its content, between a width of 192px and the size of the viewport.
 
 ## Usage
 
