@@ -1,0 +1,28 @@
+---
+title: "Button group"
+data:
+  components:
+    - Primer::Beta::ButtonGroup
+---
+
+<%= embed Primer::Beta::ButtonGroupPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### As toolbar
+
+By default, a button group does not behave like a [toolbar](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role), so assistive technologies still interpret the buttons as unrelated. The grouping is purely visual.
+
+If you want to make the button group behave like a toolbar, you can add `role: "toolbar"` to the `ButtonGroup` component. This will communicate the appropriate role to assistive technologies.
+
+The component doesn't add toolbar keyboard interactions: when `role: "toolbar"` is used, every button is still separately focusable with `Tab`, and the cursor keys don't move focus between the buttons.
+
+### Descriptive buttons
+
+Labeling buttons properly lets users know what will happen when they activate the control, lessens errors, and increases confidence.
+
+Read more about [descriptive buttons](https://primer.style/accessibility/patterns/primer-components/descriptive-buttons/).
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-11-12: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/button-group.mdx">primer/design <code>content/components/button-group.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/dc369ba9c1faf4a0c255a3e657ba758cafdf817f"><code>dc369ba</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

@@ -1,0 +1,22 @@
+---
+title: "Action list"
+data:
+  components:
+    - Primer::Alpha::ActionList
+---
+
+<%= embed Primer::Alpha::ActionListPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### Conveying filter results to assistive technologies
+
+If an action list is being used to display a filtered list of options, a screen reader should announce when filtering is completed.
+
+### Inline descriptions
+
+An item's description (`with_description`) is rendered on its own line below the label by default. Pass `description_scheme: :inline` to the item to render the description inline (next to the label). For the cases where the description is too long to fit within one line, the content will wrap to a new line; descriptions can't be truncated.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-11-15: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/action-list.mdx">primer/design <code>content/components/action-list.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/85ebf8f904e6e380a0405731a1fb885f841d1f02"><code>85ebf8f</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

@@ -1,0 +1,18 @@
+---
+title: "Radio group"
+data:
+  components:
+    - Primer::Alpha::RadioButtonGroup
+---
+
+<%= embed Primer::Alpha::RadioButtonGroupPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+- Once a user checks an option from a radio group, the result should not be saved or applied until the user has explicitly submitted their input using a "save" or "submit" button. A radio group is a single tab stop, and the options can be navigated using the arrow keys: this means assistive technologies like a screen reader cannot "read" an option without selecting it. See the [saving pattern guidelines](../patterns/saving) for more information.
+    - Alternative: you can use a [segmented control](../guidelines/segmented_control) to immediately apply the selection as long as it's not in the context of a bigger form that applies other input values when submited
+- Radio groups must be labeled. The label may be visually hidden, but visible labels are preferred.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-06-26: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/radio-group.mdx">primer/design <code>content/components/radio-group.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/ad426885a1643f4d3d2d2471c6536994da46afc7"><code>ad42688</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

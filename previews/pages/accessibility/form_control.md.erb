@@ -1,0 +1,40 @@
+---
+title: "Form control"
+data:
+  components:
+    - Primer::Alpha::FormControl
+---
+
+<%= embed Primer::Alpha::FormControlPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### Required Fields
+
+When using symbols -e.g., an asterisk (*)- to indicate particular fields are required within a form, consider adding a "Required fields are marked with an asterisk (\*)" message at the top of the form for extra clarity.
+
+When marking a control as required, mark the form control as required instead of the input contained within it. `required: true` adds an asterisk to the label and `aria-required="true"` to the input arguments that the form control yields to `with_input`: pass them to the input. Neither adds the HTML `required` attribute.
+
+**Do:** set the required field in the form control.
+
+```erb
+<%%= render(Primer::Alpha::FormControl.new(label: "Form input label", required: true, label_arguments: { for: "name" })) do |component| %>
+  <%% component.with_input do |input_arguments| %>
+    <%%= f.text_field(:name, **input_arguments) %>
+  <%% end %>
+<%% end %>
+```
+
+**Don’t:** set the required field on the underlying input.
+
+```erb
+<%%= render(Primer::Alpha::FormControl.new(label: "Form input label", label_arguments: { for: "name" })) do |component| %>
+  <%% component.with_input do |input_arguments| %>
+    <%%= f.text_field(:name, required: true, **input_arguments) %>
+  <%% end %>
+<%% end %>
+```
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2025-02-05: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/form-control.mdx">primer/design <code>content/components/form-control.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/4f249d42c6fcc14892686eafaffea9ba7581603a"><code>4f249d4</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

@@ -1,0 +1,26 @@
+---
+title: "Toggle switch"
+data:
+  components:
+    - Primer::Alpha::ToggleSwitch
+---
+
+<%= embed Primer::Alpha::ToggleSwitchPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### Keyboard navigation
+
+The switch is rendered as a `<button>` with `aria-pressed` conveying whether it is on or off. The visible "On"/"Off" status text is hidden from screen readers.
+
+Toggle switches have the same keyboard navigation features as a button. A toggle switch may be focused using the `Tab` key, and pressing the `Enter` or `Space` key will toggle the switch. With `enabled: false`, the button is disabled and can't be focused.
+
+### Touch target
+
+When the UI is rendered on a device with a coarse pointer, such as a touch screen, the toggle switch has a touch target that spans the width of the track and is at least 44 CSS pixels high. The toggle switch responds to hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
+
+[Image on GitHub: Diagram showing touch target size on medium and small toggle switches](https://user-images.githubusercontent.com/2313998/226448740-1506ddb5-3cdb-4aef-9a3b-0d66839e7d11.png)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-10-23: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/toggle-switch.mdx">primer/design <code>content/components/toggle-switch.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/dba7b8cc3d1a17b590b707a8b487279c1fbb0b57"><code>dba7b8c</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

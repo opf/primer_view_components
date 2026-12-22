@@ -1,0 +1,27 @@
+---
+title: "Underline nav"
+data:
+  components:
+    - Primer::Alpha::UnderlineNav
+---
+
+<%= embed Primer::Alpha::UnderlineNavPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+The selected tab (`selected: true`) is given `aria-current="page"` to indicate that the item represents the current page. If the selected tab doesn't represent the current page, for example in a nested set of tabs, set `aria: { current: true }` on it instead. Only one tab can be selected.
+
+The underline nav is rendered as a `<nav>` navigation landmark, labelled with the required `label:` argument. `<nav>` should be reserved for main navigation links; for any other set of links, set `tag: :div`, and the label is set on the list of tabs instead.
+
+### Keyboard navigation
+
+Items can be activated using a cursor or keyboard
+
+| Key(s)                           | Description                   |
+| -------------------------------- | ----------------------------- |
+| <kbd>Enter</kbd> | Activates the focused item.   |
+| <kbd>Tab</kbd>   | Moves focus to the next item. |
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-03-29: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/underline-nav.mdx">primer/design <code>content/components/underline-nav.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/ec53eb7de719718ae15b532147577aaf3a95ee0b"><code>ec53eb7</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

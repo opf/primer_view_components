@@ -29,6 +29,8 @@ We have an advanced test setup described in our [test guide](./playwright-testin
 
 Documentation is written as [YARD](https://yardoc.org/) comments directly in the source code, compiled into Markdown via `bundle exec rake docs:build` and served by [Doctocat](https://github.com/primer/doctocat).
 
+Primer's usage guidelines, primitives and UI patterns are Lookbook pages; see [Guideline, primitives and pattern pages](./guidelines.md).
+
 ### Documentation / Demo Rails App - TODO: NEEDED?
 
 #### Demo App

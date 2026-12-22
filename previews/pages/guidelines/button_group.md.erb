@@ -1,0 +1,68 @@
+---
+title: "Button group"
+data:
+  components:
+    - Primer::Beta::ButtonGroup
+---
+
+Button group renders a series of buttons.
+
+**Class:** `Primer::Beta::ButtonGroup`
+
+<%= embed Primer::Beta::ButtonGroupPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/586552/226987730-84d99d46-1dd4-4ddc-91b3-046d7eeedbad.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
+
+## Usage
+
+Buttons can be grouped together as individual segments of related actions.
+
+Each segment in a button group is a [button](button), an [icon button](icon_button) (`with_button` with an `icon:`), a menu button (`with_menu_button`) or a [clipboard copy button](clipboard_copy_button) (`with_clipboard_copy_button`), and can be visually represented with the same button types and states.
+
+Grouping buttons with a button group is better than rendering buttons close together for the following uses:
+
+- rendering a group of buttons next to one or more buttons
+- grouping multiple sets of buttons
+- saving horizontal space when rendering multiple closely-related buttons
+
+### Best practices
+
+- Use button groups to organize similar functionality. Don't group buttons just because they're close together.
+- For most use-cases, only default button types should be used in button groups. In rare cases, primary buttons can be included in button groups but there should only ever be one primary button (if any) in a button group.
+- Avoid grouping too many buttons together. It could be overwhelming to the user.
+- Do not use a button group to indicate a selection. Use a [segmented control](segmented_control) instead.
+- Do not use a button group as a replacement for [tab navigation](tab_nav).
+- Avoid mixing buttons with text labels with icon-only buttons. However, it is acceptable to group a text-labeled button with an icon-only button with a [down-pointing triangle](https://primer.style/octicons/icon/triangle-down-16/) that opens a dropdown menu of actions related to the button.
+- Do not group an [invisible](button#variants) button with buttons of another variant.
+
+## Options
+
+### Size
+
+Button groups support small, medium (default) and large button sizes. The `size:` argument of the button group sets the size of every button in it.
+
+<a href="https://user-images.githubusercontent.com/586552/226987738-cf95c038-8fa7-4393-bf2c-014082145556.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
+
+### Split buttons with a dropdown
+
+A button group can be shown as a split button with an action on the left and dropdown button with an additional list of actions. Use `with_menu_button` for the dropdown button: it renders an [action menu](action_menu) whose trigger is an icon button with a down-pointing triangle.
+
+<a href="https://user-images.githubusercontent.com/586552/226987739-a7aeadc7-9bc3-40d1-ba34-beefe32525ff.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
+
+### Leading and trailing visuals
+
+Similarly to buttons, button segments can optionally include an icon and/or a counter.
+
+<a href="https://user-images.githubusercontent.com/586552/226987735-471711f1-5342-4605-903d-889301eace46.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
+
+## Related links
+
+- [Button](button)
+
+- [Segmented control](segmented_control)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-11-12: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/button-group.mdx">primer/design <code>content/components/button-group.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/dc369ba9c1faf4a0c255a3e657ba758cafdf817f"><code>dc369ba</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

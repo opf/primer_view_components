@@ -1,0 +1,39 @@
+---
+title: "Popover"
+data:
+  components:
+    - Primer::Beta::Popover
+---
+
+<%= embed Primer::Beta::PopoverPreview, :playground, panels: %i[source params] %>
+
+## Accessibility and usability expectations
+
+- Popovers should be operable using the keyboard alone, without requiring the use of a mouse or other pointing device.
+
+- When a popover is opened, focus should be moved to the popover so that keyboard users can interact with it. When the popover is closed, focus should be returned to the element that triggered it. For more on this, see the accessibility guidelines [on focus management](https://primer.style/accessibility/design-guidance/focus-management/).
+
+### Built-in accessibility features
+
+Beyond generating a visual container, the component has no built-in accessibility features.
+
+### Implementation requirements
+
+As `Popover` currently lacks an explicit `role`, make sure to add an explicit `role="complementary"` – this will identify the component as a content that is "tangentially" related to its surroundings (the equivalent of an `<aside>` element).
+
+When using the component, make sure that the component follows the element that it relates to. This will ensure that the content of the `Popover` will be read/announced by screen readers immediately after its related element. It will also ensure that any focusable elements inside the `Popover` will logically follow the related element.
+
+Make sure that there is a clear way for a user to dismiss the `Popover` – for instance, if the component is used to provide additional information, include a button (such as a "Got it" control) that dismisses the `Popover`. When the component is closed, move focus back to the element that the `Popover` related to. See the accessibility guidelines on [focus management](https://primer.style/accessibility/design-guidance/focus-management/).
+
+### How to test the component
+
+#### Integration tests
+
+- The `Popover` follows its related element in the underlying rendered document structure
+- If the `Popover` contains any focusable controls, these controls logically follow their related element in the overall focus order
+- The `Popover` has been given an appropriate `role`, such as `role="complementary"`
+- There is a way for users to close the `Popover`
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-05-09: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/popover.mdx">primer/design <code>content/components/popover.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/029539fafc74fc674ce416f327a3ac2415ef4605"><code>029539f</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

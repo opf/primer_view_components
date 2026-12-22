@@ -1,0 +1,116 @@
+---
+title: "Action bar"
+data:
+  components:
+    - Primer::Alpha::ActionBar
+---
+
+Action bar contains a collection of horizontally aligned buttons.
+
+**Class:** `Primer::Alpha::ActionBar` &nbsp;·&nbsp; **Status:** Experimental
+
+<%= embed Primer::Alpha::ActionBarPreview, :playground, panels: %i[source params] %>
+
+---
+
+## Usage
+
+Use an action bar to render multiple buttons in a row. Buttons can be split into groups by adding a divider. When there is not enough space, buttons that don't fit will be added to an overflow menu.
+
+## Anatomy
+
+<a href="https://user-images.githubusercontent.com/378023/193506131-be8bead4-d1ab-4c79-8ac1-054e75bac9be.png">Image on GitHub: A diagram of an action bar with a few buttons, a divider and at the end a button that opens an overflow menu.</a>
+
+## Composition
+
+### Buttons
+
+Buttons are the only controls allowed in an action bar. Even though a [segmented control](segmented_control) is technically a group of buttons, it does not belong in an action bar because it's used for selecting an option, not triggering an action.
+
+Buttons that open [dialogs](dialog), [action menus](action_menu) or [select panels](selectpanel) are acceptable in an action bar becacuse they perform an action: to open a new context.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/design/assets/2313998/556243b5-ba71-44cd-a0a2-710a6aaa4bf5">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Only use buttons in an action bar.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/design/assets/2313998/44a40b05-d970-4a47-877e-fb8ae5ae54b2">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use other components in an action bar.</p> </div> </div>
+
+All buttons in an action bar are icon buttons, added with `with_item_icon_button`. Each one takes an `icon` and a `label`; the label is the button's accessible name and tooltip, and the text of its item when the button moves to the overflow menu.
+
+The button that opens the overflow menu will always be an icon button with a ["kebab" icon](https://primer.style/octicons/icon/kebab-horizontal-16/).
+
+<a href="https://github.com/primer/design/assets/2313998/d3ef0af6-034a-4c55-a4ea-c2fb239ddccd">Image on GitHub</a>
+
+### Dividers
+
+Dividers can be added to visually group related buttons.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/378023/193506858-6542a6ba-4bac-400d-bba9-8601fbc032ed.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a divider between buttons.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/378023/193506894-dc0a65a0-0f81-444a-aa8c-f3b0f74aecb5.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use a divider at the beginning or end of the action bar.</p> </div> </div>
+
+### Overflow menu
+
+When the buttons don't fit in the available horizontal space, they're moved to an overflow menu. The overflow menu is only rendered when the action bar has more than three items (buttons and dividers), and can be turned off with `overflow_menu: false`. An icon button (["kebab" icon](https://primer.style/octicons/icon/kebab-horizontal-16/)) is added at the end of the action bar signaling that there are more actions available. Clicking on the overflow button opens a menu with the remaining actions that didn't fit.
+
+Dividers from the action bar are preserved in the overflow menu.
+
+<a href="https://user-images.githubusercontent.com/378023/193507064-4efe3f63-7b30-4656-8304-3dea3e3f1e03.png">Image on GitHub</a>
+
+#### Sorting
+
+Buttons that are moved to the overflow menu because they don't fit in the available width get added to the top of the menu. Meaning that the last button in the action bar will also be the last button when inside the menu.
+
+<a href="https://user-images.githubusercontent.com/378023/188835345-0cfd3376-1658-496f-a78b-f5977aa2198c.png">Image on GitHub</a>
+
+#### Demo
+
+<a href="https://user-images.githubusercontent.com/378023/188359460-bc88bac8-9c69-4aea-8ce0-bc427bedc3a3.mov">Video on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Overflow button appears when not enough space and resizing the action bar updates the overflow menu.</p>
+
+## States
+
+### Button states
+
+Buttons in action bars are solely used for triggering actions. Consider using a [segmented control](segmented_control) when a button should have a selected state.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/378023/193506579-a665b941-5b4e-4e44-9439-cfb4e7e93ef3.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Buttons in action bars have a hover and pressed state, and a focused state when using a keyboard to navigate.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/378023/193506649-07cb8b8b-3658-477a-b7a2-f00ad9825f26.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't add a selected state or any other information like a notification dot or a counter.</p> </div> </div>
+
+### Tooltips
+
+When hovering over a button, a tooltip will appear that describes the action.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/378023/193506950-1702cff8-c751-4bc2-a37a-a837d1e69320.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Describe what action will be taken when clicking on the button.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/378023/193506979-07aa35d2-48f5-4b09-aa3e-c575be0e578e.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use a tooltip in action bars to convey a current state.</p> </div> </div>
+
+## Options
+
+### Size
+
+Action bars can have 3 different sizes, set with `size:`:
+
+<a href="https://user-images.githubusercontent.com/378023/193507132-f3ad4632-e257-4301-bd48-0669f4347ddc.png">Image on GitHub</a>
+
+- `:small` (`28px`)
+- `:medium` (`32px`) (default)
+- `:large` (`40px`)
+
+### Button variants
+
+Buttons use the `invisible` scheme (no border/background) by default.
+
+You may pass `scheme: :danger` to a button for destructive actions. The `primary` scheme should not be used in an action bar because primary page actions are highly unlikely to appear in a collection with other actions.
+
+## Layout
+
+Action bars can be used inline next to other content or also full width taking up the entire space.
+
+  <a href="https://user-images.githubusercontent.com/378023/193507204-7d2e1e10-8906-49b4-9c80-10d69fce3e92.png">Image on GitHub</a>
+
+### Spacing
+
+Make sure to add extra spacing around the action bar.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/378023/193507240-00801a0a-053b-45e3-9896-9d47150f8a99.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Extra padding of 8px is added when nesting an action bar in a box component.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/378023/193507276-25dbece0-ea90-4050-8333-2a7891dee8ef.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Avoid having the action bar touch something else. Even though the action bar buttons have no borders in their resting state, when hovering/pressing a button it will show a background color.</p> </div> </div>
+
+Icon buttons using the `invisible` scheme have no space between them. Button schemes with a background or a border require space between them so they're not right on top of eachother.
+
+<a href="https://github.com/primer/design/assets/2313998/6888cee3-5d24-4ec5-b141-8d7175a27d62">Image on GitHub</a>
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-02-29: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/action-bar.mdx">primer/design <code>content/components/action-bar.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/304ecacdc82ed23c21189b8c452506f5965b32e5"><code>304ecac</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

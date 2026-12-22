@@ -1,0 +1,52 @@
+---
+title: "Avatar stack"
+data:
+  components:
+    - Primer::Beta::AvatarStack
+---
+
+Avatar stack displays two or more avatars in an inline stack.
+
+**Class:** `Primer::Beta::AvatarStack`
+
+<%= embed Primer::Beta::AvatarStackPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/586552/203208345-b110f45e-f7e5-4fab-b972-f5d31e809f22.png">Image on GitHub: A diagram of three avatars stacked next to each other.</a>
+
+## Usage
+
+Stacked avatars can be used to show multiple collaborators or participants when there is limited space available. When you hover over or focus the stack, the avatars will reveal themselves.
+
+### Best practices
+
+- Use AvatarStack when space is limited
+- Don’t use AvatarStack if there is adequate space to show 4 avatars or less.
+
+## Anatomy
+
+Avatar stack shows the first 2 avatars. When there are 3 or more avatars, an indicator takes the place of the remaining avatars until the stack is expanded.
+Only the 20px avatar size is currently used in the avatar stack.
+
+## Options
+
+### Alignment
+
+The default avatar stack is left-aligned. You can right-align the component for layouts that are better suited for it.
+
+### Expand
+
+By default, the stack expands to show all avatars on hover and focus. You can turn this off, so the stack always stays collapsed.
+
+### Tooltip
+
+The stack can show a tooltip that describes it, for example by listing the people it shows. A tooltipped stack can be focused with the keyboard.
+
+## Related components
+
+- [Avatar](avatar)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-09-07: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/avatar-stack.mdx">primer/design <code>content/components/avatar-stack.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/3dbca638d76a086e3e0bcd8171b749f79e85d8b2"><code>3dbca63</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

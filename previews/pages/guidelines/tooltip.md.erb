@@ -1,0 +1,115 @@
+---
+title: "Tooltip"
+data:
+  components:
+    - Primer::Alpha::Tooltip
+    - Primer::Tooltip
+---
+
+Tooltips add additional context to interactive UI elements and appear on mouse hover or keyboard focus.
+
+**Classes:** `Primer::Alpha::Tooltip`, `Primer::Tooltip`
+
+<%= embed Primer::Alpha::TooltipPreview, :playground, panels: %i[source params] %>
+
+---
+
+> **⚠️ Usage Warning ⚠️**
+>
+> Tooltips as a UI pattern should be the last resort for conveying information as they are hidden by default and often
+> with zero or little visual indicator of its existence. See
+> <a href="#alternatives-to-tooltips">tooltip alternatives</a> before using this component.
+
+## Usage
+
+<a href="https://github.com/primer/primitives/assets/18661030/172aa8f6-2273-4719-bb63-8dd678ffcbc9">Image on GitHub: Three examples of tooltips on interactive elements</a>
+
+- Reserve tooltips to visually surface the label for icon buttons.
+- Keep the tooltip text minimal.
+- **Never** include tooltips on non-interactive components (`div`, `span`, `p`) because it will not be accessible for keyboard or screen reader users.
+
+### Best practices
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/primitives/assets/18661030/e9f86af8-3792-4794-af68-ad0efccd8bc8">Image on GitHub: Icon buttons with tooltips for edit, favorite, and sponsor</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a tooltip on an icon button to help convey the purpose of the action</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/primitives/assets/18661030/1d8d86a2-8ee7-40d2-8934-c3d36f34d9b3">Image on GitHub: Non-interactive text element activating a long and wordy tooltip on hover</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use tooltips on non-interactive elements</p> </div> </div>
+
+## Options
+
+### Label
+
+  <a href="https://github.com/primer/design/assets/18661030/b06d4fc2-d4e6-482d-a9b9-05eb866ce3e1">Image on GitHub: icon button with tooltip as a label</a>
+
+To display the label of a control without visible text in a tooltip, use `type: :label`. The tooltip serves as the
+accessible name for the control utilitizing `aria-labelledby` under the hood. `Primer::Beta::IconButton` does this by
+default: it renders its `aria-label` as a label tooltip, unless `show_tooltip: false` is set.
+
+### Description
+
+A tooltip with `type: :description` is intended to supplement the control's text label by utilitizing `aria-describedby` under the hood, and will be announced to a screen reader in addition to the label. Keep the description short and concise.
+
+#### Icon button with visually hidden label
+
+  <a href="https://github.com/primer/design/assets/18661030/2d0cd085-2454-406e-8c99-bc8bd3dd20db">Image on GitHub: Icon button with tooltip as a description</a>
+
+Icon buttons have a visually hidden label utilizing `aria-label`. To provide context in addition to the visually
+hidden label, also give the icon button an `aria-description`: the button keeps its `aria-label` as its accessible name,
+and the tooltip shows the description.
+
+#### Button with visible label
+
+  <a href="https://github.com/primer/design/assets/18661030/a85cc241-c194-498d-b6ad-8e973fd18aca">Image on GitHub: Button labeled Notifications with tooltip as a description</a>
+
+For buttons that have a visible label, a description tooltip can also be used to provide additional context. The `tooltip` slot of `Primer::Beta::Button` always uses `type: :description`, and the `tooltip` slot of `Primer::Beta::Link` uses it by default.
+
+### Position
+
+By default, the Tooltip component will position itself below the interactive control in a centered alignment (`direction: :s`). Use `direction:` to place it at `:n`, `:ne`, `:e`, `:se`, `:s`, `:sw`, `:w` or `:nw` instead. The position is dependant on the space available within the viewport, and it will never break outside of it. It may appear to the top, bottom, left, or right of the interactive control.
+
+The deprecated `Primer::Tooltip` appears above the control by default (`direction: :n`) and doesn't reposition itself to stay inside the viewport.
+
+<a href="https://github.com/primer/design/assets/18661030/c620d282-1efd-4556-9d9c-770c37359fc9">Image on GitHub: tooltips rendered in all possible positions surrounding a control</a>
+
+## Alternatives to tooltips
+
+Before adding a tooltip, please consider: Is this information essential and necessary? Can the UI be made clearer? Can the information be shown on the page by default? See Tooltip alternatives for more accessible alternatives.
+
+A tooltip becomes the accessible name of its control (`type: :label`, through `aria-labelledby`) or its accessible description (`type: :description`, through `aria-describedby`). A label replaces the text content of an element in screen readers, so only use `type: :label` on elements with no existing text content. The deprecated `Primer::Tooltip` always uses `aria-label`, so only use it on elements with no existing text content.
+
+A tooltip may only be used on an element that is interactive such as a button or a link. Even if an element is focusable, a tooltip may only be used if the element does something when it's clicked.
+
+### 1. Persist the content
+
+If possible, persist the content so it's always available rather than using a tooltip, which hides content by default. This ensures that the content is always discovered and surfaced to users regardless of device.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/primitives/assets/18661030/e66db2af-723c-4cfa-8d97-47a42f17047d">Image on GitHub: Information about how many discussions can be pinned added to the confirmation dialog</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Find an appropriate permanent place to display additional information.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/primitives/assets/18661030/283a5677-ea86-40de-9a84-6751a9b531f8">Image on GitHub: Information about how many discussions can be pinned within tooltip on non-interactive element</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use a tooltip to add additional helpful information</p> </div> </div>
+
+### 2. Don't duplicate content
+
+If the tooltip duplicates content that is already available on the page, remove it.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/primitives/assets/18661030/d62b048f-1095-41d8-8bfb-fef204ba50dc">Image on GitHub: Pointer hovering over a link with no tooltip</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Remove any duplicate tooltip text.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/primitives/assets/18661030/78046a69-57f2-4fcd-9f17-fc06576d704f">Image on GitHub: Screenshot of tooltip with GitHub username, @inkblotty, on a static span that says @inkblotty</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't set tooltips that duplicate the trigger element content.</p> </div> </div>
+
+### 3. Use a modal
+
+Consider using a modal, which is accessible for mobile users and allows you to structure content that may otherwise be crammed into a tooltip.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/40274682/160210527-2319e408-d433-407f-aac2-66eaf9e63246.png">Image on GitHub: Screenshot of GitHub Actions page with a modal that conveys workflow file information about a runner</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Do use a pattern that is accessible to a larger number of users such as a modal</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/primitives/assets/18661030/f1107770-cf3b-4bc1-9f75-a766833c67e0">Image on GitHub: Screenshot of GitHub Actions page using a tooltip on a static element to convey long workflow file information</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't place long content inside a tooltip</p> </div> </div>
+
+### 4. Use a summary disclosure
+
+Consider using a summary disclosure that is accessible for mobile users and also offers the ability to show or hide content.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/40274682/160211684-6c102dd6-4039-4c7b-8c52-eeeb71a27db5.png">Image on GitHub: Screenshot of GitHub pricing page that uses a summary disclosure to hide and show additional information on each point</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Do use a pattern that is accessible to a larger number of users such as a summary disclosure</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://github.com/primer/primitives/assets/18661030/8efbc68b-7fa9-409d-a020-2e5d75337005">Image on GitHub: Screenshot of GitHub pricing page using a tooltip to hide and show long descriptions on each point</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use tooltips on non-interactive elements</p> </div> </div>
+
+### Other
+
+If you are unsure which alternative is more suited to your scenario and need help, consult a designer or the GitHub Accessibility team (if you are GitHub staff) for advice.
+
+## Additional resources
+
+- [Your tooltips are bogus](https://heydonworks.com/article/your-tooltips-are-bogus/)
+- [erb lint rule: NoAriaLabelMisuse](https://github.com/github/erblint-github/blob/main/docs/rules/accessibility/no-aria-label-misuse.md)
+- [Tooltip migration linter](https://github.com/opf/primer_view_components/blob/main/lib/primer/view_components/linters/tooltipped_migration.rb)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-10-09: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/tooltip.mdx">primer/design <code>content/components/tooltip.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/b9ad2cf8c261957b09d13117241eb5f08c45c44e"><code>b9ad2cf</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

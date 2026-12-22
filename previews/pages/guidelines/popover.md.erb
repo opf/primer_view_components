@@ -1,0 +1,34 @@
+---
+title: "Popover"
+data:
+  components:
+    - Primer::Beta::Popover
+---
+
+Popover is used to bring attention to specific user interface elements.
+
+**Class:** `Primer::Beta::Popover`
+
+<%= embed Primer::Beta::PopoverPreview, :playground, panels: %i[source params] %>
+
+---
+
+## Usage
+
+The popover component is used to deliver context-specific information and functionality. It’s a small dialog to bring attention to specific user interface elements. It can provide additional information, options, or actions related to a specific element or task. Popovers can be helpful for flows that require light onboarding or instruction.
+
+Popovers may contain text, links, and buttons. Their content goes in the `body` slot, with an optional `heading` slot (an `h4` by default). Pass `large: true` to the `body` slot for a wider popover.
+
+Popover supports various caret positions, which you can specify with `caret:` on the `body` slot, though the default is `:top`. The other values are `:top_left`, `:top_right`, `:bottom`, `:bottom_left`, `:bottom_right`, `:left`, `:left_top`, `:left_bottom`, `:right`, `:right_top` and `:right_bottom`. Note that the `:top_left`, `:bottom_left`, `:top_right`, and `:bottom_right` values modify the horizontal alignment of the popover.
+
+<a href="https://user-images.githubusercontent.com/586552/227022626-625dad35-47d5-46ac-ba64-3c1285a37410.png">Image on GitHub: A popover component example</a>
+
+## Best practices
+
+Use sparingly to avoid cognitive overload. Though they can be used for a variety of things, they should be used sparingly to avoid cognitive overload. It's important to consider the context in which the popover appears. Are there other popovers on the page? Does it appear on page load, or require the user to open the popover?
+
+Unlike other messaging components, popovers should never include critical information (such as errors) and should always include a dismiss action.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-05-09: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/popover.mdx">primer/design <code>content/components/popover.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/029539fafc74fc674ce416f327a3ac2415ef4605"><code>029539f</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

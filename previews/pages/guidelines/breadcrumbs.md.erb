@@ -1,0 +1,51 @@
+---
+title: "Breadcrumbs"
+data:
+  components:
+    - Primer::Beta::Breadcrumbs
+---
+
+Breadcrumbs display the current page or context within the site, allowing them to navigate different levels of the hierarchy.
+
+**Class:** `Primer::Beta::Breadcrumbs`
+
+<%= embed Primer::Beta::BreadcrumbsPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://github.com/primer/design/assets/2313998/712e582d-6b51-4b03-a141-747fd31a30e9">Image on GitHub: An image of the breadcrumb component</a>
+
+## Usage
+
+Breadcrumbs are used to show taxonomical context on pages that are many levels deep in a site’s hierarchy. Breadcrumbs show and link to pages higher up in the ancestry.
+
+Breadcrumbs are most appropriate on pages that:
+
+- Are many levels deep on a site
+- Do not have a section-level navigation
+- May need the ability to quickly go back to the previous (parent) page
+- All items must contain links, with the last item as the user's current context
+
+## Anatomy
+
+Breadcrumbs are made of links (indicating parents), dividers, and the current page. The default breadcrumbs component can be modified to change the number of items within the chain.
+
+<a href="https://github.com/primer/design/assets/2313998/068d9757-0a9c-46cd-a3b8-2720447d9fad">Image on GitHub: An image showing the anatomy of the breacrumb component</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Note: The space between items is set to 0px as the divider has padding built into it.</p>
+
+## Options
+
+### Breadcrumb length
+
+The breadcrumbs component doesn't limit the number of items within the chain.
+
+<a href="https://github.com/primer/design/assets/2313998/0007110c-0e54-4775-aeac-d8de1dfc916a">Image on GitHub: An image showing various breadcrumbs with different numbers of items in the breadcrumb chain</a>
+
+### Link target
+
+Each item takes an `href:` and an optional `target:`. Links open in the same frame (`"_self"`) by default.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-05-09: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/breadcrumbs.mdx">primer/design <code>content/components/breadcrumbs.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/e61f4098810feb26ef58f6de20adad57e6d0584f"><code>e61f409</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

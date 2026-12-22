@@ -8,7 +8,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, left, right]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
@@ -31,7 +31,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, left, right]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
@@ -50,7 +50,7 @@ module Primer
       # @param title [String] text
       # @param subtitle [String] text
       # @param button_text [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, left, right]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       def long_text(title: "Test Dialog", subtitle: nil, size: :medium, button_text: "Show Dialog", position: :center, position_narrow: :fullscreen)
@@ -195,7 +195,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
       # @param button_text [String] text
@@ -212,7 +212,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
       # @param button_text [String] text
@@ -229,7 +229,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, right, left]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
@@ -255,7 +255,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, right, left]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle
@@ -279,7 +279,7 @@ module Primer
       #
       # @param title [String] text
       # @param subtitle [String] text
-      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge]
+      # @param size [Symbol] select [small, medium, medium_portrait, large, xlarge, auto]
       # @param position [Symbol] select [center, left, right]
       # @param position_narrow [Symbol] select [inherit, bottom, fullscreen, left, right]
       # @param visually_hide_title [Boolean] toggle

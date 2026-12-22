@@ -1,0 +1,41 @@
+---
+title: "Tab nav"
+data:
+  components:
+    - Primer::Alpha::TabNav
+---
+
+<%= embed Primer::Alpha::TabNavPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+Each tab must have a unique text label for assistive technologies like screen readers. Avoid using tabs that only use an icon as their label. If an icon makes the tab easier to understand, consider pairing the icon with a text label.
+
+The tab nav is rendered as a `<nav>` navigation landmark, labelled with the required `label:` argument. `<nav>` should be reserved for main navigation links; for any other set of links, set `tag: :div`, and the label is set on the list of tabs instead. The selected tab (`selected: true`) is given `aria-current="page"`; if it doesn't represent the current page, set `aria: { current: true }` on it instead.
+
+Tabs may not overflow their container - they must be clickable without requiring the user to horizontally scroll. This is a violation of the [WCAG reflow criteria](https://www.w3.org/WAI/WCAG21/Understanding/reflow.html).
+
+### Labeling counts
+
+If your tab shows a count of items, screen readers will read the number immediately after the tab's label. Consider whether it would sound awkward to the user, and add visually hidden text to help make it easier to understand what the number is for.
+
+For example, "Conversation 10" is confusing because there's no context for what the "10" is referring to. Instead, we can write our markup so screen readers will say "Conversation 10 comments".
+
+The `sr-only` class hides an element visually while keeping it available to screen readers, so that might look something like this:
+
+```erb
+<%%= render(Primer::Alpha::TabNav.new(label: "Pull request")) do |component| %>
+  <%% component.with_tab(selected: true, href: "…") do %>
+    Conversation
+    <%%= render(Primer::Beta::Counter.new(count: 10)) %><span class="sr-only">&nbsp;comments</span>
+  <%% end %>
+<%% end %>
+```
+
+### Keyboard navigation
+
+Each link in the tab nav should be a single Tab stop. The arrow keys should not move focus between tabs or activate tabs.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-06-26: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/tab-nav.mdx">primer/design <code>content/components/tab-nav.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/ad426885a1643f4d3d2d2471c6536994da46afc7"><code>ad42688</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

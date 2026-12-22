@@ -1,0 +1,116 @@
+---
+title: "Select panel"
+data:
+  components:
+    - Primer::Alpha::SelectPanel
+---
+
+The Select Panel is an anchored dialog that allows users to quickly navigate and select one or multiple items from a list. It includes a text input for filtering, and offers a footer for additional actions. Selections are applied as soon as an item is selected.
+
+**Class:** `Primer::Alpha::SelectPanel`
+
+<%= embed Primer::Alpha::SelectPanelPreview, :playground, panels: %i[source params] %>
+
+---
+
+[Image on GitHub: Interface showing selectable options for events, users, languages, and projects. Events include Announcements, Releases, Sponsors, Stars, and Repositories. User selection shows profiles such as six7, maximedegrve, TheDamianHdez. Language options include C, C#, C++, CoffeeScript, CSS, Dart, DM, Elixir. Project selection shows Proxima issues from multiple tests and other repositories.](https://github.com/user-attachments/assets/b0c1f1cb-0446-4767-9d19-c15b87b53fda)
+
+## Options
+
+### Single Selection
+
+[Image on GitHub: Select panel titled Change author with a search bar and a list of names including Jan Six, Maxime De Greve, Damian Hernandez, Joyce Lau, Lee Reilly, Gavin Nelson, Amy Burns, Lerè, Cole Bemis, Lukas Oppermann, and Sophie Shepherd.](https://github.com/user-attachments/assets/673b6671-47a8-46ed-9200-dc2a1710f374)
+
+For single-item selection, the panel closes immediately upon selection. The selected item is indicated by a checkmark. This is the default (`select_variant: :single`).
+
+### Multi Selection
+
+[Image on GitHub: Set labels select panel showing various labels including a11y design (checked), a11y sign-off, accessibility, area: accessibility, at risk, and blocked with a search bar at the top.'](https://github.com/user-attachments/assets/bcf32736-35c9-42c2-837a-6a62767bbcec)
+
+For multi-item selection, the panel remains open after each selection, allowing users to choose multiple items before closing the panel. Selections are visually indicated by faux checkboxes. Set `select_variant: :multiple`.
+
+With `select_variant: :none`, items can't be selected, for example in a list of links.
+
+### Footer
+
+[Image on GitHub: Select panel showing a list of users with checkboxes and names including Gavin Nelson, Amy Burns, Léré, Cole Bemis, Lukas Oppermann, and Sophie Shepherd. Below is an 'Add a new user' button. Adjacent is a labels select panel section with checkboxes for labels 'accessibility', 'at risk', and 'blocked', along with a 'Manage labels' link in the footer.](https://github.com/user-attachments/assets/7c1c4ad0-5fae-45fb-b932-006d3dd1aed4)
+
+An optional footer at the bottom (the `footer` slot) can include a link or button for additional actions.
+
+### Opening
+
+[Image on GitHub: Three buttons displayed: a gear icon button labeled 'Icon button', a dropdown button labeled 'Assignees: 2 people' with 'Button (internal label)' below, and another dropdown button labeled 'Assignees' with '2 people' as value and 'Button (external label)' below.](https://github.com/user-attachments/assets/90c9ffa3-302c-4a59-b8d3-5f8f747489bd)
+
+Select panels can be activated via a semantic button, added with the `show_button` slot, which can be either a regular button or an icon button (pass `icon:`). If the button represents the current selection, it must have an associated label, either internally (within the button) or externally (adjacent to the button). Pass `dynamic_label: true` to show the current selection in the button, and `dynamic_label_prefix:` for an internal label.
+
+## Anatomy
+
+[Image on GitHub: Label selection select panel with the options a11y design, a11y sign-off, accessibility, area: accessibility, at risk, and blocked, each with corresponding checkboxes. The header, list, input and footer is annotated.](https://github.com/user-attachments/assets/4eaaba98-1fa7-4d7a-a243-0007cd4cc1b4)
+
+The select panel consists of three main areas: a header, a scrollable list that can be filtered, and an optional footer:
+
+- **Header**: Includes a title (`title:`), an optional subtitle (the `subtitle` slot) and a close button.
+- **Input and List (scrollable)**: The scrollable list contains action list items, which can be either single or multi-select options. The input field allows users to quickly filter the list. It's shown by default and can be hidden with `show_filter: false`, unless the items are fetched with `fetch_strategy: :remote`; set its placeholder with `filter_placeholder:`.
+- **Footer**: Can contain an actionable button.
+
+## Best Practices
+
+### Empty State
+
+[Image on GitHub: Screen showing two search panels side by side. The left panel titled 'Set project' with a search bar displaying 'Search' and a message below stating 'You haven't created any projects yet' followed by 'Start your first project to organise your issues.' The right panel titled 'Filter by language' with a search bar containing 'CSA' and a message below stating 'No language found for CSA' followed by 'Adjust your search term to find other languages.' Both panels have no items or matches](https://github.com/user-attachments/assets/7e4568fa-60be-44a3-b968-f2f0b6dcbb94)
+
+When no results are available, offer users an explanation instead of leaving a blank space. There can be various reasons for the absence of results. It could be due to the search or filter input value not matching any available data, or it could be because the user has yet to generate any data to display. Set the message with `no_results_label:` ("No results found" by default).
+
+### Loading
+
+[Image on GitHub: Three stages of an 'Assign people' select panel. The first stage shows an empty search bar with a spinner and 'Fetching people...' text. The second stage displays the same search bar with skeleton loaders. The third stage shows a search for 'six' with a list of users, including avatars and names such as 'Jan Six', 'Manuel Muñoz Solera', and 'Vinicius Depizzol'.](https://github.com/user-attachments/assets/bcd1e1d7-ad71-4820-ba8f-487a0462137f)
+
+Provide visual cues to users when processes may take longer than expected. Use loading states at different stages to communicate effectively.
+
+1. **Initial**: A spinner is shown when retrieving initial data to prevent users from seeing an empty list. Its accessible label is set with `loading_label:`, and a visible description can be added with `loading_description:`.
+2. **Searching/Filtering**: When users search for new items, maintain their current selections and use a minimal loading state to indicate ongoing activity.
+
+### Current Selection
+
+[Image on GitHub: Three dropdown menus labeled Filter by language. The first menu on the left, labeled Default, shows the default state with C (first) and DM (fourth) selected. The middle menu, labeled After making a selection, shows C (first), C# (second), and DM (fourth) selected. The right menu, labeled When filtering, shows filtering with the search term C, displaying C (first) and C# (second) selected.](https://github.com/user-attachments/assets/12f4dd86-ec9b-4a9e-8246-e92bed87fa00)
+
+To make the current selection clear, display the selected items at the beginning of the list. This behavior should occur when opening the select panel, after users clear the input or when they change the filter value. Avoid reordering items after selection to prevent disorientation.
+
+### Error/Warning Handling
+
+[Image on GitHub: Two side-by-side author select panels with titles "Default values fail to load" (left) and "Search fails" (right). Left dialog shows "We couldn’t load the authors" with a red warning icon, search bar, placeholder text: "Try again or if the problem persists contact support." Right dialog shows search for "max," listing authors including "six7," "maximedegreve," and others, but an error states "We couldn’t load the authors" with a red warning icon below the title.](https://github.com/user-attachments/assets/272174b3-7f32-45cc-8ad1-9b063f8d98a4)
+
+When things don't work as expected, or users need to be informed about important issues, we handle these scenarios appropriately. If default values fail to load, we display an error placeholder to inform the user (customizable with the `preload_error_content` slot). When users search for new values and the search fails, we display an error message above the input (customizable with the `error_content` slot, in a banner with `banner_scheme: :danger` or `:warning`).
+
+## Behavior
+
+The select panel opens when the trigger button is activated by a click, `Enter`, or `Space`.
+
+### Interactions
+
+Focus is initially placed on the input field. Users can type to filter the list, press `ArrowDown` to move focus to the list, or press `Enter` to select the first item. In the list, users navigate using `ArrowUp` and `ArrowDown`.
+
+### Closing
+
+The select panel can be closed by clicking the trigger button again, the close button, clicking outside the panel, or pressing the `Esc` key.
+
+### Keyboard Navigation
+
+| Key           | Description                                                                                                          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Tab`         | Move focus forward between interactive controls and widgets within the dialog.                                       |
+| `Shift + Tab` | Move focus backward between interactive controls and widgets within the dialog.                                      |
+| `Enter`       | Select items in the list or activate buttons or links within the select panel. In the input, selects the first item. |
+| `Space`       | Type a space in the input or activate buttons or links within the select panel.                                      |
+| `ArrowDown`   | Navigate forward through items in the list. If focus is on the last item, `ArrowDown` moves focus to the first item. |
+| `ArrowUp`     | Navigate backward through items in the list. If focus is on the first item, `ArrowUp` moves focus to the last item.  |
+| `Home`        | Move focus to the first item in the list.                                                                            |
+| `PageUp`      | Move focus to the first item in the list.                                                                            |
+| `End`         | Move focus to the last item in the list.                                                                             |
+| `PageDown`    | Move focus to the last item in the list.                                                                             |
+| Letter keys   | Move focus to the next item in the list that starts with that letter.                                                |
+| `Esc`         | Close the select panel.                                                                                              |
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-08-07: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/selectpanel.mdx">primer/design <code>content/components/selectpanel.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/0b0068c26c4304828b53ba5b38423aa506df2d73"><code>0b0068c</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

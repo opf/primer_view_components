@@ -1,0 +1,35 @@
+---
+title: "Tab panels"
+data:
+  components:
+    - Primer::Alpha::TabPanels
+---
+
+<%= embed Primer::Alpha::TabPanelsPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+### Keyboard navigation
+
+Tabs, like all interactive elements, can be activated using a cursor or keyboard.
+
+When a user moves focus into the `tablist` using the Tab key, the active tab should be focused. A `tablist` is only a single Tab stop. Once focused, navigation through the `tablist` can then conducted with Left, Right, Home, and End keypresses.
+
+<a href="https://user-images.githubusercontent.com/2313998/231858246-ea2439b5-9e49-4b9b-a047-5ea05b0d2b4c.mp4">Video on GitHub</a>
+
+### Other a11y guidance
+
+Tab nav and tab panels are almost identical. Reference the [tab nav accessibility guidelines](tab_nav#accessibility) for more guidance.
+
+| Key(s)                                                                                                                                                         | Description                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Tab        | Moves focus from the tablist to the tab panel or next focusable node.                                |
+| Enter or Space | Activates the focused tab.                                                                       |
+| ArrowLeft  | Activates the previous tab. If a user is focused on the first tab, wrap to activate the last tab.    |
+| ArrowRight | Activates the mext tab. If a user is focused on the last tab, wrap to activate the first tab.        |
+| Home       | Activates the first tab.                                                                             |
+| End        | Activates the last tab.                                                                              |
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2023-06-26: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/tab-panels.mdx">primer/design <code>content/components/tab-panels.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/ad426885a1643f4d3d2d2471c6536994da46afc7"><code>ad42688</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

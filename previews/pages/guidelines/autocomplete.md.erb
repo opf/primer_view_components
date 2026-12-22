@@ -1,0 +1,68 @@
+---
+title: "Autocomplete"
+data:
+  components:
+    - Primer::Beta::AutoComplete
+    - Primer::Alpha::AutoComplete
+---
+
+Autocomplete allows users to quickly filter through a list of options and pick one or more values for a field.
+
+**Classes:** `Primer::Beta::AutoComplete`, `Primer::Alpha::AutoComplete`
+
+<%= embed Primer::Beta::AutoCompletePreview, :playground, panels: %i[source params] %>
+
+---
+
+## Overview
+
+The autocomplete component is an enhanced text input that makes it easier to choose a value from a long list of options. The list of options is fetched from the server at `src` as the user types, and is displayed when a user focuses an input that has a value. To also show the list when the input is empty, set the `fetch-on-empty` attribute.
+
+## Anatomy
+
+Autocomplete is made up of a form input field, label, and overlay of menu options. The label (`label_text:`) is required but may be visually hidden (`visually_hide_label: true`). Optionally, a leading visual (`with_leading_visual_icon`) and/or clear button (`show_clear_button: true`) may be displayed.
+
+[Image on GitHub: autocomplete component diagram with an input label stating pick a branch, empty focused input field with a search icon and clear button, and an overlay menu listing search options](https://user-images.githubusercontent.com/18661030/170589956-7c0f2498-b55c-4013-8c99-ef5bc1844218.png)
+
+## Usage
+
+### Text input
+
+The Autocomplete text input has the same design functionality and properties as a regular text input: size options (`size:` `:small`, `:medium` or `:large`), full width (`full_width: true`), a placeholder, a leading visual, a clear button as trailing action, the `disabled:` and `invalid:` states, and the `inset:` and `monospace:` styles. When an item is selected from the menu, it will display in the input as regular text.
+
+### Menu
+
+The menu is a list of options for the field's value. It appears as a list in a popover below the input that the user may select a value from. Its maximum width is set with `width:` (`:auto` by default, or `:small`, `:medium`, `:large`, `:xlarge` or `:xxlarge`). The menu uses Overlay and ActionList designs for size, structure and interaction.
+
+#### Menu item rendering
+
+By default, menu items are rendered as a single line of text. Each option is rendered with `Primer::Beta::AutoComplete::Item`, which uses the [Action List](action_list) item design and can have a leading visual (an octicon or avatar), a trailing visual (an octicon, label or counter), a description (`description_variant: :block` or `:inline`), and a disabled state.
+
+  <a href="https://user-images.githubusercontent.com/18661030/170601327-97307d21-a33c-4a9f-9e2f-ad9e444a161d.png">Image on GitHub: opened autocomplete menu stating: no selectable options</a>
+
+If no options are available based on the search term, the menu should display a message such as "No selectable
+options", rendered in the server's results with `Primer::Beta::AutoComplete::NoResultItem`. Keep the message concise.
+
+  <a href="https://user-images.githubusercontent.com/18661030/170589959-73608127-771d-4f7e-a78d-11b31433141d.png">Image on GitHub: opened autocomplete menu with an add item action</a>
+
+If a user is not limited to a pre-defined list of options, an additional item can be rendered in the menu to select
+the value that has been typed into the text input.
+
+  <a href="https://user-images.githubusercontent.com/18661030/170589963-ab3e211b-1082-4fdb-928e-eddd2b773ba3.png">Image on GitHub: opened autocomplete menu with a loading spinner</a>
+
+A loading indicator should be displayed while the data for the list of options is being populated. The loading
+indicator helps the user understand that the list is not empty, it's just not done loading.
+
+## Sort and filter behavior
+
+### Sorting
+
+The order of the items should be ordered in a way that makes it easy for a user to find a specific value. This could mean items may be ranked by how likely a user is to pick that option (for example, ordering labels by the number of times they've been used in that repository), or it could simply be in alphabetical order.
+
+### Filtering
+
+Menu items are filtered by the server: the value of the text input is sent to `src` in the `q` parameter, and the server returns the options that match it. Matching should generally be case-insensitive, but other filtering logic can be applied if that does not make sense for your use case. However, it is strongly discouraged to disable filtering entirely.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-08-14: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/autocomplete.mdx">primer/design <code>content/components/autocomplete.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/4b58b113571ddedf8bdc5a8f5c8e34953bfb4d0c"><code>4b58b11</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

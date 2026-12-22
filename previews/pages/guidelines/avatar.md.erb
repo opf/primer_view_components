@@ -1,0 +1,48 @@
+---
+title: "Avatar"
+data:
+  components:
+    - Primer::Beta::Avatar
+---
+
+Avatar is an image that represents a user or organization.
+
+**Class:** `Primer::Beta::Avatar`
+
+<%= embed Primer::Beta::AvatarPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/586552/203206390-f57e83e5-6950-4036-8e67-869ca99f510c.png">Image on GitHub: An image showing two different avatars, a user and an organization.</a>
+
+## Usage
+
+Use avatars to represent users, organizations, bots, or teams. On GitHub, avatars are either rounded squares or circles.
+
+## Options
+
+### Size
+
+Avatars start at 16px and increment by base-4 until 24px. From 24px, the scale switches to base-8 up to 48px, followed by 64px and 80px.
+80px is the largest size in this scale, and 20px is the default.
+
+<a href="https://user-images.githubusercontent.com/586552/207139770-429f7327-c3e5-4e38-aa58-185a03d82304.png">Image on GitHub: An image showing avatars ranging in size from smallest to largest.</a>
+
+### Shape
+
+Avatars appear as two different shapes, each with their own functional purpose.
+
+- **Circle avatars** (the default) represent individual people.
+- **Square avatars** represent non-human entities, such as bots, teams, or organizations
+
+### Link
+
+An avatar can link to a URL, for example to the profile of the user or organization it represents. A linked avatar can also show a tooltip on hover.
+
+## Related components
+
+- [Avatar stack](avatar_stack)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-07-03: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/avatar.mdx">primer/design <code>content/components/avatar.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/827653bad220f1c3570ba16acff00c1aac1d0cd6"><code>827653b</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

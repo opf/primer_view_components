@@ -1,0 +1,80 @@
+---
+title: "Textarea"
+data:
+  components:
+    - Primer::Alpha::TextArea
+---
+
+Textarea is used to set a value that is multiple lines of text.
+
+**Class:** `Primer::Alpha::TextArea`
+
+<%= embed Primer::Alpha::TextAreaPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/2313998/226424284-25f5e2d1-4986-48b3-b856-20a227925eae.png">Image on GitHub</a>
+
+## Usage
+
+Use a textarea to allow users to input a long string of free-form text.
+
+### States
+
+<a href="https://user-images.githubusercontent.com/2313998/226424285-ba0f63cb-f1fe-42bb-b5f4-1a77ec8f69f5.png">Image on GitHub</a>
+
+**Focused:** The input has been navigated to and is ready to accept input.
+
+**Disabled:** The input cannot accept input or become focused.
+
+**Invalid:** The value failed validation.
+
+For more information about the "invalid" state, see the [validation section](../patterns/forms#validation) of the form design pattern guidelines.
+
+## Anatomy
+
+<a href="https://user-images.githubusercontent.com/6905903/274239156-064abae9-6d16-4c1a-b673-ec8f96429ed9.png">Image on GitHub</a>
+
+**Label (required):** The input's title. It should be as concise as possible and convey the purpose of the input. The label may be visually hidden in rare cases, but a label must be defined for assistive technologies such as a screen reader.
+
+**Required indicator:** Indicates that a value is required. Must be shown for any required field, even if all fields in the form are required.
+When using symbols -e.g., an asterisk (*)- to indicate particular fields are required within a form, consider adding a "Required fields are marked with an asterisk (\*)" message at the top of the form for extra clarity.
+
+**Input (required):** Accepts user free-form text input
+
+**Caption:** Provides additional context about the field to help users fill in the correct data or explain how the data will be used. Caption text should be as short as possible. Caption text may be displayed at the same time as a validation message, or it may be hidden if it only provides redundant information.
+
+**Validation message:** A single validation message may be displayed to provide helpful information for a user to complete their task. It is most commonly used to explain why a value is invalid so they can correct it and submit the form.
+
+## Options
+
+### Width
+
+<a href="https://user-images.githubusercontent.com/2313998/226424288-001f5f16-94d3-445e-8e61-d7f18acd39b5.png">Image on GitHub</a>
+
+By default, a textarea fills the width of its parent element (`full_width: true`).
+
+You can limit its width with `input_width:` (`:xsmall`, `:small`, `:medium`, `:large`, `:xlarge` or `:xxlarge`).
+
+### Height
+
+<a href="https://user-images.githubusercontent.com/2313998/226424290-d32d48a0-9b6b-4899-8c45-2031bbd09a1f.png">Image on GitHub</a>
+
+By default, a textarea has the browser's default height.
+
+You can change this to be any number of lines with the HTML `rows:` attribute. Consider the length of the expected value to set a height.
+
+If the height of the content exceeds the height of textarea, users can scroll the content or resize the textarea.
+
+### With a character limit
+
+With `character_limit:`, a counter below the textarea shows how many characters are left. When the value is longer than the limit, the counter shows how many characters are over and the textarea is marked as invalid.
+
+## Related links
+
+- [Forms](../patterns/forms)
+- [Text input](text_input)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-09-20: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/textarea.mdx">primer/design <code>content/components/textarea.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/0163f338a2d727cba46240da479feb5660814492"><code>0163f33</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

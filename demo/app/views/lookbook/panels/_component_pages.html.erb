@@ -1,0 +1,13 @@
+<% page_controller = Lookbook.config.page_controller.constantize.new.tap { |c| c.request = request } %>
+<div class="p-4 w-full min-h-full h-max bg-lookbook-prose-bg">
+  <% pages.each do |page| %>
+    <%= lookbook_render :prose, markdown: false, class: "max-w-none" do %>
+      <p>
+        <%= link_to "Open #{page.title} #{page_name} as a page", lookbook_page_path(page.lookup_path), target: "_top" %>
+      </p>
+      <%= render "lookbook/panels/docs_html",
+                 html: page_controller.render_page(page),
+                 base_path: File.dirname(lookbook_page_path(page.lookup_path)) %>
+    <% end %>
+  <% end %>
+</div>

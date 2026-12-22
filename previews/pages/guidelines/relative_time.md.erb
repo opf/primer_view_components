@@ -1,0 +1,121 @@
+---
+title: "Relative time"
+data:
+  components:
+    - Primer::Beta::RelativeTime
+---
+
+Relative time displays time in a way that is clear, concise, and accessible.
+
+**Class:** `Primer::Beta::RelativeTime`
+
+<%= embed Primer::Beta::RelativeTimePreview, :playground, panels: %i[source params] %>
+
+---
+
+## Overview
+
+All dates and times displayed should use the relative time component, which is able to format and localise dates into the users given locale, as well as display times relative to the current date, while also updating in real-time.
+
+Dates and times almost always appear [relative](#relative-dates) to the current date, using short-hand formats to help users quickly determine how old something is or how soon something will be. For this, we use the relative time component which displays dates rounded to the nearest unit, for example, "1 minute ago" or "3 weeks ago". For dates that are more than 30 days from the current date, it can be more useful to display the date-time, as these items are less "current" and more "historical".
+
+Some dates are especially sensitive and always should be displayed in a [precise](#precise-dates) date-time format, such as the creation or expiration of certificates and keys. When a user needs to take action before a particular time (such as an expiry date) then the precise date time should be displayed. These should display the weekday, the date, the month, and the year (if the year is not the current year), for example, "Thursday, 26 August 2021" or "Saturday, 31 December 2022".
+
+Some dates and times represent the start or (expected) end of an actively running task, for these the [elapsed or remaining](#elapsed-or-remaining-dates) time should be displayed, as this information is more useful than when a task started. This format should display all units that are greater than zero, for example, "2 minutes, 24 seconds" or "8 hours, 15 seconds". For ephemeral tasks where timing needs to be quickly consumed, or where a lot of times may be displayed together, a compact time notation can be used, for example, "2m 24s" or "8h 15s".
+
+## Usage
+
+This component does not include any styling. It formats a timestamp as a localized string or as relative text that auto-updates in the user's browser.
+
+## Options
+
+### Relative dates
+
+#### Past dates
+
+For past dates, the relative time component outputs different formats depending on the time difference. Within 30 days (the default threshold, which can be changed), the output shows a relative time[^1] in the format of `X seconds/minutes/hours/days/weeks ago`. If the time difference is less than 10 seconds, it shows `now`. If the date is further in the past, the date time[^2] format `on MMM D` is used. If the date is in the past years, the output uses the long format[^3].
+
+[^1]: Relative time data is derived from the [Intl.RelativeTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat) API.
+[^2]: Date time data is derived from the [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) API.
+[^3]: The long format output depends on the language of the component or the page it's on (English if none is set). For example, it will be `on MMM D, YYYY` for US English that uses month-day-year order, or `on D MMM YYYY` for British English that uses day-month-year order.
+
+| Time difference | Format                           | Examples                                                                                       |
+| --------------- | -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| < 10 seconds    | now                              | `now`                                                                                          |
+| < 30 days       | X seconds/minutes/hours/days/weeks ago | `1 minute ago`, `5 minutes ago`, `1 hour ago`, `3 hours ago`, `yesterday`, `2 weeks ago` |
+| > 30 days       | on MMM D                         | `on Nov 18`                                                                                    |
+| Past year       | localised                        | `on Nov 18, 2021` (US English), `on 18 Nov 2021` (British English)                             |
+
+<p>
+  <a href="https://github.com/primer/design/assets/912236/d1e21038-edb6-4897-8ae7-778fd377a3ae">Image on GitHub: Relative time examples</a>
+</p>
+
+#### Future dates
+
+Future dates also use different formats depending on the time difference. If the future date is due to happen within 30 days, the relative time outputs the format of `in X seconds/minutes/hours/days/weeks`. If the time difference is less than 10 seconds, it shows `now`. If the date is further in the future, the format `on MMM D` is used. If the date is in the next year or further, the output uses the long format[^3].
+
+| Time difference | Format                                | Examples                                                                              |
+| --------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
+| < 10 seconds    | now                                   | `now`                                                                                 |
+| < 30 days       | in X seconds / minutes / hours / days / weeks | `in 1 minute`, `in 2 minutes`, `in 1 hour`, `in 7 hours`, `tomorrow`, `in 2 weeks` |
+| > 30 days       | on MMM D                              | `on Nov 18`                                                                           |
+| Next year       | localised                             | `on Aug 26, 2025` (US English), `on 26 Aug 2025` (British English)                    |
+
+#### Standalone
+
+The relative dates can be used within a sentence, following the action that it's relative to, or as an independent elements when the content and the surrounding elements make it clear what the time is related to.
+
+<a href="https://github.com/primer/design/assets/912236/2f59aa2a-c8b0-4345-896c-a7feb74615c2">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Use standalone relative dates on items where its title references the action.</p>
+
+<a href="https://user-images.githubusercontent.com/912236/208956687-503e9f34-2e95-46d1-9333-cd9cc7238ed3.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Use standalone relative dates a timeline item where the section title references the action.</p>
+
+#### Links
+
+The relative dates are used as plain text in most cases. However, they can be used to point to a list of historical changes, a timeline, or as an anchor link for nested information in a view. For example, a date could be used to link to a comment in a conversation thread.
+
+<a href="https://user-images.githubusercontent.com/912236/208957419-46174cce-00c1-4d18-8551-62c7a89c8148.png">Image on GitHub: A relative time as a link to a comment in a conversation.</a>
+
+#### Responsive design and micro format
+
+Relative dates must remain readable and accessible in different screen sizes. We encourage to use long date formats (e.g. `2 months ago`) instead of the `micro` format (e.g. `2mo`) on mobile screens or narrow spaces, as it can be difficult for users to understand, it doesn't support browser translation, and causes issues with assistive technologies. For example, some screen readers, such as VoiceOver for mac, will read out `1m` as `1 meter`.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/912236/209098128-37111f46-3b53-4201-82d3-be5721effe5a.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use readable, long date formats, and adapt the layout to the available space.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/912236/209098133-3452047c-4931-4460-bb3b-d4b9d9e51fb4.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use narrow date formats, specially if there's a prominent space available or the layout can be adapted to the screen size.</p> </div> </div>
+
+### Precise dates
+
+For dates that needs to represent a precise date and time which the user should be aware of, dates should be displayed in a precise format that includes the weekday, date, month and if appropriate the hours minutes and seconds. This will take the format of `weekday, MMM D, YYYY, HH:MM:SS [AP]M`. The placement of these items may be different depending on locale. To always show the precise date instead of a relative one, set the threshold to zero (`"P0S"`) and choose the parts to show: weekday, day, month, year, hour, minute, second and time zone name.
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/design/assets/912236/151e9910-54a1-4f47-b6a3-f2ce084b9831">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates for future relevant dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/912236/209115031-e493457c-f62b-454a-ab52-4ec62b17ce11.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for future specific dates.</p> </div> </div>
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/912236/209114717-1019f9f1-d0ae-4342-8ae3-849eda5dd835.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates when the user needs to know the exact time of past dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/912236/209114722-6eedf092-49b2-4c61-8657-1a462710ebee.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for past specific dates.</p> </div> </div>
+
+### Elapsed or remaining dates
+
+For dates which represent the start or (expected) end of a currently running task or job, it is more useful to display the elapsed time since the task began, or remaining time until the task ends. This takes the compact format of `Xy Xmo Xd Xh Xm Xs` by default, or the long format of `X years, X months, X days, X hours, X minutes, X seconds` with the long format style. Any `0` values will not be displayed. For some tasks where the expected end time is further away and second precision is not needed, it may be useful to display less precise data, such as down-to-the-day, taking the format of `Xy Xmo Xd`.
+
+| Precision | Format            | Examples                              |
+| --------- | ----------------- | ------------------------------------- |
+| second    | Xy Xmo Xd Xh Xm Xs | `4s`, `5m 32s`, `1d 4h 32s`             |
+| day       | Xy Xmo Xd          | `2y 3mo`, `2y 8mo 5d`, `2mo 2d`, `1y 4d` |
+
+  <a href="https://user-images.githubusercontent.com/912236/209115404-1100b345-da19-4d17-b42b-b78c2619cec9.png">Image on GitHub</a>
+
+<p style="color:#59636e;font-size:14px;margin-top:4px">Use elapsed dates to represent the duration of a single or multiple running tasks.</p>
+
+### Word formatting
+
+By default, the time will be prefixed with "on", but this can be customized.
+
+Month names are abbreviated by default (`Nov`), but they may be written out in full, narrowed or shown as numbers. A weekday name, written out in full or abbreviated, can be added.
+
+### Number formatting
+
+Any part of the time can be rendered with or without a leading zero.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-08-21: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/relative-time.mdx">primer/design <code>content/components/relative-time.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/f3524f71e053bf2d3ba61defe09703572d322ab4"><code>f3524f7</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

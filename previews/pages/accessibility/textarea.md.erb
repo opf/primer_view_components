@@ -1,0 +1,20 @@
+---
+title: "Textarea"
+data:
+  components:
+    - Primer::Alpha::TextArea
+---
+
+<%= embed Primer::Alpha::TextAreaPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+- Textareas must be labeled. The label may be visually hidden, but visible labels are preferred.
+- [Placeholder text](https://primer.style/accessibility/patterns/placeholders/) is **never** an acceptable substitute for a label because:
+    - The placeholder text disappears as soon as the input has a value
+    - Placeholder text colors are typically too light to meet the minimum color contrast ratio required for accessibility
+    - Screen readers do not read placeholder text as a label
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-09-20: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/textarea.mdx">primer/design <code>content/components/textarea.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/0163f338a2d727cba46240da479feb5660814492"><code>0163f33</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

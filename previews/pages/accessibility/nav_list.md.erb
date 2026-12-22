@@ -1,0 +1,21 @@
+---
+title: "Nav list"
+data:
+  components:
+    - Primer::Alpha::NavList
+    - Primer::Beta::NavList
+---
+
+<%= embed Primer::Beta::NavListPreview, :playground, panels: %i[source params] %>
+
+## Accessibility
+
+Nav lists must always be labeled for assistive technologies: with a heading, or, if the nav list has no heading, with an `aria-label`. Nav list items are links, so they should never contain buttons or other clickable elements.
+
+### Leading Visuals
+
+Leading visuals are intended to be decorative only; the context of the leading visual should be provided in the item's label. Leading visual icons are hidden from assistive technologies and can't be given an `aria-label`, and the avatar of an avatar item is presentational, so only the label and any trailing visuals are included in the item's accessible name.
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-09-16: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/nav-list.mdx">primer/design <code>content/components/nav-list.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/b2f6ee8f23d4dffd9df66ce2d635dfbf3f3e1ccb"><code>b2f6ee8</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>

@@ -1,0 +1,127 @@
+---
+title: "Text input"
+data:
+  components:
+    - Primer::Alpha::TextField
+---
+
+Text input is used to set a value that is a single line of text.
+
+**Class:** `Primer::Alpha::TextField`
+
+<%= embed Primer::Alpha::TextFieldPreview, :playground, panels: %i[source params] %>
+
+---
+
+<a href="https://user-images.githubusercontent.com/2313998/224445194-dceef3a4-25f3-4d0e-a1f4-fdaf868f6179.png">Image on GitHub</a>
+
+## Usage
+
+Use a text input to allow users to input short free-form text. It may also be used as a number input when `type: :number` is passed to the component.
+
+### States
+
+<a href="https://user-images.githubusercontent.com/2313998/224445195-5a403459-ad36-452c-a6c6-7534eb78f3df.png">Image on GitHub</a>
+
+**Focused:** The input has been navigated to and is ready to accept input.
+
+**Disabled:** The input cannot accept input or become focused.
+
+**Loading:** Some process has been initiated by the input but has not finished. The loading indicator replaces the leading visual.
+
+**Invalid:** The value failed validation.
+
+**Valid:** The value passed validation. This state is only shown for text inputs with `auto_check_src`, when the server's success response contains a message.
+
+For more information about the "valid" and "invalid" states, see the [validation section](../patterns/forms#validation) of the form design pattern guidelines.
+
+### Best practices
+
+- Only use placeholder text to show an example of the expected input. Never use placeholder text for critical information.
+- Use the width of the text input to give users a hint about how long the value is expected to be
+- If your field accepts free-form text _or_ an option from a predetermined list, consider using an [autocomplete input](autocomplete)
+
+## Anatomy
+
+<a href="https://user-images.githubusercontent.com/6905903/274238980-22a35352-95c7-49bb-8b35-3c8741426b89.png">Image on GitHub</a>
+
+**Label (required):** The input's title. It should be as concise as possible and convey the purpose of the input. The label may be visually hidden in rare cases, but a label must be defined for assistive technologies such as a screen reader.
+
+**Required indicator:** Indicates that a value is required. Must be shown for any required field, even if all fields in the form are required.
+
+**Input (required):** Accepts user free-form text input
+
+**Leading visual:** An icon to reinforce the purpose of the input. Appears before the input's value.
+
+**Trailing visual:** An icon, a short piece of text, a label or a counter. Appears after the input's value.
+
+**Trailing action:** A button that clears the input.
+
+**Caption:** Provides additional context about the field to help users fill in the correct data or explain how the data will be used. Caption text should be as short as possible. Caption text may be displayed at the same time as a validation message, or it may be hidden if it only provides redundant information.
+
+**Validation message:** A single validation message may be displayed to provide helpful information for a user to complete their task. It is most commonly used to explain why a value is invalid so they can correct it and submit the form.
+
+## Options
+
+### Sizes
+
+<a href="https://user-images.githubusercontent.com/2313998/224445197-4b71262c-e1cc-4495-88d5-e46c6474d3cc.png">Image on GitHub</a>
+
+A text input can be made smaller or larger depending on the context it's being used in: `size:` can be `:small`, `:medium` (the default) or `:large`.
+
+You can make an input smaller if it is being used in a tight space with other small elements. You can make an input larger if it's in an open space or feels out of proportion with adjacent large elements.
+
+### Width
+
+<a href="https://user-images.githubusercontent.com/2313998/224445198-7217e528-ed15-4fe9-aba9-264c7bc62e1b.png">Image on GitHub</a>
+
+By default, a text input fills the width of its parent element (`full_width: true`).
+
+However, you can limit its width with `input_width:` (`:xsmall`, `:small`, `:medium`, `:large`, `:xlarge` or `:xxlarge`). When setting a custom width, consider the length of the expected value.
+
+### Monospace
+
+<a href="https://user-images.githubusercontent.com/2313998/224445199-c8f27a2b-18e3-4ac7-9764-1d32b1fdc9c7.png">Image on GitHub</a>
+
+The value of the text input may be rendered in a monospace font (`monospace: true`). Use this variant for inputs related to code. For example, setting a personal access token in a configuration.
+
+### Inset
+
+The text input may be rendered in a visually inset state (`inset: true`): it has a muted background color until it is focused.
+
+### With a trailing action
+
+<a href="https://user-images.githubusercontent.com/2313998/224445201-7f81cf2c-992c-470b-b702-4b45d57c3234.png">Image on GitHub</a>
+
+A trailing action is an icon button that clears the input (`show_clear_button: true`). Its accessible label defaults to "Clear" and can be changed with `clear_button_label:`.
+
+Avoid using a trailing action with a trailing visual.
+
+### With leading and trailing visuals
+
+<a href="https://user-images.githubusercontent.com/2313998/224445202-42904c00-1eff-4f57-98ae-045020688b11.png">Image on GitHub</a>
+
+Leading and trailing visuals are typically shown as an icon to reinforce the purpose of the input.
+
+The leading visual (`leading_visual:`) is always an icon. The trailing visual (`trailing_visual:`) can be an icon, a short piece of text, a label or a counter. Icons are preferred, but text may be used to show a unit such as "minutes", "$", or "%".
+
+Avoid overwhelming the text input by using both a leading and trailing visual. If you're trying to provide more context about the input, consider using text in the input caption.
+
+#### Effects of loading state
+
+<a href="https://user-images.githubusercontent.com/2313998/224445204-0a43967d-fcd7-4cb6-92dd-51fcd25d95d7.png">Image on GitHub</a>
+
+When a text input is processing some action like performing a search, a loading indicator can be shown. To avoid a layout shift, the loading indicator replaces the leading visual. Set `leading_spinner: true` (which requires a `leading_visual`), and show or hide the indicator with the `showLeadingSpinner()` and `hideLeadingSpinner()` JavaScript methods of the `primer-text-field` element.
+
+### With a character limit
+
+With `character_limit:`, a counter below the input shows how many characters are left. When the value is longer than the limit, the counter shows how many characters are over and the input is marked as invalid.
+
+## Related links
+
+- [Forms](../patterns/forms)
+- [Autocomplete](autocomplete)
+
+---
+
+<small>Copyright © GitHub, Inc. Content as of 2024-09-30: taken from <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/content/components/text-input.mdx">primer/design <code>content/components/text-input.mdx</code></a>, last changed in commit <a href="https://github.com/primer/design/commit/731ae434534d8161b086891a35dd5db371c4f058"><code>731ae43</code></a>. Text used under the <a href="https://github.com/primer/design/blob/87f799f202ec95df15c99f473c9c0c803da8e6b3/LICENSE">MIT License</a>; images and videos are links to the originals on GitHub.</small>
