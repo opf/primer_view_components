@@ -7,7 +7,7 @@ data:
 
 Checkbox is a form control for single and multiple selections.
 
-**Rails:** `Primer::Alpha::CheckBox`
+**Class:** `Primer::Alpha::CheckBox`
 
 <%= embed Primer::Alpha::CheckBoxPreview, :playground, panels: %i[source params] %>
 
@@ -25,11 +25,9 @@ Checkboxes have static dimensions and three different states: rest (default), fo
 
 ### Selected states
 
-Checkboxes are capable of showing two forms of selection: checked (left) or indeterminate (right).
+Checkboxes are capable of showing two forms of selection: checked (left) or indeterminate (right). The indeterminate state has no argument: set the `indeterminate` property of the `<input>` with JavaScript.
 
 <a href="https://user-images.githubusercontent.com/586552/204883614-01743d25-1f7d-4261-b59d-8dd7ceaf29d3.png">Image on GitHub: An image showing checkboxes selected as checked and indeterminate</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">The indeterminate state is colored in some browsers (e.g. Safari) and grey in others (e.g. Chrome).</p>
 
 ### Best practices
 

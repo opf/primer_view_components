@@ -23,7 +23,7 @@ When using Octicons for leading and trailing visuals on individual menu items, n
 
 Every menu item must have a minimum target size of 24×24 CSS pixels. This is to ensure that the button is large enough to be easily activated by users with motor impairments.
 
-The currently focused menu item can be activated using <kbd>Space</kbd> or <kbd>Enter</kbd>. When a menu item is activated, the `ActionMenu` is closed, and the relevant functionality is executed. In the case of selectable menu items, the focused item is checked/unchecked, and the `ActionMenu` is closed.
+The currently focused menu item can be activated using <kbd>Space</kbd> or <kbd>Enter</kbd>. When a menu item is activated, the `ActionMenu` is closed, and the relevant functionality is executed. In the case of selectable menu items, the focused item is checked, and the `ActionMenu` is closed. In a multi-select `ActionMenu`, the focused item is checked/unchecked, and the `ActionMenu` stays open.
 
 When the `ActionMenu` is closed, focus returns to the most logical location in the page – in general, this is the trigger control that originally opened the `ActionMenu`.
 
@@ -31,25 +31,9 @@ See [focus management](https://primer.style/accessibility/design-guidance/focus-
 
   <a href="https://user-images.githubusercontent.com/18661030/226486487-b03672c1-c314-4be0-b96b-d4c348b2ff4d.png">Image on GitHub</a>
 
-<h4>Menu mnemonics</h4>
-When a menu is open, hitting a letter key for the first letter in an item to be selected will move focus to that item.
-If two items have the same first letter, the first item in the list will be focused first, and hitting the letter key
-again will focus the next item.
-
-### Inactive menu items vs disabled menu items
-
-Inactive menu items are still focusable and may execute actions, so they **should not** be marked as disabled using `aria-disabled`. For example, they might trigger a modal with information about an outage, which is still a valid action.
-
-This behavior is consistent with the behavior of inactive buttons. See the [button component accessibility guidelines](button#inactive-buttons-and-aria-disabled) and [inactive button guidelines](../guidelines/button#inactive) for more details.
-
-#### Inactive menu items:
-
-- Can be activated
-- Need to be able to get focus so screen reader users can "read" the message about it being inactive
-
 #### Disabled menu items:
 
-- Do not get focus
+- Get focus and are marked with `aria-disabled="true"`
 - Cannot be activated
 
 ### Built-in accessibility features
@@ -68,10 +52,6 @@ Menu items meet the minimum target size requirement, 24px × 24px.
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Enter      | Opens the menu. |
 | Space      | Opens the menu. |
-| ArrowDown  | Opens the menu. |
-| ArrowUp    | Opens the menu. |
-| ArrowLeft  | Opens the menu. |
-| ArrowRight | Opens the menu. |
 
 #### Menu items
 
@@ -87,11 +67,7 @@ Menu items meet the minimum target size requirement, 24px × 24px.
 | PageUp     | Move focus to first item                                        |
 | End        | Move focus to last item                                         |
 | PageDown   | Move focus to last item                                         |
-| Esc        | Close menu                                                      |
-
-### Implementation requirements
-
-The `ActionMenu` allows the use of `inactive` controls – controls that can still be focused, and even activated (for instance, to trigger an informative modal dialog informing the user why a particular item is marked as inactive). Currently, this state of a menu item is not conveyed programmatically, meaning that screen readers won't announce that an item is inactive. Make sure to include descriptive `inactiveText` to an `inactive` menu item, to clearly explain the status of the item to all users – and in particular, screen reader users, who won't otherwise be informed of the fact that an item is inactive.
+| Esc        | Close menu; in a submenu, closes the submenu and sets focus back to the parent item |
 
 ### How to test the component
 
@@ -99,7 +75,6 @@ The `ActionMenu` allows the use of `inactive` controls – controls that can sti
 
 - The menu items have sufficiently descriptive labels
 - If menu items include icons for their leading or trailing visuals, the purpose of the items is clear even without the icons (as these are only decorative and are not conveyed to screen reader users)
-- When using an `inactive` menu item, provide a descriptive `inactiveText` that explains why the item is inactive
 
 #### Component tests
 
@@ -112,10 +87,9 @@ The `ActionMenu` allows the use of `inactive` controls – controls that can sti
 - The correct keyboard interactions have been implemented
 - The menu can be closed using `Esc`
 - When moving keyboard focus away from the menu (using `Tab` / `Shift+Tab`) the menu is closed
-- When a menu item is selected, the menu is closed
+- When a menu item is selected, the menu is closed (except in a multi-select menu)
 - When the menu is closed, focus is programmatically moved back to the most appropriate element in the page – in general, the trigger element that opened the menu; this does not apply when the menu was closed as a result of a keyboard user explicitly navigating away from the menu (using `Tab` / `Shift+Tab`)
 - When a menu item is `disabled`, the item has `aria-disabled="true"`, but still receives focus
-- When a menu item is `inactive`, the item still receives focus
 
 Refer to the [W3C ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) for [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) and [actions menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/examples/menu-button-actions/).
 

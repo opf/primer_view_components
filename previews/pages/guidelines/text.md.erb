@@ -7,7 +7,7 @@ data:
 
 Text styles a string.
 
-**Rails:** `Primer::Beta::Text`
+**Class:** `Primer::Beta::Text`
 
 <%= embed Primer::Beta::TextPreview, :playground, panels: %i[source params] %>
 
@@ -19,13 +19,17 @@ This component is used to style text using Primer's typographic styles as define
 
 ## Options
 
+### Tag
+
+Text renders a `<span>` by default. Set `tag:` to render another element, such as `:p` or `:div`.
+
 ### Color
 
-Text can be colored using any of the [functional color tokens](../primitives/color#functional-variables). Only foreground colors should be used.
+Text can be colored using any of the [functional color tokens](../primitives/color#foreground). Only foreground colors should be used. Set the `color:` argument to one of `:default`, `:muted`, `:subtle`, `:accent`, `:success`, `:attention`, `:severe`, `:danger`, `:open`, `:closed`, `:done`, `:sponsors`, `:on_emphasis` or `:inherit`.
 
 ### Other typographic styles
 
-See Primer Primitives [typography](../primitives/typography#styles) for more details about Primer's typography system.
+Use the `font_size`, `font_weight`, `font_style`, `font_family`, `text_align`, `text_transform` and `word_break` arguments for other typographic styles. See Primer Primitives [typography](../primitives/typography) for more details about Primer's typography system.
 
 ## Related links
 

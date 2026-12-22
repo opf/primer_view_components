@@ -9,7 +9,9 @@ data:
 
 ## Accessibility
 
-Set `aria-current` to `"page"` to indicate that the item represents the current page. Set `aria-current` to `"location"` to indicate that the item represents the current location on a page.
+The selected tab (`selected: true`) is given `aria-current="page"` to indicate that the item represents the current page. If the selected tab doesn't represent the current page, for example in a nested set of tabs, set `aria: { current: true }` on it instead. Only one tab can be selected.
+
+The underline nav is rendered as a `<nav>` navigation landmark, labelled with the required `label:` argument. `<nav>` should be reserved for main navigation links; for any other set of links, set `tag: :div`, and the label is set on the list of tabs instead.
 
 ### Keyboard navigation
 

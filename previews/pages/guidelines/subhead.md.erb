@@ -7,7 +7,7 @@ data:
 
 Subhead denotes the title and start of a given section.
 
-**Rails:** `Primer::Beta::Subhead`
+**Class:** `Primer::Beta::Subhead`
 
 <%= embed Primer::Beta::SubheadPreview, :playground, panels: %i[source params] %>
 
@@ -21,11 +21,15 @@ Subhead is a heading component for the title and start of a given page section. 
 
 ### Options
 
-**Basic Subhead**: The basic Subhead is the simplest form of the Subhead component which shows only a text layer.
+**Basic Subhead**: The basic Subhead is the simplest form of the Subhead component which shows only a text layer: the `heading` slot.
 
-**Subhead with avatars and actions**: Avatars can be included next to the Subhead title, and actions can be added after the title.
+**Subhead with description and actions**: A short, one-line description can be added below the title with the `description` slot, and actions, such as a button or link, can be added to the right of the title with the `actions` slot.
 
-<a href="https://github.com/primer/design/assets/586552/b972eb5b-9af5-46dc-bf2b-6d3c2dc4ea53">Image on GitHub: Pagehead component showing variations including avatars and actions</a>
+**Heading size**: The heading is `:large` by default; set `size: :medium` on the `heading` slot for a smaller heading.
+
+**Danger**: Set `danger: true` on the `heading` slot to show the heading in bold, red text for dangerous content.
+
+**Spacing and border**: Set `spacious: true` to add space above the Subhead, and `hide_border: true` to remove the border below it.
 
 ---
 

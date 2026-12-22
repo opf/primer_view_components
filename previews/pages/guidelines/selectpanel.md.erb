@@ -5,9 +5,9 @@ data:
     - Primer::Alpha::SelectPanel
 ---
 
-The Select Panel is an anchored dialog that allows users to quickly navigate and select one or multiple items from a list. It includes a text input for filtering, supports item grouping, and offers a footer for additional actions. Changes are applied upon closing the panel.
+The Select Panel is an anchored dialog that allows users to quickly navigate and select one or multiple items from a list. It includes a text input for filtering, and offers a footer for additional actions. Selections are applied as soon as an item is selected.
 
-**Rails:** `Primer::Alpha::SelectPanel`
+**Class:** `Primer::Alpha::SelectPanel`
 
 <%= embed Primer::Alpha::SelectPanelPreview, :playground, panels: %i[source params] %>
 
@@ -21,29 +21,27 @@ The Select Panel is an anchored dialog that allows users to quickly navigate and
 
 [Image on GitHub: Select panel titled Change author with a search bar and a list of names including Jan Six, Maxime De Greve, Damian Hernandez, Joyce Lau, Lee Reilly, Gavin Nelson, Amy Burns, Lerè, Cole Bemis, Lukas Oppermann, and Sophie Shepherd.](https://github.com/user-attachments/assets/673b6671-47a8-46ed-9200-dc2a1710f374)
 
-For single-item selection, the panel closes immediately upon selection. The selected item is indicated by a checkmark. Set the `selectionVariant` prop on `ActionList` to `single`.
+For single-item selection, the panel closes immediately upon selection. The selected item is indicated by a checkmark. This is the default (`select_variant: :single`).
 
 ### Multi Selection
 
 [Image on GitHub: Set labels select panel showing various labels including a11y design (checked), a11y sign-off, accessibility, area: accessibility, at risk, and blocked with a search bar at the top.'](https://github.com/user-attachments/assets/bcf32736-35c9-42c2-837a-6a62767bbcec)
 
-For multi-item selection, the panel remains open after each selection, allowing users to choose multiple items before closing the panel to confirm their choices. Selections are visually indicated by faux checkboxes. Set the `selectionVariant` prop on `ActionList` to `multiple`.
+For multi-item selection, the panel remains open after each selection, allowing users to choose multiple items before closing the panel. Selections are visually indicated by faux checkboxes. Set `select_variant: :multiple`.
 
-### Groups
-
-Items can be grouped to provide additional context or to visually separate them. Each group can have a title for better organization.
+With `select_variant: :none`, items can't be selected, for example in a list of links.
 
 ### Footer
 
 [Image on GitHub: Select panel showing a list of users with checkboxes and names including Gavin Nelson, Amy Burns, Léré, Cole Bemis, Lukas Oppermann, and Sophie Shepherd. Below is an 'Add a new user' button. Adjacent is a labels select panel section with checkboxes for labels 'accessibility', 'at risk', and 'blocked', along with a 'Manage labels' link in the footer.](https://github.com/user-attachments/assets/7c1c4ad0-5fae-45fb-b932-006d3dd1aed4)
 
-An optional footer at the bottom can include a link or button for additional actions.
+An optional footer at the bottom (the `footer` slot) can include a link or button for additional actions.
 
 ### Opening
 
 [Image on GitHub: Three buttons displayed: a gear icon button labeled 'Icon button', a dropdown button labeled 'Assignees: 2 people' with 'Button (internal label)' below, and another dropdown button labeled 'Assignees' with '2 people' as value and 'Button (external label)' below.](https://github.com/user-attachments/assets/90c9ffa3-302c-4a59-b8d3-5f8f747489bd)
 
-Select panels can be activated via a semantic button, which can be either a regular button or an icon button. If the button represents the current selection, it must have an associated label, either internally (within the button) or externally (adjacent to the button).
+Select panels can be activated via a semantic button, added with the `show_button` slot, which can be either a regular button or an icon button (pass `icon:`). If the button represents the current selection, it must have an associated label, either internally (within the button) or externally (adjacent to the button). Pass `dynamic_label: true` to show the current selection in the button, and `dynamic_label_prefix:` for an internal label.
 
 ## Anatomy
 
@@ -51,8 +49,8 @@ Select panels can be activated via a semantic button, which can be either a regu
 
 The select panel consists of three main areas: a header, a scrollable list that can be filtered, and an optional footer:
 
-- **Header**: Includes a title and a close button.
-- **Input and List (scrollable)**: The scrollable list contains action list items, which can be either single or multi-select options. The input field allows users to quickly filter the list.
+- **Header**: Includes a title (`title:`), an optional subtitle (the `subtitle` slot) and a close button.
+- **Input and List (scrollable)**: The scrollable list contains action list items, which can be either single or multi-select options. The input field allows users to quickly filter the list. It's shown by default and can be hidden with `show_filter: false`, unless the items are fetched with `fetch_strategy: :remote`; set its placeholder with `filter_placeholder:`.
 - **Footer**: Can contain an actionable button.
 
 ## Best Practices
@@ -61,7 +59,7 @@ The select panel consists of three main areas: a header, a scrollable list that 
 
 [Image on GitHub: Screen showing two search panels side by side. The left panel titled 'Set project' with a search bar displaying 'Search' and a message below stating 'You haven't created any projects yet' followed by 'Start your first project to organise your issues.' The right panel titled 'Filter by language' with a search bar containing 'CSA' and a message below stating 'No language found for CSA' followed by 'Adjust your search term to find other languages.' Both panels have no items or matches](https://github.com/user-attachments/assets/7e4568fa-60be-44a3-b968-f2f0b6dcbb94)
 
-When no results are available, offer users an explanation instead of leaving a blank space. There can be various reasons for the absence of results. It could be due to the search or filter input value not matching any available data, or it could be because the user has yet to generate any data to display.
+When no results are available, offer users an explanation instead of leaving a blank space. There can be various reasons for the absence of results. It could be due to the search or filter input value not matching any available data, or it could be because the user has yet to generate any data to display. Set the message with `no_results_label:` ("No results found" by default).
 
 ### Loading
 
@@ -69,9 +67,8 @@ When no results are available, offer users an explanation instead of leaving a b
 
 Provide visual cues to users when processes may take longer than expected. Use loading states at different stages to communicate effectively.
 
-1. **Initial**: Use when retrieving initial data to prevent users from seeing an empty list.
-2. **Initial (skeleton)**: Use a skeleton loader when retrieving initial data to prevent users from seeing an empty list.
-3. **Searching/Filtering**: When users search for new items, maintain their current selections and use a minimal loading state to indicate ongoing activity.
+1. **Initial**: A spinner is shown when retrieving initial data to prevent users from seeing an empty list. Its accessible label is set with `loading_label:`, and a visible description can be added with `loading_description:`.
+2. **Searching/Filtering**: When users search for new items, maintain their current selections and use a minimal loading state to indicate ongoing activity.
 
 ### Current Selection
 
@@ -83,7 +80,7 @@ To make the current selection clear, display the selected items at the beginning
 
 [Image on GitHub: Two side-by-side author select panels with titles "Default values fail to load" (left) and "Search fails" (right). Left dialog shows "We couldn’t load the authors" with a red warning icon, search bar, placeholder text: "Try again or if the problem persists contact support." Right dialog shows search for "max," listing authors including "six7," "maximedegreve," and others, but an error states "We couldn’t load the authors" with a red warning icon below the title.](https://github.com/user-attachments/assets/272174b3-7f32-45cc-8ad1-9b063f8d98a4)
 
-When things don't work as expected, or users need to be informed about important issues, we handle these scenarios appropriately. If default values fail to load, we display an error placeholder to inform the user. When users search for new values and the search fails, we display an error message above the input.
+When things don't work as expected, or users need to be informed about important issues, we handle these scenarios appropriately. If default values fail to load, we display an error placeholder to inform the user (customizable with the `preload_error_content` slot). When users search for new values and the search fails, we display an error message above the input (customizable with the `error_content` slot, in a banner with `banner_scheme: :danger` or `:warning`).
 
 ## Behavior
 
@@ -91,11 +88,11 @@ The select panel opens when the trigger button is activated by a click, `Enter`,
 
 ### Interactions
 
-Focus is initially placed on the input field and the first item in the list, which are connected as one focusable entity. Users can type to filter the list or navigate using `ArrowUp` and `ArrowDown`.
+Focus is initially placed on the input field. Users can type to filter the list, press `ArrowDown` to move focus to the list, or press `Enter` to select the first item. In the list, users navigate using `ArrowUp` and `ArrowDown`.
 
-### Apply Changes
+### Closing
 
-Closing the select panel applies all changes. It can be closed by clicking the trigger button again, the close button, clicking outside the panel, or pressing the `Esc` key.
+The select panel can be closed by clicking the trigger button again, the close button, clicking outside the panel, or pressing the `Esc` key.
 
 ### Keyboard Navigation
 
@@ -103,7 +100,7 @@ Closing the select panel applies all changes. It can be closed by clicking the t
 | ------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `Tab`         | Move focus forward between interactive controls and widgets within the dialog.                                       |
 | `Shift + Tab` | Move focus backward between interactive controls and widgets within the dialog.                                      |
-| `Enter`       | Select items in the list or activate buttons or links within the select panel.                                       |
+| `Enter`       | Select items in the list or activate buttons or links within the select panel. In the input, selects the first item. |
 | `Space`       | Type a space in the input or activate buttons or links within the select panel.                                      |
 | `ArrowDown`   | Navigate forward through items in the list. If focus is on the last item, `ArrowDown` moves focus to the first item. |
 | `ArrowUp`     | Navigate backward through items in the list. If focus is on the first item, `ArrowUp` moves focus to the last item.  |
@@ -111,7 +108,8 @@ Closing the select panel applies all changes. It can be closed by clicking the t
 | `PageUp`      | Move focus to the first item in the list.                                                                            |
 | `End`         | Move focus to the last item in the list.                                                                             |
 | `PageDown`    | Move focus to the last item in the list.                                                                             |
-| `Esc`         | Apply changes and close the select panel.                                                                            |
+| Letter keys   | Move focus to the next item in the list that starts with that letter.                                                |
+| `Esc`         | Close the select panel.                                                                                              |
 
 ---
 

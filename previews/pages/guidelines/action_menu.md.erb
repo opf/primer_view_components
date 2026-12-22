@@ -7,17 +7,15 @@ data:
 
 Action menu is composed of action list and overlay patterns used for quick actions and selections.
 
-**Rails:** `Primer::Alpha::ActionMenu`
+**Class:** `Primer::Alpha::ActionMenu`
 
 <%= embed Primer::Alpha::ActionMenuPreview, :playground, panels: %i[source params] %>
 
 ---
 
-> Submenus are only available in the React implementation.
-
 ## Usage
 
-An action menu comprises a set of [action list](action_list) items, where each item represents an action, command, submenu, or the current selection that can be either a single or multi-select. The action menu can be invoked by clicking on a [button](button), [icon button](icon_button), or right-clicking on the list items.
+An action menu comprises a set of [action list](action_list) items, where each item represents an action, command, submenu, or the current selection that can be either a single or multi-select. The action menu is invoked by clicking on a [button](button) or [icon button](icon_button).
 
 <a href="https://user-images.githubusercontent.com/980622/233374605-cee72894-fc5e-46f4-a1ea-e82aa26084ef.png">Image on GitHub: Three instances of action menus. The initial one comprises an icon button that provides two actions. The second one displays a button labeled View:Table and presents three choices (Table, Board, and Roadmap), with Table being the currently selected option. Finally, the third menu is a context menu that appears on right-click and contains a diverse set of options, including single select, submenus, and actions.</a>
 
@@ -30,7 +28,8 @@ By using dividers and section titles, a hierarchy can be established within the 
 As the action menu is a highly adaptable component, it's crucial to keep the interactions with individual items limited. The following interactions are recommended:
 
 - `enter`, `click`, or `tap`: These actions trigger an action or navigate into a submenu, based on the selected item.
-- `arrow left`, `arrow up`, `arrow down`, `arrow right`: These actions can be used to navigate the menu, allowing the user to move between items and submenus with ease.
+- `arrow up`, `arrow down`: These actions move between the items of a menu.
+- `arrow right`, `arrow left`: These actions open a submenu and close it again, returning to its parent item.
 
 Menus are a commonly used feature across multiple platforms, and both [Apple](https://developer.apple.com/design/human-interface-guidelines/components/menus-and-actions/menus) and [Microsoft](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb226797%28v=vs.85%29) have detailed documentation on their menus. To create a pleasant user experience, it's important to follow their expected behavior closely.
 
@@ -105,11 +104,11 @@ On smaller viewports, the menu should always be re-positioned to fit within the 
 
 ### Open
 
-Action menus can be opened through a [button](button), [icon button](icon_button) or by right clicking list items that have a custom context menu associated with them.
+Action menus are opened through a [button](button) or [icon button](icon_button), added with the `show_button` slot. Passing `icon:` to the slot renders an icon button.
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/18661030/226486473-9cf0c64f-5ae6-40a5-bd0f-87d3ed34f90d.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a button to open a menu.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/18661030/226486474-08b75358-bfcb-483d-bba0-25947a71c8de.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don’t use a link to open a menu.</p> </div> </div>
 
-When using a button the menu can be opened by clicking or tapping it. When it's focused it can also be opened by hitting `return`, `space` or any `arrow` key.
+When using a button the menu can be opened by clicking or tapping it. When it's focused it can also be opened by hitting `return` or `space`.
 
 <a href="https://user-images.githubusercontent.com/18661030/226486479-52730f0f-cc41-41e0-a996-a974899cbc4e.png">Image on GitHub</a>
 
@@ -117,12 +116,12 @@ When using a button the menu can be opened by clicking or tapping it. When it's 
 
 <a href="https://user-images.githubusercontent.com/18661030/226486480-4a807f86-b2b0-4d12-8a43-8cc95d36d995.png">Image on GitHub</a>
 
-<p style="color:#59636e;font-size:14px;margin-top:4px">Open by focusing the trigger button and hitting return, space, or any arrow key</p>
+<p style="color:#59636e;font-size:14px;margin-top:4px">Open by focusing the trigger button and hitting return or space</p>
 
 ### Close
 
 The menu will close when pressing the `esc` or `tab` key or when pressing `enter` when a item is focused.
-Additionally clicking outside the menu item or clicking on a item will close the menu as well.
+Additionally clicking outside the menu item or clicking on a item will close the menu as well. In a multi-select menu, selecting an item keeps the menu open.
 
 <a href="https://user-images.githubusercontent.com/18661030/226486482-fc457572-342d-42d3-9da6-fa87ef009cea.png">Image on GitHub</a>
 
@@ -140,7 +139,7 @@ Additionally clicking outside the menu item or clicking on a item will close the
 
 <a href="https://user-images.githubusercontent.com/18661030/226487367-680395c7-1859-40a0-bbfc-53f37a686662.mp4">Video on GitHub</a>
 
-<p style="color:#59636e;font-size:14px;margin-top:4px">Multi select menu closes upon selection and can be re-opened to select more options.</p>
+<p style="color:#59636e;font-size:14px;margin-top:4px">Multi select menu stays open upon selection, so more options can be selected.</p>
 
 
 ## Options
@@ -149,33 +148,19 @@ Additionally clicking outside the menu item or clicking on a item will close the
 
 <a href="https://user-images.githubusercontent.com/980622/234255983-8db23940-e60f-408a-a697-c9846ae4334b.png">Image on GitHub</a>
 
-<p style="color:#59636e;font-size:14px;margin-top:4px">Menus can be triggered through a button, icon button or right clicking list items. For simple select menus that display the selection in a button, a label must be persist either internally or externally.</p>
+<p style="color:#59636e;font-size:14px;margin-top:4px">Menus can be triggered through a button or icon button. For simple select menus that display the selection in a button, a label must be persist either internally or externally. Pass <code>dynamic_label: true</code> to show the selected item in the button, and <code>dynamic_label_prefix:</code> for an internal label.</p>
 
 ### Items
 
 <a href="https://user-images.githubusercontent.com/980622/234249718-84155711-6b31-4529-bf27-63f99c964957.png">Image on GitHub</a>
 
-Here is an overview of [action list](action_menu) items that are compatible with menus:
+Here is an overview of [action list](action_list) items that are compatible with menus:
 
-- **Action**: Triggers an action or dialog. Trailing visuals can be used for keyboard shortcuts.
-- **Single/multi select**: Represented by a [check](https://primer.style/octicons/icon/check-16/) and never a HTML checkbox. Trailing visuals can be used for keyboard shortcuts.
-- **Submenu**: Represented by a [chevron-right](https://primer.style/octicons/icon/chevron-right-16/) as a trailing visual.
-- **Section header**: To add clarification to a section.
-- **Divider**: To create sections for your selections, actions or submenus.
-
-#### Inactive items
-
-<a href="https://github.com/primer/design/assets/2313998/c49774be-9bf3-4e93-8537-5810d3f5579a">Image on GitHub: Three examples: 1. An action menu that works just fine; 2. An action menu with some items disabled; 3. An action menu with all items disabled</a>
-
-If items in a menu have been affected by a system error such as an outage, they may be put into an inactive state with a message in each item explaining why it's disabled.
-
-If an action menu contains menu items that are very closely related (for example: the action menu for adding a file to a repo) and we can detect that none of the menu items are available, then put the button that triggers the action menu into an [inactive state](button#inactive).
-
-Inactive action menu items follow the same patterns as inactive action list items except:
-
-- The message explaining why it's unavailable is renderd in the item, not a tooltip. Action menu items don't hide the message in a tooltip because the menu is already hidden until the user opens it.
-  - Hiding the message in a tooltip would require the user to do another interaction, and the UI could feel chaotic with so many layers.
-- No [alert icon](https://primer.style/octicons/icon/alert-16/) leading visual is necessary since it would be redundant with the error message
+- **Action** (`with_item`, or `with_avatar_item` for an item with an avatar): Triggers an action or dialog, follows a link (`href:`), or submits a form (`form_arguments:`). Trailing visuals can be used for keyboard shortcuts.
+- **Single/multi select** (`select_variant: :single` or `:multiple` on the menu): Represented by a [check](https://primer.style/octicons/icon/check-16/) and never a HTML checkbox. Trailing visuals can be used for keyboard shortcuts.
+- **Submenu** (`with_sub_menu_item`): Represented by a [chevron-right](https://primer.style/octicons/icon/chevron-right-16/) as a trailing visual.
+- **Section header** (`with_group`, with a `heading`): To add clarification to a section.
+- **Divider** (`with_divider`): To create sections for your selections, actions or submenus.
 
 ## Related components
 

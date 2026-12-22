@@ -9,7 +9,7 @@ data:
 
 ## Accessibility
 
-A segmented control is treated like a [list](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul) where each [list item](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li) contains a button.
+A segmented control is treated like a [list](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul) where each [list item](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li) contains a button. The component renders a `<ul role="list">` with an `<li role="listitem">` for each segment, and the selected segment's button has `aria-current="true"`. The list needs an accessible name from an `aria-label` or `aria-labelledby`.
 
 Do not treat a segmented control like any of the following ARIA roles:
 
@@ -44,7 +44,7 @@ Unlike radio groups and toolbars, the left and right arrow keys do not change th
 
 ### Touch targets
 
-Ensure segmented control buttons have a large enough touch target size. On devices that have a pointer with limited accuracy (such as touchscreen phones), provide a larger touch target area. The buttons should respond to hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
+On devices that have a pointer with limited accuracy (such as touchscreen phones), each segmented control button has a larger touch target area of at least 48×48 CSS pixels. The buttons respond to hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
 
   <a href="https://user-images.githubusercontent.com/2313998/182705453-f0a68ed8-4e07-4ce3-8c09-0ead2d08b816.png">Image on GitHub</a>
 

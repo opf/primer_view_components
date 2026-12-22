@@ -11,6 +11,8 @@ data:
 
 Each tab must have a unique text label for assistive technologies like screen readers. Avoid using tabs that only use an icon as their label. If an icon makes the tab easier to understand, consider pairing the icon with a text label.
 
+The tab nav is rendered as a `<nav>` navigation landmark, labelled with the required `label:` argument. `<nav>` should be reserved for main navigation links; for any other set of links, set `tag: :div`, and the label is set on the list of tabs instead. The selected tab (`selected: true`) is given `aria-current="page"`; if it doesn't represent the current page, set `aria: { current: true }` on it instead.
+
 Tabs may not overflow their container - they must be clickable without requiring the user to horizontally scroll. This is a violation of the [WCAG reflow criteria](https://www.w3.org/WAI/WCAG21/Understanding/reflow.html).
 
 ### Labeling counts
@@ -19,13 +21,15 @@ If your tab shows a count of items, screen readers will read the number immediat
 
 For example, "Conversation 10" is confusing because there's no context for what the "10" is referring to. Instead, we can write our markup so screen readers will say "Conversation 10 comments".
 
-If we assume that the `sr-only` class is used to only hide the element visually, that might look something like this:
+The `sr-only` class hides an element visually while keeping it available to screen readers, so that might look something like this:
 
-```html
-<span>
-  Commits
-  <div class="badge">4<span class="sr-only">&nbsp;comments</span>
-</span>
+```erb
+<%%= render(Primer::Alpha::TabNav.new(label: "Pull request")) do |component| %>
+  <%% component.with_tab(selected: true, href: "…") do %>
+    Conversation
+    <%%= render(Primer::Beta::Counter.new(count: 10)) %><span class="sr-only">&nbsp;comments</span>
+  <%% end %>
+<%% end %>
 ```
 
 ### Keyboard navigation

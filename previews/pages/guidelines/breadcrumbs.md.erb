@@ -7,7 +7,7 @@ data:
 
 Breadcrumbs display the current page or context within the site, allowing them to navigate different levels of the hierarchy.
 
-**Rails:** `Primer::Beta::Breadcrumbs`
+**Class:** `Primer::Beta::Breadcrumbs`
 
 <%= embed Primer::Beta::BreadcrumbsPreview, :playground, panels: %i[source params] %>
 
@@ -38,9 +38,13 @@ Breadcrumbs are made of links (indicating parents), dividers, and the current pa
 
 ### Breadcrumb length
 
-By default the breadcrumbs component can show up to 10 items within the chain.
+The breadcrumbs component doesn't limit the number of items within the chain.
 
 <a href="https://github.com/primer/design/assets/2313998/0007110c-0e54-4775-aeac-d8de1dfc916a">Image on GitHub: An image showing various breadcrumbs with different numbers of items in the breadcrumb chain</a>
+
+### Link target
+
+Each item takes an `href:` and an optional `target:`. Links open in the same frame (`"_self"`) by default.
 
 ---
 

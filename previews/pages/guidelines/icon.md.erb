@@ -5,9 +5,9 @@ data:
     - Primer::Beta::Octicon
 ---
 
-Icons at GitHub are called Octicons, which are available in various implementations including React, Figma, Rails, and Styled System.
+Icons at GitHub are called Octicons. The component renders an Octicon as an inline SVG.
 
-**Rails:** `Primer::Beta::Octicon`
+**Class:** `Primer::Beta::Octicon`
 
 <%= embed Primer::Beta::OcticonPreview, :playground, panels: %i[source params] %>
 
@@ -17,7 +17,7 @@ Icons at GitHub are called Octicons, which are available in various implementati
 
 ## Library
 
-At Primer, we utilize the [Octicons](https://primer.style/octicons/) icon library. This package is available in [Ruby](https://primer.style/octicons/packages/ruby/), [Jekyll](https://primer.style/octicons/packages/jekyll/), [JavaScript](https://primer.style/octicons/packages/javascript/), [React](https://primer.style/octicons/packages/react/) and [Styled System](https://primer.style/octicons/packages/styled-system/).
+At Primer, we utilize the [Octicons](https://primer.style/octicons/) icon library. The component takes its icons from the Octicons [Ruby](https://primer.style/octicons/packages/ruby/) package (the `openproject-octicons` gem).
 
 ## Usage
 
@@ -72,7 +72,7 @@ Certain [Octicons](https://primer.style/octicons/) are designed for specific use
 
 <a href="https://user-images.githubusercontent.com/980622/210349362-fdcef7ea-7c22-4473-a1fd-d435037b2a86.png">Image on GitHub: The x-circle icon shown in three different sizes.</a>
 
-Octicons are available in three sizes: `12px`, `16px` and `24px`. To maintain consistency in stroke width and legibility, it is important to use these icons only at their designated sizes.
+Octicons are available in three sizes: `12px` (`:xsmall`), `16px` (`:small`, the default) and `24px` (`:medium`). To maintain consistency in stroke width and legibility, it is important to use these icons only at their designated sizes.
 
 The smaller set of `12px` icons is available for use in specific, condensed user interface contexts. These icons are listed below and should only be used in the appropriate context.
 

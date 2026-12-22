@@ -8,7 +8,7 @@ data:
 
 Button is used to initiate actions on a page or form.
 
-**Rails:** `Primer::Beta::Button`, `Primer::ButtonComponent`
+**Classes:** `Primer::Beta::Button`, `Primer::ButtonComponent`
 
 <%= embed Primer::Beta::ButtonPreview, :playground, panels: %i[source params] %>
 
@@ -18,7 +18,7 @@ Button is used to initiate actions on a page or form.
 
 ## Usage
 
-Buttons allow users to initiate an action or command when clicked or tapped. The button's label or text description indicates the purpose of the action to the user. At GitHub, buttons are a fundamental building block of our products. Most of the time, we use the `secondary` variant, but other variants of buttons may be used to indicate something special about the button's hierarchy or functionality.
+Buttons allow users to initiate an action or command when clicked or tapped. The button's label or text description indicates the purpose of the action to the user. At GitHub, buttons are a fundamental building block of our products. Most of the time, we use the `secondary` variant (the default scheme), but other variants of buttons may be used to indicate something special about the button's hierarchy or functionality.
 
 ## Anatomy
 
@@ -31,20 +31,22 @@ Buttons allow users to initiate an action or command when clicked or tapped. The
   <a href="https://user-images.githubusercontent.com/586552/217703058-f9ad11e2-162d-4073-bc7c-04a70890b84e.png">Image on GitHub: trailing action on a button</a>
 
 <h4>Trailing actions</h4>
-Trailing actions such as dropdown carets are always locked to the end of a button, which is particularly obvious for full width scenarios. If a button is a call-to-action (Submit, Save, Do this™, etc), its contents (visuals and button label) appear center-aligned inside the button container. If a button is used for selecting items (Weeks ▾, Iteration ▾, Sort ▾, Select™ ▾, etc), its contents (visuals and button label) appear left-aligned inside the button container.
+Trailing actions such as dropdown carets are always locked to the end of a button, which is particularly obvious for full width scenarios. If a button is a call-to-action (Submit, Save, Do this™, etc), its contents (visuals and button label) appear center-aligned inside the button container. If a button is used for selecting items (Weeks ▾, Iteration ▾, Sort ▾, Select™ ▾, etc), its contents (visuals and button label) appear left-aligned inside the button container, using `align_content: :start`. Use the `trailing_action` slot for a trailing action.
 
   <a href="https://user-images.githubusercontent.com/586552/217703061-a5d658ee-b5af-4bf7-8771-59f4190fb2ea.png">Image on GitHub: leading visual on a button</a>
 
 <h4>Leading visuals</h4>
-Leading visuals provide additional context for a button label, such as a “search” icon next to the label for a search field submit. Leading visuals always appear locked to the button label, even if the button is full width.
+Leading visuals (an icon or an SVG) provide additional context for a button label, such as a “search” icon next to the label for a search field submit. Leading visuals always appear locked to the button label, even if the button is full width.
 
   <a href="https://user-images.githubusercontent.com/586552/217703062-40a5ef54-d89f-44b0-a7ab-5c7b23ec927b.png">Image on GitHub: trailing visual on a button</a>
 
 <h4>Trailing visuals</h4>
-Trailing visuals such as counters display additional information about the action or task at hand.
+Trailing visuals such as counters, labels, icons or keybinding hints display additional information about the action or task at hand.
 Trailing visuals always apear locked to the button label, even if the button is full width.
 
 ### Sizing and spacing
+
+Set the size with the `size:` argument: `:small`, `:medium` (the default) or `:large`.
 
   <a href="https://user-images.githubusercontent.com/586552/217703064-c8e13e96-585b-4a91-a4e8-0059ef7dd57e.png">Image on GitHub: button at medium size</a>
 
@@ -63,7 +65,12 @@ Small buttons may be used when space is limited and if the action is less signif
 Large buttons increase the significance of an action and should be used sparingly.
 More often than not a medium sized button will be more appropriate.
 
+<h4>Full width and label wrapping</h4>
+With `block: true`, a button fills the width of its container. By default, button labels don't wrap; with `label_wrap: true`, the label wraps and the button height expands to fit it.
+
 ### Variants
+
+Set the variant with the `scheme:` argument: `:default` (the same as `:secondary`), `:primary`, `:secondary`, `:invisible`, `:danger` or `:link`.
 
   <a href="https://user-images.githubusercontent.com/586552/217703071-524b0574-2f03-444e-95df-6be46782ee47.png">Image on GitHub: Primary button with green background</a>
 
@@ -85,11 +92,14 @@ Invisible buttons have a transparent background with translucent hover and activ
 <h4>Danger</h4>
 Danger buttons should be used sparingly to warn of a destructive action, typically resulting in the opening of a confirmation dialog.
 
+<h4>Link</h4>
+Link buttons look like a link, with no background, border or padding, but behave as a button.
+
 ### Inactive
 
 <a href="https://github.com/primer/design/assets/2313998/167f846f-0a86-4f04-bac3-4af9843e8933">Image on GitHub: An button that looks like a disabled primary button, but it has a focus state</a>
 
-An inactive button has styles that make the button appear "muted". The style is the same for all button variants.
+An inactive button (`inactive: true`) has styles that make the button appear "muted". The style is the same for all button variants.
 
 An inactive button is an accessible alternative to a disabled button. They're intended to be used for buttons that are non-functional, but cannot be removed from the page.
 
@@ -103,12 +113,6 @@ There are two recommended ways an inactive button should respond to user input:
 
 1. **Show a dialog on click:** When a user tries to activate an inactive the button, open a [dialog](dialog) that explains why the action cannot be completed and give them a path forward if possible. It is required to provide some kind of feedback when a user clicks a button.
 2. **Show a tooltip on hover or focus:** Before a user tries to activate a non-functional control, a [tooltip](tooltip) with additional context may be displayed on hover or focus. It is _not_ required to respond to hover and focus.
-
-### Loading
-
-<a href="https://github.com/primer/design/assets/2313998/332baaba-6c0d-4d6c-b9cb-57616d35d9f2">Image on GitHub: An button that looks disabled, but the text is replaced with a spinning loading indicator</a>
-
-You may use a button loading state if we need to wait for a button's action to be completed. Refer to the accessibility guidelines' [button loading state](../accessibility/button#button-loading-state) guidance for more information.
 
 ## Best practices
 

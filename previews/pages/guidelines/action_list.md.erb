@@ -7,7 +7,7 @@ data:
 
 Action list is a vertical list of interactive actions or options. It's composed of items presented in a consistent, single-column format, with room for icons, descriptions, side information, and other rich visuals.
 
-**Rails:** `Primer::Alpha::ActionList`
+**Class:** `Primer::Alpha::ActionList`
 
 <%= embed Primer::Alpha::ActionListPreview, :playground, panels: %i[source params] %>
 
@@ -24,9 +24,9 @@ Action lists can have many applications:
 
 Action lists support section dividers and headers for grouping items, and individual item dividers for added clarity.
 
-Action lists use a mobile-friendly inset style. Their sizes are adapted on touch devices, and their single-column format should render consistently in any screen size.
+Action lists can use a mobile-friendly inset style with `scheme: :inset`, which offsets items from the list edges. By default (`scheme: :full`), items are flush with the list edges. Their sizes are adapted on touch devices, and their single-column format should render consistently in any screen size.
 
-Items in an action list are generally interactive, and respond visually to `hover`, `active`, and `focus` states. Disabled and read-only items are also supported.
+Items in an action list are generally interactive, and respond visually to `hover`, `active`, and `focus` states. Disabled items (`disabled: true`) are also supported.
 
 ## Anatomy
 
@@ -34,8 +34,8 @@ An action list can be composed of:
 
 - Action list items
 - Item dividers
-- Section headers (subtle or filled styles)
-- Section dividers (subtle or filled styles)
+- A section header (`heading` slot, subtle or filled styles)
+- Section dividers (`with_divider`, subtle or filled styles)
 
 <a href="https://user-images.githubusercontent.com/293280/125995889-12a2de9a-7e15-4638-87dd-6796a983f733.png">Image on GitHub: Action list anatomy</a>
 
@@ -57,7 +57,7 @@ An action list can be composed of:
 
 ### Leading visual
 
-Leading visuals are optional and appear at the start of an item. They can be octicons, avatars, and other custom visuals that fit a small area.
+Leading visuals are optional and appear at the start of an item. They can be octicons (`with_leading_visual_icon`), SVGs (`with_leading_visual_svg`), and other custom visuals that fit a small area (`with_leading_visual_content`). For an item with an avatar, use `with_avatar_item` on the list.
 
 When listing system sections, features, or options, use leading visuals to improve the items' scannability. In user-generated objects, they can help to indicate the item's content type and status.
 
@@ -79,31 +79,29 @@ Note these side visuals don't have dedicated interaction targets.
 
 Use an [`arrow-right`](https://primer.style/octicons/icon/arrow-right-16/) octicon in menus to indicate the action will open more options, such as in a nested context. Use a [`pencil`](https://primer.style/octicons/icon/pencil-16/) octicon to indicate the item is going to be edited after clicking it.
 
-Custom trailing elements are supported, such as counters, labels, and other custom visuals that may help identify the item.
+A trailing visual can be an octicon (`with_trailing_visual_icon`), a label (`with_trailing_visual_label`), a counter (`with_trailing_visual_counter`), text (`with_trailing_visual_text`), or a keyboard shortcut hint (`with_trailing_visual_keybinding_hint`).
 
-When using a trailing text for displaying keyboard shortcuts, always confirm the characters match with the user's operating system. For example, to indicate a bold action in a Markdown toolbar, use "Ctrl+B" on Linux and Windows, and "⌘B" on Mac. <a href="https://support.apple.com/en-us/HT201236">See reference for Mac keyboard glyphs</a>.
-
-<a href="https://user-images.githubusercontent.com/18661030/193155140-ae9cca41-280b-4cc2-a0c0-1a830b12b5c9.png">Image on GitHub: Navigation list with an action button used to rerun a job, visible on hover.</a>
+When displaying keyboard shortcuts, the characters must match the user's operating system. For example, a bold action in a Markdown toolbar is "Ctrl+B" on Linux and Windows, and "⌘B" on Mac. Use `with_trailing_visual_keybinding_hint(keys: "Mod+b")`, which shows `Mod` as ⌘ on Apple platforms and Ctrl everywhere else. <a href="https://support.apple.com/en-us/HT201236">See reference for Mac keyboard glyphs</a>.
 
 ### Trailing actions
 
-Trailing action buttons can be used to present a secondary interaction related to the contents of the main item, such as opening a menu or dialog. They may appear when an item is hovered, and can be keyboard focused individually.
+Trailing action buttons (`with_trailing_action`, which takes the arguments of an [icon button](icon_button)) can be used to present a secondary interaction related to the contents of the main item, such as opening a menu or dialog. They're always visible, and can be keyboard focused individually.
 
 <a href="https://user-images.githubusercontent.com/293280/125998871-9f51e402-2ccf-4e0a-9465-65d4956c630f.png">Image on GitHub: Multi-selection</a>
 
 ### Item dividers
 
-Item dividers allow users to parse heavier amounts of information. They're placed between items and are useful in complex lists, particularly when descriptions or multi-line text is present.
+Item dividers allow users to parse heavier amounts of information. They're placed between items (`show_dividers: true`) and are useful in complex lists, particularly when descriptions or multi-line text is present.
 
 When considering whether to use item dividers, make sure they truly make the presented information easier to parse, instead of only increasing visual clutter.
 
-When using item dividers, increasing the action list item size may also help with legibility.
+When using item dividers, increasing the action list item size (`size: :large` or `:xlarge` on the item; the default is `:medium`) may also help with legibility.
 
 <a href="https://user-images.githubusercontent.com/293280/125999347-c20e7d85-48ec-4a7e-9ecf-b5a52a033256.png">Image on GitHub: Selection</a>
 
 ### Selection states
 
-Action list items support single select and multi-select. Selections are represented with a [`check`](https://primer.style/octicons/icon/check-16/) octicon placed at the beginning of the item.
+Action list items support single select (`select_variant: :single`) and multi-select (`select_variant: :multiple` or `:multiple_checkbox`). Selections are represented with a [`check`](https://primer.style/octicons/icon/check-16/) octicon placed at the beginning of the item, or with a checkbox for `:multiple_checkbox`. Use `active: true` to render an item as selected.
 
 When listing selectable items alongside non-selectable items in a menu, use dividers to differentiate between the item types.
 
@@ -113,38 +111,11 @@ Don't mix single select and multi-select of selections in the same list.
 
 ### Danger items
 
-An action list item can have a special "danger" style, to be used in cases that require extra attention from the user.
+An action list item can have a special "danger" style (`scheme: :danger`), to be used in cases that require extra attention from the user.
 
 For destructive or irremediable actions, show a confirmation dialog for extra friction. If the action is not destructive, present the user a way to undo the action instead of asking for confirmation. <a href="https://alistapart.com/article/neveruseawarning/">Never use a warning when you mean undo</a>.
 
 Place danger items at the end of the list.
-
-<a href="https://github.com/primer/design/assets/2313998/05c6199a-a0b1-4a11-beda-73203f38cabf">Image on GitHub: An action list with the first item in an inactive state</a>
-<a href="https://github.com/primer/design/assets/2313998/0d44f9fc-b219-43d7-8b81-a5baf93ada77">Image on GitHub: An action list with the first item in an inactive state. A cursor is hovering the alert icon in the leading visual slot.</a>
-
-### Inactive items
-
-Inactive action list item text still needs to meet an accessible color contrast ratio.
-
-It's required to show a tooltip with context about why the item is inactive. It should be triggered by the alert icon in the leading visual or trailing visual.
-
-If there's a leading visual, replace it with an alert icon.
-
-If there's *not* a leading visual, the alert icon is put in the same position as the trailing visual.
-
-See the [accessibility guidelines](../accessibility/action_list) for information on the assistive technology user experience.
-
-<a href="https://github.com/primer/design/assets/2313998/8811ddfa-1874-4a1d-a3ce-af39dd23bc62">Image on GitHub: An action list with the first item in a loading state</a>
-
-### Loading items
-
-If an action list item is not yet interactive because the required data is still loading, it may be rendered in a loading state.
-
-The position of the loading icon depends on the same logic as where the alert icon goes in inactive items:
-
-If there's a leading visual, replace it with a loading indicator.
-
-If there's *not* a leading visual, the loading indicator is put in the same position as the trailing visual.
 
 ## Responsive layout
 
@@ -168,7 +139,7 @@ Select panels allow manipulating long lists of options, with filtering and other
 
 [Documentation](selectpanel)
 
-<a href="nav_list">Select panel</a> (<a href="https://user-images.githubusercontent.com/980622/234065576-c4de31e0-e3e8-455f-bd5d-410a3dc6b9ec.png">image on GitHub</a>)
+<a href="nav_list">Nav list</a> (<a href="https://user-images.githubusercontent.com/980622/234065576-c4de31e0-e3e8-455f-bd5d-410a3dc6b9ec.png">image on GitHub</a>)
 
 ### Nav list
 

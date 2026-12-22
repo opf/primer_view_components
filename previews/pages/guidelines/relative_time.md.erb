@@ -7,7 +7,7 @@ data:
 
 Relative time displays time in a way that is clear, concise, and accessible.
 
-**Rails:** `Primer::Beta::RelativeTime`
+**Class:** `Primer::Beta::RelativeTime`
 
 <%= embed Primer::Beta::RelativeTimePreview, :playground, panels: %i[source params] %>
 
@@ -17,7 +17,7 @@ Relative time displays time in a way that is clear, concise, and accessible.
 
 All dates and times displayed should use the relative time component, which is able to format and localise dates into the users given locale, as well as display times relative to the current date, while also updating in real-time.
 
-Dates and times almost always appear [relative](#relative-dates) to the current date, using short-hand formats to help users quickly determine how old something is or how soon something will be. For this, we use the relative time component which displays dates rounded to the nearest unit, for example, "a minute ago" or "20 days ago". For dates that are more than 1 month from the current date, it can be more useful to display the date-time, as these items are less "current" and more "historical".
+Dates and times almost always appear [relative](#relative-dates) to the current date, using short-hand formats to help users quickly determine how old something is or how soon something will be. For this, we use the relative time component which displays dates rounded to the nearest unit, for example, "1 minute ago" or "3 weeks ago". For dates that are more than 30 days from the current date, it can be more useful to display the date-time, as these items are less "current" and more "historical".
 
 Some dates are especially sensitive and always should be displayed in a [precise](#precise-dates) date-time format, such as the creation or expiration of certificates and keys. When a user needs to take action before a particular time (such as an expiry date) then the precise date time should be displayed. These should display the weekday, the date, the month, and the year (if the year is not the current year), for example, "Thursday, 26 August 2021" or "Saturday, 31 December 2022".
 
@@ -33,18 +33,18 @@ This component does not include any styling. It formats a timestamp as a localiz
 
 #### Past dates
 
-For past dates, the relative time component outputs different formats depending on the time difference. Within a month's time, the output shows a relative time[^1] in the format of `X seconds/minutes/hours/days ago`. If the time difference is less than 1 minute, it shows `just now`. If the date is in past months, the date time[^2] format `on D MMM` is used. If the date is in the past years, the output uses the long format[^3].
+For past dates, the relative time component outputs different formats depending on the time difference. Within 30 days (the default threshold, which can be changed), the output shows a relative time[^1] in the format of `X seconds/minutes/hours/days/weeks ago`. If the time difference is less than 10 seconds, it shows `now`. If the date is further in the past, the date time[^2] format `on MMM D` is used. If the date is in the past years, the output uses the long format[^3].
 
 [^1]: Relative time data is derived from the [Intl.RelativeTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat) API.
-[^2]: Date time data is derived from the [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat) API.
-[^3]: The long format output depends on the user agent's timezone. For example, it will be `on MMM D, YYYY` for US English that uses month-day-year order, `on D MMM, YYYY` for British English that uses day-month-year order or even `on YYYY MMM D` for Korean that uses year-month-day order.
+[^2]: Date time data is derived from the [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) API.
+[^3]: The long format output depends on the language of the component or the page it's on (English if none is set). For example, it will be `on MMM D, YYYY` for US English that uses month-day-year order, or `on D MMM YYYY` for British English that uses day-month-year order.
 
 | Time difference | Format                           | Examples                                                                                       |
 | --------------- | -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| < 1 minute      | just now                         | `just now`                                                                                     |
-| < 1 month       | X seconds/minutes/hours/days ago | `a minute ago`, `5 minutes ago`, `an hour ago`, `3 hours ago`, `yesterday`, `20 days ago`      |
-| > 1 month       | on MMM D                         | `on Nov 18`                                                                                    |
-| Past year       | localised                        | `on Nov 18, 2021` (US English), `on 18 Nov, 2021` (British English), `on 2021 Nov 18` (Korean) |
+| < 10 seconds    | now                              | `now`                                                                                          |
+| < 30 days       | X seconds/minutes/hours/days/weeks ago | `1 minute ago`, `5 minutes ago`, `1 hour ago`, `3 hours ago`, `yesterday`, `2 weeks ago` |
+| > 30 days       | on MMM D                         | `on Nov 18`                                                                                    |
+| Past year       | localised                        | `on Nov 18, 2021` (US English), `on 18 Nov 2021` (British English)                             |
 
 <p>
   <a href="https://github.com/primer/design/assets/912236/d1e21038-edb6-4897-8ae7-778fd377a3ae">Image on GitHub: Relative time examples</a>
@@ -52,14 +52,14 @@ For past dates, the relative time component outputs different formats depending 
 
 #### Future dates
 
-Future dates also use different formats depending on the time difference. If the future date is due to happen within the a month's time, the relative time outputs the format of `in X seconds/minutes/hours/days`. If the time difference is less than 1 minute, it shows `just now`. If the date is in the following months, the format `on D MMM` is used. If the date is in the next year or further, the output uses the long format[^3].
+Future dates also use different formats depending on the time difference. If the future date is due to happen within 30 days, the relative time outputs the format of `in X seconds/minutes/hours/days/weeks`. If the time difference is less than 10 seconds, it shows `now`. If the date is further in the future, the format `on MMM D` is used. If the date is in the next year or further, the output uses the long format[^3].
 
 | Time difference | Format                                | Examples                                                                              |
 | --------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
-| < 1 minute      | just now                              | `just now`                                                                            |
-| < 1 month       | in X seconds / minutes / hours / days | `in a minute`, `in 2 minutes`, `in an hour`, `in 7 hours`, `tomorrow`, `in 14 days`   |
-| > 1 month       | on MMM D                              | `on Nov 18`                                                                           |
-| Next year       | localised                             | `on Aug 26, 2025` (US English), `on 26 Aug, 2025` (British English), `on 2025 Aug 26` |
+| < 10 seconds    | now                                   | `now`                                                                                 |
+| < 30 days       | in X seconds / minutes / hours / days / weeks | `in 1 minute`, `in 2 minutes`, `in 1 hour`, `in 7 hours`, `tomorrow`, `in 2 weeks` |
+| > 30 days       | on MMM D                              | `on Nov 18`                                                                           |
+| Next year       | localised                             | `on Aug 26, 2025` (US English), `on 26 Aug 2025` (British English)                    |
 
 #### Standalone
 
@@ -87,7 +87,7 @@ Relative dates must remain readable and accessible in different screen sizes. We
 
 ### Precise dates
 
-For dates that needs to represent a precise date and time which the user should be aware of, dates should be displayed in a precise format that includes the weekday, date, month and if appropriate the hours minutes and seconds. This will take the format of `weekday, MMM D, YYYY, HH:MM:SS [AP]M`. The placement of these items may be different depending on locale.
+For dates that needs to represent a precise date and time which the user should be aware of, dates should be displayed in a precise format that includes the weekday, date, month and if appropriate the hours minutes and seconds. This will take the format of `weekday, MMM D, YYYY, HH:MM:SS [AP]M`. The placement of these items may be different depending on locale. To always show the precise date instead of a relative one, set the threshold to zero (`"P0S"`) and choose the parts to show: weekday, day, month, year, hour, minute, second and time zone name.
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://github.com/primer/design/assets/912236/151e9910-54a1-4f47-b6a3-f2ce084b9831">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use precise dates for future relevant dates.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/912236/209115031-e493457c-f62b-454a-ab52-4ec62b17ce11.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use relative dates for future specific dates.</p> </div> </div>
 
@@ -95,12 +95,12 @@ For dates that needs to represent a precise date and time which the user should 
 
 ### Elapsed or remaining dates
 
-For dates which represent the start or (expected) end of a currently running task or job, it is more useful to display the elapsed time since the task began, or remaining time until the task ends. This takes the long format of `X years, X months, X days, X hours, X minutes, X seconds` or the compact format of `Xy Xm Xd Xh Xm Xs`. Any `0` values will not be displayed. For some tasks where the expected end time is further away and second precision is not needed, it may be useful to display less precise data, such as down-to-the-day, taking the format of `Xy Xm Xd`.
+For dates which represent the start or (expected) end of a currently running task or job, it is more useful to display the elapsed time since the task began, or remaining time until the task ends. This takes the compact format of `Xy Xmo Xd Xh Xm Xs` by default, or the long format of `X years, X months, X days, X hours, X minutes, X seconds` with the long format style. Any `0` values will not be displayed. For some tasks where the expected end time is further away and second precision is not needed, it may be useful to display less precise data, such as down-to-the-day, taking the format of `Xy Xmo Xd`.
 
 | Precision | Format            | Examples                              |
 | --------- | ----------------- | ------------------------------------- |
-| second    | Xy Xm Xd Xh Xm Xs | `4s`, `5m 32s`, `1d 4h 32s`           |
-| day       | Xy Xm Xd          | `2y 3m`, `2y 8m 5d`, `2m 2d`, `1y 4d` |
+| second    | Xy Xmo Xd Xh Xm Xs | `4s`, `5m 32s`, `1d 4h 32s`             |
+| day       | Xy Xmo Xd          | `2y 3mo`, `2y 8mo 5d`, `2mo 2d`, `1y 4d` |
 
   <a href="https://user-images.githubusercontent.com/912236/209115404-1100b345-da19-4d17-b42b-b78c2619cec9.png">Image on GitHub</a>
 
@@ -110,7 +110,7 @@ For dates which represent the start or (expected) end of a currently running tas
 
 By default, the time will be prefixed with "on", but this can be customized.
 
-Weekday names and month names are fully written out by default, but they may be abbreviated.
+Month names are abbreviated by default (`Nov`), but they may be written out in full, narrowed or shown as numbers. A weekday name, written out in full or abbreviated, can be added.
 
 ### Number formatting
 

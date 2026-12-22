@@ -17,29 +17,32 @@ Even though the label is visually hidden, a text label needs to be defined so a 
 
 ## Built-in accessibility features
 
-By default, this component is rendered as a regular `<button>` with a nested `<svg>` for the Octicon. The `aria-label` property is used as the button's accessible name.
+By default, this component is rendered as a regular `<button>` with a nested `<svg>` for the Octicon, followed by a tooltip. The `aria-label` text is rendered as the content of the tooltip, and the button references the tooltip with `aria-labelledby`, which makes it the button's accessible name.
 
 ```html
-<button … aria-label="…">
+<button id="icon-button-…" type="button" aria-labelledby="tooltip-…" class="Button Button--iconOnly …">
   <svg aria-hidden="true" …> … </svg>
 </button>
+<tool-tip id="tooltip-…" for="icon-button-…" popover="manual" data-type="label" …>…</tool-tip>
 ```
 
-When the `disabled` property is set, the component is rendered as a standard `<button disabled> … </button>` disabled button.
+When an `aria-description` is given as well, the button keeps its `aria-label` as its accessible name, and the tooltip shows the description and is referenced with `aria-describedby`. With `show_tooltip: false`, or with `tag: :summary`, no tooltip is rendered and the button keeps its `aria-label`.
 
-When the `inactive` property is set, the component is rendered as `<button aria-disabled="true"> … </button>` – the control itself is visually styled to appear disabled. However, the control is still keyboard-focusable, and can still be activated.
+When `disabled: true` is set, the component is rendered as a standard `<button disabled> … </button>` disabled button.
+
+When `inactive: true` is set, the control itself is visually styled to appear disabled. However, the control is still keyboard-focusable, and can still be activated. The component doesn't add `aria-disabled="true"`, so the inactive state is not conveyed to screen readers.
 
 The selectable variant/scheme colors meet minimum color contrast requirements.
 
-The size variants all meet the minimum target size requirement.
+The size variants all meet the minimum target size requirement: the small size is 28×28 CSS pixels.
 
-`IconButton` automatically has a visible tooltip that appears when the button is hovered and when it receives keyboard focus. The tooltip visually replicates the accessible name of the button. The tooltip can be hovered when using the mouse, and can be dismissed using `Esc` without needing to move the mouse or focus away from the button.
+Unless `show_tooltip: false` is set, `IconButton` automatically has a visible tooltip that appears when the button is hovered and when it receives keyboard focus. The tooltip visually replicates the accessible name of the button. The tooltip can be hovered when using the mouse, and can be dismissed using `Esc` without needing to move the mouse or focus away from the button.
 
 ### Implementation requirements
 
 #### Accessible name
 
-You must provide a sufficiently descriptive `aria-label` for the component.
+You must provide a sufficiently descriptive `aria-label` for the component. Outside production, the component raises an error if it has neither an `aria-label` nor an `aria-labelledby`.
 
 #### Target size
 
@@ -47,7 +50,7 @@ The button must have a minimum target size of 24×24 CSS pixels. This is to ensu
 
 #### Convey meaning with more than color
 
-`IconButton` has different schemes/variants (such as `default`, `danger`, `invisible`), which result in different colors for the icon, background, and borders. These differences are purely visual, so they may be difficult to distinguish for users with impaired color perception. They also won't be perceived by screen reader users. For this reason, you can't rely on the scheme/variant alone to give meaning to your buttons.
+`IconButton` has different schemes (`default`, `primary`, `secondary`, `danger` and `invisible`), which result in different colors for the icon, background, and borders. These differences are purely visual, so they may be difficult to distinguish for users with impaired color perception. They also won't be perceived by screen reader users. For this reason, you can't rely on the scheme/variant alone to give meaning to your buttons.
 
 Make sure to differentiate icon buttons through the use of sufficiently different Octicons, rather than their visual presentation.
 
@@ -61,9 +64,9 @@ Make sure to differentiate icon buttons through the use of sufficiently differen
 
 #### Component tests
 
-- The `aria-label` added to the component is output as the button's `aria-label`
+- The `aria-label` added to the component is output as the text of the tooltip that the button references with `aria-labelledby`, or as the button's `aria-label` when there is no tooltip or an `aria-description` is also given
 - Unless the button is `disabled`, it can be focused and activated using the keyboard
-- If the button is set to be `inactive`, it still receives keyboard focus, but it conveys its inactive/disabled state to screen readers with the `aria-disabled="true"` attribute
+- If the button is set to be `inactive`, it still receives keyboard focus and can be activated, and it doesn't have an `aria-disabled` attribute
 - The button has a minimum target size of 24×24 CSS pixels, regardless of content
 - The tooltip for the button can be hovered with the mouse, and the tooltip can be dismissed using `Esc` without needing to move the mouse or focus away from the button
 

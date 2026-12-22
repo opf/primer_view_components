@@ -8,7 +8,7 @@ data:
 
 Nav list renders a vertical list of navigation links.
 
-**Rails:** `Primer::Alpha::NavList`, `Primer::Beta::NavList`
+**Classes:** `Primer::Alpha::NavList`, `Primer::Beta::NavList`
 
 <%= embed Primer::Beta::NavListPreview, :playground, panels: %i[source params] %>
 
@@ -26,11 +26,7 @@ A nav list organizes navigation links for the user's current context and indicat
 
 **Resting:** The default state. The link is not the one currently being shown.
 
-**Current:** Indicates that this link is the current view being shown.
-
-**Inactive:** Indicates that the link href is unavailable due to a system error.
-
-**Loading:** Indicates that the link href is still being calculated.
+**Current:** Indicates that this link is the current view being shown. An item is current when the nav list's `selected_item_id` is one of the item's `selected_by_ids`, or, if the item has no `selected_by_ids`, when its `href` is the current page.
 
 **Expanded sub-items:** The item is expanded to show its sub-items.
 
@@ -43,7 +39,7 @@ A nav list organizes navigation links for the user's current context and indicat
 - Nav list items should only ever be links. Do not try and add items to the nav list that are buttons or non-interactive content.
   - If you need to render a list of actions or a list of actions mixed with links, use the [action list](action_list) instead
 - Avoid inconsistent use of leading visuals. Ideally all items have a leading visual, or no items have them. This keeps the link text aligned at the start of the item, making the links easier to scan.
-- Associate related items using a [group](nav_list#group-list-sections) or [divider](nav_list#pseudo-grouping-using-a-divider) when it makes the content easier to understand.
+- Associate related items using a [group](nav_list#grouped-list-sections) or [divider](nav_list#grouped-list-sections) when it makes the content easier to understand.
 - Items should be listed in a logical or intuitive order.
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/2313998/226925595-ab08263b-600d-43be-b56a-c9b6af8950a1.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use leading visuals consistently.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/2313998/226925597-717c5e21-5792-4d4c-94bc-5a798ca486ce.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Avoid mixing items that have leading visuals with items that don't.</p> </div> </div>
@@ -60,9 +56,9 @@ Nav list items are rendered using [action list](action_list) items, so they shar
 
 <a href="https://user-images.githubusercontent.com/2313998/226925606-c1d6d354-5692-410e-a27e-4e25f1c264ca.png">Image on GitHub</a>
 
-**Leading visuals** are commonly used to show a visual hint for what the item is. For example, an icon or avatar that represents the view being linked to.
+**Leading visuals** are commonly used to show a visual hint for what the item is. For example, an icon or avatar that represents the view being linked to. A leading visual can be an icon, an SVG or custom content; use an avatar item for an avatar.
 
-**Trailing visuals** are commonly used to show auxiliary information about the item. For example, a count of unread notifications on the page.
+**Trailing visuals** are commonly used to show auxiliary information about the item. For example, a count of unread notifications on the page. A trailing visual can be an icon, a label, a counter, text or a keybinding hint.
 
 Nav list items may have both a leading and a trailing visual.
 
@@ -70,9 +66,11 @@ Nav list items may have both a leading and a trailing visual.
 
 <a href="https://user-images.githubusercontent.com/2313998/226925613-71c86520-394d-46b7-a29d-090268d4e0cb.png">Image on GitHub</a>
 
-You can semantically group your nav list into multiple lists using groups. You can choose whether or not to show a label for each group.
+You can semantically group your nav list into multiple lists using groups. Each group must have a heading, which labels the group.
 
-If you want to visually group your nav list into sections but don't want the semantics of nested `<ul>`s, you may use dividers to visually break your list into sections.
+If you want to visually group your nav list into sections but don't want the semantics of nested `<ul>`s, you may use dividers to visually break your list into sections. A divider is added automatically between two groups, and between a group and items outside a group.
+
+A group can end with a "show more" item that loads more items into the group from a URL, one page at a time.
 
 Grouping should be used to make long or complex nav lists easier to comprehend.
 
@@ -80,11 +78,11 @@ Grouping should be used to make long or complex nav lists easier to comprehend.
 
 <a href="https://user-images.githubusercontent.com/2313998/226925617-c5a27545-905f-491e-9059-6389264ab77d.png">Image on GitHub</a>
 
-Sub-items may be collapsed or expanded under a top-level nav list item.
+Sub-items may be collapsed or expanded under a top-level nav list item. They are collapsed by default, and expanded automatically when one of them is the current item.
 
 The top-level nav list item cannot be a link; it only behaves as a toggle that expands and collapses the sub-items.
 
-Sub-items may be used to render nested navigation structures. Up to 4 levels of nesting are supported. If you need to handle a more deeply-nested navigation structure, reconsider the design of your navigation or the information hierarchy.
+Sub-items may be used to render nested navigation structures. Items can have one level of sub-items; sub-items can't have sub-items of their own. If you need to handle a more deeply-nested navigation structure, reconsider the design of your navigation or the information hierarchy.
 
 Do not replace your NavList with a [tree view](https://primer.style/product/components/tree-view/) to support a deeply nested navigation structure. A tree view is never an accessible replacement for navigation, as it serves a different purpose and is not recognized as navigation by assistive technologies.
 

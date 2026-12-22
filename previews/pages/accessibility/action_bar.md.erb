@@ -11,9 +11,11 @@ data:
 
 ### Role
 
-An action bar has an ARIA role of [`toolbar`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role) by default. The `toolbar` role only has a single tab stop. Focus is moved within the action bar using the left and right arrow keys, the "Home" key, and the "End" key.
+An action bar always has an ARIA role of [`toolbar`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role). The `toolbar` role only has a single tab stop. Focus is moved within the action bar using the left and right arrow keys, the "Home" key, and the "End" key.
 
-### Keyboard navigation for action bars with a role of `toolbar`
+This keyboard navigation is only set up when the overflow menu is rendered, that is when the action bar has more than three items (buttons and dividers) and `overflow_menu:` is `true`. Otherwise each button has its own tab stop.
+
+### Keyboard navigation
 
 | Key                | description                                                                                                                                                                                                                                                                                                                                            |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -24,18 +26,12 @@ An action bar has an ARIA role of [`toolbar`](https://developer.mozilla.org/en-U
 | `End`              | Moves focus to the **last** button.                                                                                                                                                                                                                                                                                                                    |
 | `Enter` or `Space` | Triggers the button **action**.                                                                                                                                                                                                                                                                                                                        |
 
-The `toolbar` role should be overridden if you're using an action bar in a context where the behavior of left arrow, right arrow, "Home", and "End" keys conflict with their behavior in a `toolbar`. For example, as list item actions within a list where focus may be moved between items using arrow, "Home", and "End" keys.
-
-In cases where we don't use the `toolbar` role, no role is applied and each buttons has one tab stop (their default keyboard navigation behavior).
-
 ### Touch targets
 
-When the user is on a device with coarse pointer (such as a touch screen), the button target needs to be enlarged so users can easily tap the correct target button.
+When the user is on a device with coarse pointer (such as a touch screen), the button target is enlarged so users can easily tap the correct target button.
 
-Ensure action bar buttons have a large enough touch target size (44px by 44px). The buttons should respond to
-hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control. To avoid
-overlapping of touch targets, additional space between each button is needed (for example a 12px gap for medium
-sized buttons).
+Action bar buttons have a touch target size of 48px by 48px. The buttons respond to
+hovers, clicks, and taps anywhere in the touch target area, even if it isn't directly on the control.
 
   <a href="https://user-images.githubusercontent.com/378023/193507314-1f1cc55d-ca4e-4832-a6de-785546e079ca.png">Image on GitHub</a>
 

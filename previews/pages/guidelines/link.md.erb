@@ -7,7 +7,7 @@ data:
 
 Links are used to apply styles to hyperlink text.
 
-**Rails:** `Primer::Beta::Link`
+**Class:** `Primer::Beta::Link`
 
 <%= embed Primer::Beta::LinkPreview, :playground, panels: %i[source params] %>
 
@@ -23,7 +23,7 @@ Links should be concise and not exceed more than a few words.
 
 ## Anatomy
 
-The link component can be displayed in default, muted, or blue colors. Links can be underlined, may include a leading visual or trailing visual, and can be either the default or small size.
+The link component can be displayed in blue (`scheme: :default`, the default), default text (`scheme: :primary`) or muted (`scheme: :secondary` or `muted: true`) colors; default and muted links turn blue on hover. Links are underlined on hover and focus, and `underline: true` underlines them all the time. Links may include a leading visual or trailing visual icon, and use the font size of the surrounding text.
 
   <a href="https://user-images.githubusercontent.com/586552/225489084-4f4357b4-4c47-4a55-8770-76e03b8c500f.png">Image on GitHub</a>
   <a href="https://user-images.githubusercontent.com/586552/225489086-e604fbc8-e449-416e-bd26-cc80408c5d8d.png">Image on GitHub</a>

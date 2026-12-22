@@ -5,9 +5,9 @@ data:
     - Primer::Beta::Counter
 ---
 
-Counter label is a button with a numbered label accompanied by text.
+Counter label is a numbered label accompanied by text.
 
-**Rails:** `Primer::Beta::Counter`
+**Class:** `Primer::Beta::Counter`
 
 <%= embed Primer::Beta::CounterPreview, :playground, panels: %i[source params] %>
 
@@ -18,6 +18,18 @@ Counter label is a button with a numbered label accompanied by text.
 ## Usage
 
 Use counter label to add a count to navigational elements and buttons.
+
+## Options
+
+### Scheme
+
+- **Default:** a muted background with default text.
+- **Primary:** a dark, high-emphasis background.
+- **Secondary:** a muted background with muted text.
+
+### Count
+
+Counts above the limit (5,000 by default) are shown as the limit followed by a plus sign, for example "5,000+". Large counts can be rounded, for example "1.2k". A counter with a count of zero can be hidden. A counter can also show text instead of a count, such as "∞".
 
 ---
 

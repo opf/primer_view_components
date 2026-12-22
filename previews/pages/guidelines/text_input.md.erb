@@ -7,7 +7,7 @@ data:
 
 Text input is used to set a value that is a single line of text.
 
-**Rails:** `Primer::Alpha::TextField`
+**Class:** `Primer::Alpha::TextField`
 
 <%= embed Primer::Alpha::TextFieldPreview, :playground, panels: %i[source params] %>
 
@@ -17,7 +17,7 @@ Text input is used to set a value that is a single line of text.
 
 ## Usage
 
-Use a text input to allow users to input short free-form text. It may also be used as a number input when `type="number"` is passed to the component.
+Use a text input to allow users to input short free-form text. It may also be used as a number input when `type: :number` is passed to the component.
 
 ### States
 
@@ -27,11 +27,11 @@ Use a text input to allow users to input short free-form text. It may also be us
 
 **Disabled:** The input cannot accept input or become focused.
 
-**Loading:** Some process has been initiated by the input but has not finished.
+**Loading:** Some process has been initiated by the input but has not finished. The loading indicator replaces the leading visual.
 
 **Invalid:** The value failed validation.
 
-**Valid:** The value passed validation.
+**Valid:** The value passed validation. This state is only shown for text inputs with `auto_check_src`, when the server's success response contains a message.
 
 For more information about the "valid" and "invalid" states, see the [validation section](../patterns/forms#validation) of the form design pattern guidelines.
 
@@ -51,11 +51,11 @@ For more information about the "valid" and "invalid" states, see the [validation
 
 **Input (required):** Accepts user free-form text input
 
-**Leading visual:** An icon or short piece of text to reinforce the purpose of the input. Appears before the input's value.
+**Leading visual:** An icon to reinforce the purpose of the input. Appears before the input's value.
 
-**Trailing visual:** The same as a leading visual, but appears after the input's value.
+**Trailing visual:** An icon, a short piece of text, a label or a counter. Appears after the input's value.
 
-**Trailing action:** An action that affects the input. Most commonly used for a button that clears the input.
+**Trailing action:** A button that clears the input.
 
 **Caption:** Provides additional context about the field to help users fill in the correct data or explain how the data will be used. Caption text should be as short as possible. Caption text may be displayed at the same time as a validation message, or it may be hidden if it only provides redundant information.
 
@@ -67,7 +67,7 @@ For more information about the "valid" and "invalid" states, see the [validation
 
 <a href="https://user-images.githubusercontent.com/2313998/224445197-4b71262c-e1cc-4495-88d5-e46c6474d3cc.png">Image on GitHub</a>
 
-A text input can be made smaller or larger depending on the context it's being used in.
+A text input can be made smaller or larger depending on the context it's being used in: `size:` can be `:small`, `:medium` (the default) or `:large`.
 
 You can make an input smaller if it is being used in a tight space with other small elements. You can make an input larger if it's in an open space or feels out of proportion with adjacent large elements.
 
@@ -75,23 +75,25 @@ You can make an input smaller if it is being used in a tight space with other sm
 
 <a href="https://user-images.githubusercontent.com/2313998/224445198-7217e528-ed15-4fe9-aba9-264c7bc62e1b.png">Image on GitHub</a>
 
-By default, a text input will be given a default width by the browser.
+By default, a text input fills the width of its parent element (`full_width: true`).
 
-However, you can render a text input to fill the width of its parent element, or set the width to whatever makes sense for your use-case. When setting a custom width, consider the length of the expected value.
+However, you can limit its width with `input_width:` (`:xsmall`, `:small`, `:medium`, `:large`, `:xlarge` or `:xxlarge`). When setting a custom width, consider the length of the expected value.
 
 ### Monospace
 
 <a href="https://user-images.githubusercontent.com/2313998/224445199-c8f27a2b-18e3-4ac7-9764-1d32b1fdc9c7.png">Image on GitHub</a>
 
-The value of the text input may be rendered in a monospace font. Use this variant for inputs related to code. For example, setting a personal access token in a configuration.
+The value of the text input may be rendered in a monospace font (`monospace: true`). Use this variant for inputs related to code. For example, setting a personal access token in a configuration.
+
+### Inset
+
+The text input may be rendered in a visually inset state (`inset: true`): it has a muted background color until it is focused.
 
 ### With a trailing action
 
 <a href="https://user-images.githubusercontent.com/2313998/224445201-7f81cf2c-992c-470b-b702-4b45d57c3234.png">Image on GitHub</a>
 
-A trailing action may be used to render a single action that affects the input. A trailing action is most commonly used for a button that clears the input.
-
-Ideally the trailing action button is an icon without a text label. It is also possible to render the button with a text label, but it should be avoided whenever possible.
+A trailing action is an icon button that clears the input (`show_clear_button: true`). Its accessible label defaults to "Clear" and can be changed with `clear_button_label:`.
 
 Avoid using a trailing action with a trailing visual.
 
@@ -101,7 +103,7 @@ Avoid using a trailing action with a trailing visual.
 
 Leading and trailing visuals are typically shown as an icon to reinforce the purpose of the input.
 
-Icons are preferred, but you may also use a short piece of text in the leading or trailing visual slots when appropriate. For example, text may be used to show a unit such as "minutes", "$", or "%"
+The leading visual (`leading_visual:`) is always an icon. The trailing visual (`trailing_visual:`) can be an icon, a short piece of text, a label or a counter. Icons are preferred, but text may be used to show a unit such as "minutes", "$", or "%".
 
 Avoid overwhelming the text input by using both a leading and trailing visual. If you're trying to provide more context about the input, consider using text in the input caption.
 
@@ -109,18 +111,16 @@ Avoid overwhelming the text input by using both a leading and trailing visual. I
 
 <a href="https://user-images.githubusercontent.com/2313998/224445204-0a43967d-fcd7-4cb6-92dd-51fcd25d95d7.png">Image on GitHub</a>
 
-When a text input is processing some action like performing a search, a loading indicator is shown. To avoid a layout shift, either the leading or trailing visual will be replaced with the loading indicator. The text input component has internal logic to decide which visual to replace, but it can be overridden and explicitly set to show at the start or end of the input.
+When a text input is processing some action like performing a search, a loading indicator can be shown. To avoid a layout shift, the loading indicator replaces the leading visual. Set `leading_spinner: true` (which requires a `leading_visual`), and show or hide the indicator with the `showLeadingSpinner()` and `hideLeadingSpinner()` JavaScript methods of the `primer-text-field` element.
 
-### With tokens
+### With a character limit
 
-See [text input with tokens](https://primer.style/product/components/text-input-with-tokens/)
+With `character_limit:`, a counter below the input shows how many characters are left. When the value is longer than the limit, the counter shows how many characters are over and the input is marked as invalid.
 
 ## Related links
 
 - [Forms](../patterns/forms)
 - [Autocomplete](autocomplete)
-- [Text input with tokens](https://primer.style/product/components/text-input-with-tokens/)
-11
 
 ---
 

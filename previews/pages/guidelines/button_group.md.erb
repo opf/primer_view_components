@@ -7,7 +7,7 @@ data:
 
 Button group renders a series of buttons.
 
-**Rails:** `Primer::Beta::ButtonGroup`
+**Class:** `Primer::Beta::ButtonGroup`
 
 <%= embed Primer::Beta::ButtonGroupPreview, :playground, panels: %i[source params] %>
 
@@ -19,7 +19,7 @@ Button group renders a series of buttons.
 
 Buttons can be grouped together as individual segments of related actions.
 
-Each segment in a button group is comprised from our default button component and can be visually represented with the same button types and states.
+Each segment in a button group is a [button](button), an [icon button](icon_button) (`with_button` with an `icon:`), a menu button (`with_menu_button`) or a [clipboard copy button](clipboard_copy_button) (`with_clipboard_copy_button`), and can be visually represented with the same button types and states.
 
 Grouping buttons with a button group is better than rendering buttons close together for the following uses:
 
@@ -35,19 +35,19 @@ Grouping buttons with a button group is better than rendering buttons close toge
 - Do not use a button group to indicate a selection. Use a [segmented control](segmented_control) instead.
 - Do not use a button group as a replacement for [tab navigation](tab_nav).
 - Avoid mixing buttons with text labels with icon-only buttons. However, it is acceptable to group a text-labeled button with an icon-only button with a [down-pointing triangle](https://primer.style/octicons/icon/triangle-down-16/) that opens a dropdown menu of actions related to the button.
-- Do not group an [invisible](button#invisible) button with buttons of another variant.
+- Do not group an [invisible](button#variants) button with buttons of another variant.
 
 ## Options
 
 ### Size
 
-Button groups only support medium (default) and small button sizes.
+Button groups support small, medium (default) and large button sizes. The `size:` argument of the button group sets the size of every button in it.
 
 <a href="https://user-images.githubusercontent.com/586552/226987738-cf95c038-8fa7-4393-bf2c-014082145556.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
 
 ### Split buttons with a dropdown
 
-A button group can be shown as a split button with an action on the left and dropdown button with an additional list of actions.
+A button group can be shown as a split button with an action on the left and dropdown button with an additional list of actions. Use `with_menu_button` for the dropdown button: it renders an [action menu](action_menu) whose trigger is an icon button with a down-pointing triangle.
 
 <a href="https://user-images.githubusercontent.com/586552/226987739-a7aeadc7-9bc3-40d1-ba34-beefe32525ff.png">Image on GitHub: An image showing a button group in medium and small sizes.</a>
 

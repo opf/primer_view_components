@@ -7,7 +7,7 @@ data:
 
 Tab nav contains a set of links that let users navigate between different views in the same context.
 
-**Rails:** `Primer::Alpha::TabNav`
+**Class:** `Primer::Alpha::TabNav`
 
 <%= embed Primer::Alpha::TabNavPreview, :playground, panels: %i[source params] %>
 
@@ -47,15 +47,15 @@ A tab nav is always a set of links, and each tab should have a unique URL. If yo
 
 Content or an action may be shown after the tabs as long as it's something that's relevant to the content in all of the tab panels. For example, a diff is shown after the tabs on a pull request.
 
-However, the related content's element(s) should be a sibling of the element that wraps the tabs, not a child.
+However, the related content's element(s) should be a sibling of the element that wraps the tabs, not a child. The `extra` slot renders it that way: after the tabs with `align: :right`, or before them with the default `align: :left`.
 
 ### Tabs with counts
 
-A [counter label](counter_label) may be used to show a count after the text label if the tab contains enumerable content that would be helpful for users to know without activating the tab.
+A [counter label](counter_label) (the tab's `counter` slot) may be used to show a count after the text label if the tab contains enumerable content that would be helpful for users to know without activating the tab.
 
 ### Tabs with icons
 
-An icon may be shown before the tab's text label to help users understand the purpose of the tab. For example, the number of files changed on a pull request's "Files changed" tab.
+An icon (the tab's `icon` slot) may be shown before the tab's text label to help users understand the purpose of the tab. For example, the number of files changed on a pull request's "Files changed" tab.
 
 ## Related links
 

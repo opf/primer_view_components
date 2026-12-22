@@ -13,21 +13,9 @@ data:
 
 If an action list is being used to display a filtered list of options, a screen reader should announce when filtering is completed.
 
-### Tooltips and dialogs on inactive items
-
-If an action list item is inactive, it will no longer be an `<a>` or `<button>`, so it will not be focusable.
-
-Having a tooltip on the leading visual is the only way to distinguish between the inactive items, and for keyboard-only screen reader users, it's the only way to see these are inactive.
-
-The tooltip and optional dialog should be triggered by a button element that wraps the leading visual.
-
-<a href="https://github.com/primer/design/assets/2313998/181c60b1-4dc3-484d-a9d1-eb4fb14e55c2">Image on GitHub: An action list with the first item in an inactive state. There is an annotation with HTML markup showing an SVG element wrapped in a button element.</a>
-
 ### Inline descriptions
 
-All `ActionList.Description` are rendered inline (next to the label) by default. For the cases where the description is too long to fit within one line, the content will wrap to a new line. In some cases, it may be desired to have the description be truncated with an ellipsis. This can be achieved by setting the `truncate` prop on the `ActionList.Description` component. Please note that truncating an inline description is only acceptable if the full, non-truncated text can be seen in a subsequent page or screen. It is at the consumer's discretion to use this feature accessibily.
-
-Please note the `truncate` option is currently implemented in Primer React only, and is not available in Primer View Components, where the `InlineDescription` will wrap by default.
+An item's description (`with_description`) is rendered on its own line below the label by default. Pass `description_scheme: :inline` to the item to render the description inline (next to the label). For the cases where the description is too long to fit within one line, the content will wrap to a new line; descriptions can't be truncated.
 
 ---
 

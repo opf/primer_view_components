@@ -8,7 +8,7 @@ data:
 
 Tooltips add additional context to interactive UI elements and appear on mouse hover or keyboard focus.
 
-**Rails:** `Primer::Alpha::Tooltip`, `Primer::Tooltip`
+**Classes:** `Primer::Alpha::Tooltip`, `Primer::Tooltip`
 
 <%= embed Primer::Alpha::TooltipPreview, :playground, panels: %i[source params] %>
 
@@ -16,11 +16,9 @@ Tooltips add additional context to interactive UI elements and appear on mouse h
 
 > **⚠️ Usage Warning ⚠️**
 >
->
->
->     Tooltips as a UI pattern should be the last resort for conveying information as they are hidden by default and often
->     with zero or little visual indicator of its existence. See
->     <a href="#alternatives-to-tooltips">tooltip alternatives</a> before using this component.
+> Tooltips as a UI pattern should be the last resort for conveying information as they are hidden by default and often
+> with zero or little visual indicator of its existence. See
+> <a href="#alternatives-to-tooltips">tooltip alternatives</a> before using this component.
 
 ## Usage
 
@@ -40,30 +38,33 @@ Tooltips add additional context to interactive UI elements and appear on mouse h
 
   <a href="https://github.com/primer/design/assets/18661030/b06d4fc2-d4e6-482d-a9b9-05eb866ce3e1">Image on GitHub: icon button with tooltip as a label</a>
 
-Icon buttons have a visually hidden label utilizing `aria-label`. To instead display that label in a tooltip, the
-`label` option should be used. The `label` serves as the accessible name for the control utilitizing
-`aria-labelledby` under the hood.
+To display the label of a control without visible text in a tooltip, use `type: :label`. The tooltip serves as the
+accessible name for the control utilitizing `aria-labelledby` under the hood. `Primer::Beta::IconButton` does this by
+default: it renders its `aria-label` as a label tooltip, unless `show_tooltip: false` is set.
 
 ### Description
 
-The `description` is intended to supplement the control's text label by utilitizing `aria-describedby` under the hood, and will be announced to a screen reader in addition to the label. Keep the description short and concise.
+A tooltip with `type: :description` is intended to supplement the control's text label by utilitizing `aria-describedby` under the hood, and will be announced to a screen reader in addition to the label. Keep the description short and concise.
 
 #### Icon button with visually hidden label
 
   <a href="https://github.com/primer/design/assets/18661030/2d0cd085-2454-406e-8c99-bc8bd3dd20db">Image on GitHub: Icon button with tooltip as a description</a>
 
 Icon buttons have a visually hidden label utilizing `aria-label`. To provide context in addition to the visually
-hidden label, use the `description` option.
+hidden label, also give the icon button an `aria-description`: the button keeps its `aria-label` as its accessible name,
+and the tooltip shows the description.
 
 #### Button with visible label
 
   <a href="https://github.com/primer/design/assets/18661030/a85cc241-c194-498d-b6ad-8e973fd18aca">Image on GitHub: Button labeled Notifications with tooltip as a description</a>
 
-For buttons that have a visible label, the `description` option can also be used to provide additional context.
+For buttons that have a visible label, a description tooltip can also be used to provide additional context. The `tooltip` slot of `Primer::Beta::Button` always uses `type: :description`, and the `tooltip` slot of `Primer::Beta::Link` uses it by default.
 
 ### Position
 
-By default, the Tooltip component will position itself below the interactive control in a centered alignment. The position is dependant on the space available within the viewport, and it will never break outside of it. It may appear to the top, bottom, left, or right of the interactive control.
+By default, the Tooltip component will position itself below the interactive control in a centered alignment (`direction: :s`). Use `direction:` to place it at `:n`, `:ne`, `:e`, `:se`, `:s`, `:sw`, `:w` or `:nw` instead. The position is dependant on the space available within the viewport, and it will never break outside of it. It may appear to the top, bottom, left, or right of the interactive control.
+
+The deprecated `Primer::Tooltip` appears above the control by default (`direction: :n`) and doesn't reposition itself to stay inside the viewport.
 
 <a href="https://github.com/primer/design/assets/18661030/c620d282-1efd-4556-9d9c-770c37359fc9">Image on GitHub: tooltips rendered in all possible positions surrounding a control</a>
 
@@ -71,7 +72,7 @@ By default, the Tooltip component will position itself below the interactive con
 
 Before adding a tooltip, please consider: Is this information essential and necessary? Can the UI be made clearer? Can the information be shown on the page by default? See Tooltip alternatives for more accessible alternatives.
 
-We use aria-label for tooltip contents. However, aria-label replaces the text content of an element in screen readers, so only use Tooltip on elements with no existing text content.
+A tooltip becomes the accessible name of its control (`type: :label`, through `aria-labelledby`) or its accessible description (`type: :description`, through `aria-describedby`). A label replaces the text content of an element in screen readers, so only use `type: :label` on elements with no existing text content. The deprecated `Primer::Tooltip` always uses `aria-label`, so only use it on elements with no existing text content.
 
 A tooltip may only be used on an element that is interactive such as a button or a link. Even if an element is focusable, a tooltip may only be used if the element does something when it's clicked.
 
@@ -107,7 +108,7 @@ If you are unsure which alternative is more suited to your scenario and need hel
 
 - [Your tooltips are bogus](https://heydonworks.com/article/your-tooltips-are-bogus/)
 - [erb lint rule: NoAriaLabelMisuse](https://github.com/github/erblint-github/blob/main/docs/rules/accessibility/no-aria-label-misuse.md)
-- [Rails tooltip linter](https://github.com/opf/primer_view_components/blob/main/lib/primer/view_components/linters/tooltipped_migration.rb)
+- [Tooltip migration linter](https://github.com/opf/primer_view_components/blob/main/lib/primer/view_components/linters/tooltipped_migration.rb)
 
 ---
 

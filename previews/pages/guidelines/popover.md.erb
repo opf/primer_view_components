@@ -7,7 +7,7 @@ data:
 
 Popover is used to bring attention to specific user interface elements.
 
-**Rails:** `Primer::Beta::Popover`
+**Class:** `Primer::Beta::Popover`
 
 <%= embed Primer::Beta::PopoverPreview, :playground, panels: %i[source params] %>
 
@@ -17,9 +17,9 @@ Popover is used to bring attention to specific user interface elements.
 
 The popover component is used to deliver context-specific information and functionality. It’s a small dialog to bring attention to specific user interface elements. It can provide additional information, options, or actions related to a specific element or task. Popovers can be helpful for flows that require light onboarding or instruction.
 
-Popovers may contain text, links, and buttons.
+Popovers may contain text, links, and buttons. Their content goes in the `body` slot, with an optional `heading` slot (an `h4` by default). Pass `large: true` to the `body` slot for a wider popover.
 
-Popover supports various caret positions, which you can specify, though the default is top. Note that the top-left, bottom-left, top-right, and bottom-right values modify the horizontal alignment of the popover.
+Popover supports various caret positions, which you can specify with `caret:` on the `body` slot, though the default is `:top`. The other values are `:top_left`, `:top_right`, `:bottom`, `:bottom_left`, `:bottom_right`, `:left`, `:left_top`, `:left_bottom`, `:right`, `:right_top` and `:right_bottom`. Note that the `:top_left`, `:bottom_left`, `:top_right`, and `:bottom_right` values modify the horizontal alignment of the popover.
 
 <a href="https://user-images.githubusercontent.com/586552/227022626-625dad35-47d5-46ac-ba64-3c1285a37410.png">Image on GitHub: A popover component example</a>
 

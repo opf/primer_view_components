@@ -14,7 +14,7 @@ This component is intended to show a truncated version of its content, with the 
 
 ### Built-in accessibility features
 
-The component uses CSS to truncate text to a fixed size, with a `title` attribute – containing the full content of the component – that triggers a native browser tooltip when the component is hovered with the mouse. This means that currently, the component is not accessible to keyboard users, as there is no browser-native mechanism to show `title` tooltips when navigating with a keyboard.
+The component uses CSS to truncate text with an ellipsis: each item is truncated to the available width, or to the width set with `max_width:` (in pixels). When there are several items, `priority: true` gives an item more of the available space. The component doesn't add a `title` attribute or a tooltip. An item rendered with `expandable: true` shows its full content when it is hovered, or when it has focus; items can't receive focus by default, so this doesn't work for keyboard users unless the item is made focusable.
 
 As the truncation is done purely via CSS, screen reader users will be able to read the entire content of the component.
 

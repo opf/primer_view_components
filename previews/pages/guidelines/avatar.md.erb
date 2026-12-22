@@ -7,7 +7,7 @@ data:
 
 Avatar is an image that represents a user or organization.
 
-**Rails:** `Primer::Beta::Avatar`
+**Class:** `Primer::Beta::Avatar`
 
 <%= embed Primer::Beta::AvatarPreview, :playground, panels: %i[source params] %>
 
@@ -23,8 +23,8 @@ Use avatars to represent users, organizations, bots, or teams. On GitHub, avatar
 
 ### Size
 
-Avatars start at 16px and increment by base-4 until 32px. At 32px, the scale switches to base-8 up to 48px.
-64px is the largest size in this scale.
+Avatars start at 16px and increment by base-4 until 24px. From 24px, the scale switches to base-8 up to 48px, followed by 64px and 80px.
+80px is the largest size in this scale, and 20px is the default.
 
 <a href="https://user-images.githubusercontent.com/586552/207139770-429f7327-c3e5-4e38-aa58-185a03d82304.png">Image on GitHub: An image showing avatars ranging in size from smallest to largest.</a>
 
@@ -32,14 +32,16 @@ Avatars start at 16px and increment by base-4 until 32px. At 32px, the scale swi
 
 Avatars appear as two different shapes, each with their own functional purpose.
 
-- **Circle avatars** represent individual people.
+- **Circle avatars** (the default) represent individual people.
 - **Square avatars** represent non-human entities, such as bots, teams, or organizations
+
+### Link
+
+An avatar can link to a URL, for example to the profile of the user or organization it represents. A linked avatar can also show a tooltip on hover.
 
 ## Related components
 
-- [Avatar pair](https://primer.style/product/components/avatar/)
 - [Avatar stack](avatar_stack)
-- [Skeleton avatar](https://primer.style/product/components/skeleton-avatar/)
 
 ---
 

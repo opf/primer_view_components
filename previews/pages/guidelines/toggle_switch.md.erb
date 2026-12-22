@@ -7,7 +7,7 @@ data:
 
 Toggle switch is used to immediately toggle a setting on or off.
 
-**Rails:** `Primer::Alpha::ToggleSwitch`
+**Class:** `Primer::Alpha::ToggleSwitch`
 
 <%= embed Primer::Alpha::ToggleSwitchPreview, :playground, panels: %i[source params] %>
 
@@ -19,17 +19,21 @@ Toggle switch is used to immediately toggle a setting on or off.
 
 - **Track**: The clickable area where the toggle switch moves back and forth
 - **Knob**: Changes color and position depending on whether the switch is on or off
-- **Status**: A text label showing whether the switch is on or off
+- **Status**: A text label showing whether the switch is on or off ("On" and "Off" by default; set `on_label:` and `off_label:` to change them)
 
 ## Options
 
 ### Label and description
 
-      Every toggle switch should have a label that says what is being turned on or off. Optionally, you may include a
-      description about the setting that is being turned on or off.
+Every toggle switch should have a label that says what is being turned on or off. Optionally, you may include a
+description about the setting that is being turned on or off.
 
-      Labels should be succinct, and can describe an object or an action (for example: "Discussions" or "Automatically
-      watch repositories"). Don't use phrases that describe the switch's state in your label.
+The component itself only renders the switch, so give it an accessible name with `aria-label` or `aria-labelledby`.
+A [toggle switch form](../forms/toggle_switch_forms) (`Primer::Forms::ToggleSwitchForm`) renders the switch with a
+label and a caption.
+
+Labels should be succinct, and can describe an object or an action (for example: "Discussions" or "Automatically
+watch repositories"). Don't use phrases that describe the switch's state in your label.
 
   <a href="https://user-images.githubusercontent.com/2313998/226448731-96a9bc7d-6c4f-4f30-8e32-ff73d0a76474.png">Image on GitHub</a>
 
@@ -37,25 +41,26 @@ Toggle switch is used to immediately toggle a setting on or off.
 
 ### Layout
 
-      By default, lay out a toggle switch horizontally justified with its label and optional description.
+By default, lay out a toggle switch horizontally justified with its label and optional description.
 
-      You may use a vertical layout when a toggle switch is layed out inline with other content, or if a horizontal
-      layout would put the switch too far from its label. If the vertical layout is left-aligned, the "on"/"off" text
-      may be moved to the right of the switch.
+You may use a vertical layout when a toggle switch is layed out inline with other content, or if a horizontal
+layout would put the switch too far from its label. If the vertical layout is left-aligned, the "on"/"off" text
+may be moved to the right of the switch with `status_label_position: :end`.
 
 <a href="https://user-images.githubusercontent.com/2313998/226448731-96a9bc7d-6c4f-4f30-8e32-ff73d0a76474.png">Image on GitHub</a>
 <a href="https://user-images.githubusercontent.com/2313998/226448741-72a264f6-3269-4d09-8afe-75042a189a54.png">Image on GitHub</a>
 
 ### Size
 
-A small variant is provided to maintain visual hierarchy, or for dense areas where the default size will not fit.
+A small variant (`size: :small`) is provided to maintain visual hierarchy, or for dense areas where the default size will not fit.
 
   <a href="https://user-images.githubusercontent.com/2313998/226448738-1dff6c1c-eac3-4a0a-850e-02d579272a11.png">Image on GitHub</a>
 
 ### Loading
 
-When a toggle switch is waiting for something to load before toggling, a loading indicator should be displayed. The
-switch should not prematurely toggle from "on" to "off". Wait until loading is complete before showing a change.
+When `src:` is set, the toggle switch sends a POST request to that URL each time it is toggled. It toggles
+immediately, so that screen readers announce the change, and shows a loading indicator while the request is pending.
+If the request fails, the switch toggles back and shows an error icon.
 
   <a href="https://user-images.githubusercontent.com/2313998/226448735-1e9f8d24-a084-4cee-ae59-fbabce944d7a.png">Image on GitHub</a>
 

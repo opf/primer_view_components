@@ -7,7 +7,7 @@ data:
 
 Dialog is a floating surface used to display transient content such as confirmation actions, selection options, and more.
 
-**Rails:** `Primer::Alpha::Dialog`
+**Class:** `Primer::Alpha::Dialog`
 
 <%= embed Primer::Alpha::DialogPreview, :playground, panels: %i[source params] %>
 
@@ -23,11 +23,11 @@ Dialogs can streamline the interface by allowing extra content to be disclosed a
 
 ### Header region
 
-The **header** region provides context for the Dialog. By default, the region supports a title, description, and a close button. Titles and descriptions may wrap to multiple lines if necessary.
+The **header** region provides context for the Dialog. By default, the region supports a title (`title:`), description (`subtitle:`, or the header's `subtitle` slot), and a close button. Titles and descriptions may wrap to multiple lines if necessary.
 
-The title is required for all Dialogs, but may be visually hidden for custom scenarios such as a command palette. The close button is required and may **not** be visually hidden. The title has a default size along with a larger option for confirmation dialogs.
+The title is required for all Dialogs, but may be visually hidden (`visually_hide_title: true`) for custom scenarios such as a command palette. The close button is required and may **not** be visually hidden. The title has a default size along with a larger option for confirmation dialogs (`variant: :large` on the header).
 
-The header region provides a slot for custom content in place of the default title/description, though a title is still required and may be visually hidden. Secondary action icon buttons may be placed next to the close button.
+The header region accepts custom content in place of the default title/description, though a title is still required; it is then visually hidden.
 
 <a href="https://user-images.githubusercontent.com/293280/175849372-a9d33d3b-96f3-497e-bad6-70df4d91072a.png">Image on GitHub</a>
 
@@ -37,17 +37,13 @@ The header region provides a slot for custom content in place of the default tit
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Header with large title variant.</p>
 
-<a href="https://user-images.githubusercontent.com/18661030/185478040-be5a3552-9ed1-40ef-a713-3d6ac8f6b697.png">Image on GitHub</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Header with custom variant and a secondary action button.</p>
-
 <a href="https://user-images.githubusercontent.com/18661030/185990665-5cf39b59-420a-41bf-8d65-d431134d2738.png">Image on GitHub</a>
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Command palette with a visually hidden title.</p>
 
 ### Subheader region
 
-The subheader region is an optional space for interactive controls. Use it to display a search field, a filter menu, or a local navigation component.
+The subheader region is an optional space for interactive controls (the header's `filter` slot). Use it to display a search field, a filter menu, or a local navigation component.
 
 <a href="https://user-images.githubusercontent.com/293280/175849377-ef70f4e7-2978-415c-9da1-a2ba2f33bdc3.png">Image on GitHub</a>
 
@@ -101,7 +97,7 @@ The edges of dialog are free of text and heavy visuals to visually distinguish t
 
 ## Size
 
-Dialog offers a range of sizes from `small` to `xlarge`, with the default size set to `medium`.
+Dialog offers a range of sizes, set with `size:`: `:small`, `:medium`, `:medium_portrait`, `:large` and `:xlarge`, with the default size set to `:medium`. The `:auto` size fits the dialog to its content, up to the size of the viewport.
 
 Each size defines a width and a maximum height. By default the dialog height will adjust to the body content. If the maximum height is reached, the body contents will scroll.
 
@@ -113,11 +109,11 @@ Small viewports force dialogs to remain small. All dialogs need to work on viewp
 
 <a href="https://user-images.githubusercontent.com/18661030/187552557-452e7253-9fdc-4f58-8ad7-9cd016d7786e.png">Image on GitHub</a>
 
-<p style="color:#59636e;font-size:14px;margin-top:4px">Small dialogs have a width of 320px, and a max height of 256px.</p>
+<p style="color:#59636e;font-size:14px;margin-top:4px">Small dialogs have a width of 320px, and a max height of 432px.</p>
 
 ### Medium (default)
 
-Medium is the default size for Dialog and should be used for most tasks such as completing a form or selecting an option from a list. The medium portrait size is suitable for longer lists of items that require more vertical space for the body.
+Medium is the default size for Dialog and should be used for most tasks such as completing a form or selecting an option from a list. The medium portrait size (`:medium_portrait`) is suitable for longer lists of items that require more vertical space for the body.
 
 <a href="https://user-images.githubusercontent.com/18661030/187552600-06dcbd81-90b5-45aa-81ce-89f8d9763508.png">Image on GitHub</a>
 
@@ -181,7 +177,7 @@ Dialogs must adjust their designs to fit in smaller viewports. Make sure the ove
 
 ### Centered
 
-By default, dialog appears centered in the viewport, with a visible backdrop that dims the rest of the window for focus. Centered dialogs are surrounded by a safe area of `16px` between the frame and the viewport for all sizes.
+By default (`position: :center`), dialog appears centered in the viewport, with a visible backdrop that dims the rest of the window for focus. Centered dialogs are surrounded by a safe area of `16px` between the frame and the viewport for all sizes.
 
 <a href="https://user-images.githubusercontent.com/18661030/185224429-9f0af3ee-3e11-4f94-a5f6-746ed8a5c300.png">Image on GitHub</a>
 
@@ -189,7 +185,7 @@ By default, dialog appears centered in the viewport, with a visible backdrop tha
 
 ### Side sheets
 
-Side sheets slide from the right or left edges of the viewport and are always fixed to both the top and bottom of the viewport. **Left side sheets are reserved for global navigation drawers. Right side sheets are used for global actions, but can also be considered for quick previews in full-width pages.**
+Side sheets (`position: :right` or `:left`) slide from the right or left edges of the viewport and are always fixed to both the top and bottom of the viewport. **Left side sheets are reserved for global navigation drawers. Right side sheets are used for global actions, but can also be considered for quick previews in full-width pages.**
 
 Side sheets take the entire height of the viewport, and should be used sparingly. Don't use side sheets to present create/edit forms, or flows that may contain a lot of information. For that, use a page instead.
 
@@ -217,7 +213,7 @@ This consideration is essential for maximizing productivity.
 
 ### Bottom sheets
 
-A bottom sheet is a variant supported on narrow viewports made to facilitate reachability. dialogs that appear centered in large screens may adapt to appear as a bottom sheet on small screens.
+A bottom sheet is a variant supported on narrow viewports made to facilitate reachability. dialogs that appear centered in large screens may adapt to appear as a bottom sheet on small screens (`position_narrow: :bottom`). By default (`position_narrow: :inherit`), a dialog keeps its regular placement on narrow viewports; it can also become a side sheet with `position_narrow: :left` or `:right`.
 
 A bottom sheet always dims the rest of the screen for focus and takes up the full width of the viewport. Tapping on the backdrop dismisses the dialog.
 
@@ -227,15 +223,9 @@ Use a bottom to indicate that the user is still in the context of the main page,
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">Bottom sheet in portrait mode.</p>
 
-In landscape mode, a bottom sheet has a maximum width of `480px`, and is centered horizontally.
-
-<a href="https://user-images.githubusercontent.com/18661030/185214089-a1bb1a70-914b-4a8f-b395-9c279a88a1fe.png">Image on GitHub: overlay-sheet-landscape</a>
-
-<p style="color:#59636e;font-size:14px;margin-top:4px">Bottom sheet in landscape mode.</p>
-
 ### Full-screen
 
-Full-screen dialogs may be used to present content that needs all the available space on narrow viewports, or to act as a new page without navigating away from the main page. Dialogs that have one or more input fields should always use the full-screen variant.
+Full-screen dialogs (`position_narrow: :fullscreen`) may be used to present content that needs all the available space on narrow viewports, or to act as a new page without navigating away from the main page. Dialogs that have one or more input fields should always use the full-screen variant.
 
 <a href="https://user-images.githubusercontent.com/18661030/185214079-d30342c1-6061-4a31-ab65-c0cef0f00278.png">Image on GitHub</a>
 

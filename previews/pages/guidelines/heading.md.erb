@@ -7,7 +7,7 @@ data:
 
 Heading defines the hierarchical structure and importance of the content they contain.
 
-**Rails:** `Primer::Beta::Heading`
+**Class:** `Primer::Beta::Heading`
 
 <%= embed Primer::Beta::HeadingPreview, :playground, panels: %i[source params] %>
 
@@ -23,7 +23,7 @@ Headings are used to structure the content on the page, with each heading repres
 - Use heading as the title of a section or sub section.
 - Do not use heading for styling alone. For simply styling text, use text with relevant styling.
 
-The heading component will render an html h2 tag without any default styling.
+The heading component renders the html heading tag set by its required `tag:` argument, one of `:h1`, `:h2`, `:h3`, `:h4`, `:h5` or `:h6`, without any styling of its own. Use system arguments such as `font_size` and `font_weight` to change its appearance.
 
 ---
 

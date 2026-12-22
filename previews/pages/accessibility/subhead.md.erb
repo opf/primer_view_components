@@ -10,14 +10,14 @@ data:
 ## Accessibility
 
 ### Heading usage
-`Subhead` does not provide a heading by default. Since this component is intended to be used for the title and start of a given page section, it should include a heading (`<h1>-<h6>`) in most cases.
+`Subhead` does not provide a heading by default: the `heading` slot renders a `<div>`. Since this component is intended to be used for the title and start of a given page section, it should include a heading (`<h1>-<h6>`) in most cases. Set the `heading` slot's `tag:` to `:h1`, `:h2`, `:h3`, `:h4`, `:h5` or `:h6`.
 
-```xml
-<Subhead>
-  <Heading as="h2">
+```erb
+<%%= render(Primer::Beta::Subhead.new) do |component| %>
+  <%% component.with_heading(tag: :h2) do %>
     Heading title for Subhead
-  </Heading>
-</Subhead>
+  <%% end %>
+<%% end %>
 ```
 
 ---

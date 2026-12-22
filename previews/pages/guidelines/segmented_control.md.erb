@@ -7,7 +7,7 @@ data:
 
 Segmented control is used to pick one choice from a linear set of closely related choices, and immediately apply that selection.
 
-**Rails:** `Primer::Alpha::SegmentedControl`
+**Class:** `Primer::Alpha::SegmentedControl`
 
 <%= embed Primer::Alpha::SegmentedControlPreview, :playground, panels: %i[source params] %>
 
@@ -29,9 +29,6 @@ For more information about explicit and automatic save patterns, see the [saving
 
 ### To toggle content visibility
 
-> The current implementations of our segmented control do not support rendering segments as links (`<a>` tags).
->   Continue to avoid using segmented controls that change the URL until we have a solution for rendering segments as links.
-
 Segmented controls may also be used to change how content in a view is rendered. The following use cases are an acceptable use for a segmented control:
 
 - **Sort control**: Activating a segment affects the order of a list of items.
@@ -50,7 +47,7 @@ Segmented controls may also be used to change how content in a view is rendered.
 
 <p style="color:#59636e;font-size:14px;margin-top:4px">As a content formatting picker</p>
 
-If selecting a segment changes the URL, the segments should be rendered as `<a>` tags.
+If selecting a segment changes the URL, the segments should be rendered as `<a>` tags: pass `tag: :a` and `href:` to `with_item`, and set `selected: true` on the segment for the current page.
 
 See the [decision tree](../patterns/navigation#choosing-a-pattern-for-tabbed-navigation) for choosing a pattern for tabbed interfaces for more detailed guidance and alternative patterns.
 
@@ -58,7 +55,9 @@ See the [decision tree](../patterns/navigation#choosing-a-pattern-for-tabbed-nav
 
 ### Segments
 
-A segmented control should have 2–5 choices with text labels, or up to 6 icon-only segments. Too many choices can be difficult to parse and take up too much horizontal space. If there are more than 5 choices, use another choice selection pattern such as a group of radio inputs or a dropdown menu.
+A segmented control should have 2–5 choices with text labels, or up to 6 icon-only segments. Too many choices can be difficult to parse and take up too much horizontal space. If there are more than 5 choices, use another choice selection pattern such as a group of radio inputs or a dropdown menu. Outside production, the component raises an error if it has fewer than 2 segments, more than 5 segments with text labels, or more than 6 icon-only segments.
+
+Each segment is added with `with_item`, which takes a `label:`, an optional `icon:` and `selected:`, and can show a trailing label with `with_trailing_visual_label`. Segmented controls come in small and medium (default) sizes, set with `size:`.
 
 <div style="display:flex;gap:24px;flex-wrap:wrap;margin:16px 0"> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #1a7f37;padding-top:6px;font-weight:600;color:#1a7f37;margin-bottom:8px">Do</div> <a href="https://user-images.githubusercontent.com/2313998/182705421-fb58f024-323f-48b8-81ae-70db5fc0aed1.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Use a segmented control for picking from 5 (6 for icon-only segments) or fewer options.</p> </div> <div style="flex:1 1 280px;min-width:0"><div style="border-top:4px solid #cf222e;padding-top:6px;font-weight:600;color:#cf222e;margin-bottom:8px">Don’t</div> <a href="https://user-images.githubusercontent.com/2313998/182705422-2cb47d94-952c-4a7a-8f2f-627cc1ef3204.png">Image on GitHub</a> <p style="color:#59636e;font-size:14px;margin-top:4px">Don't use a segmented control for more than 5 options.</p> </div> </div>
 
@@ -94,16 +93,16 @@ Segmented control segment labels should be nouns or noun phrases that succinctly
 
 ### Contextual information
 
-    **Label**
+**Label**
 
-      Segmented controls must have a text label, even if the label is only accessible to screen readers. A visible label
-      is the most direct way to identify what the control is used for, but the location and surrounding elements of the
-      control often give enough context to visually hide the label.
+Segmented controls must have a text label, even if the label is only accessible to screen readers. Give the component an `aria-label`, or an `aria-labelledby` that points to a visible label; outside production, it raises an error without one. A visible label
+is the most direct way to identify what the control is used for, but the location and surrounding elements of the
+control often give enough context to visually hide the label.
 
-    **Caption**
+**Caption**
 
-      An optional caption may be used to provide additional context to help users make a selection or explain what
-      effect the selection will have. Caption text should be as short as possible.
+An optional caption may be used to provide additional context to help users make a selection or explain what
+effect the selection will have. Caption text should be as short as possible.
 
   <a href="https://user-images.githubusercontent.com/2313998/182711443-bf68d139-dfd9-477f-853e-de217a96f5d8.png">Image on GitHub</a>
 
@@ -139,7 +138,7 @@ A two-column layout can be used to:
 
 ### Fill available width
 
-A segmented control's width can stretch each button evenly to fill the width of the control's parent. This option is
+A segmented control's width can stretch each button evenly to fill the width of the control's parent (`full_width: true`). This option is
 intended to make the segmented control easier to adapt into different layouts.
 
   <a href="https://user-images.githubusercontent.com/2313998/182705451-8eb238e0-7a4e-4c6c-a9ed-291e35ce1bf1.png">Image on GitHub</a>
@@ -151,10 +150,12 @@ There are cases where a segmented control needs to be placed in a spot that is t
   <figcaption>
     **Convert to an action menu**
 
-      Swapping out the segmented control for an action menu is especially helpful when:
+Swapping out the segmented control for an action menu is especially helpful when:
 
-        <li>The icons cannot be understood without visible text labels</li>
-        <li>The control is still too wide when text labels are hidden</li>
+<ul>
+<li>The icons cannot be understood without visible text labels</li>
+<li>The control is still too wide when text labels are hidden</li>
+</ul>
 
   </figcaption>
   <a href="https://user-images.githubusercontent.com/2313998/182705449-0b054ec5-26e3-4bff-b5c0-313966badadf.png">Image on GitHub</a>
@@ -162,8 +163,8 @@ There are cases where a segmented control needs to be placed in a spot that is t
   <figcaption>
     **Only show icons**
 
-      If your segmented control uses icons that can be understood without a visible text label, then you can hide the
-      text labels and rely only on icons. The text from the hidden label will still be visible in a tooltip.
+If your segmented control uses icons that can be understood without a visible text label, then you can hide the
+text labels and rely only on icons with `hide_labels: true`. The text from the hidden label will still be visible in a tooltip.
 
   </figcaption>
   <a href="https://user-images.githubusercontent.com/2313998/182705450-6a68767c-f7e5-4e3d-972f-38d30267df71.png">Image on GitHub</a>
