@@ -5,6 +5,7 @@ require "system/test_case"
 module Beta
   class NavListTest < System::TestCase
     include Primer::WindowTestHelpers
+    include Primer::KeyboardTestHelpers
 
     def test_collapses_group
       visit_preview(:default)
@@ -99,7 +100,45 @@ module Beta
       assert_selector ".ActionList--subGroup"
     end
 
+    def test_keys_in_a_group_reach_the_page
+      visit_preview(:default)
+      record_page_keys
+
+      focus(find_button("Moderation options"))
+      keyboard.type("g")
+      focus(find_link("Interaction limits"))
+      keyboard.type("m")
+
+      assert_equal %w[g m], recorded_page_keys
+    end
+
+    def test_escape_collapses_the_group_without_reaching_the_page
+      visit_preview(:default)
+      record_page_keys
+
+      focus(find_link("Interaction limits"))
+      keyboard.type(:escape)
+
+      assert_selector "button[aria-expanded=false]", text: "Moderation options"
+      assert_empty recorded_page_keys
+    end
+
     private
+
+    def record_page_keys
+      page.execute_script(<<~JS)
+        window.pageKeys = []
+        document.addEventListener('keydown', (event) => window.pageKeys.push(event.key))
+      JS
+    end
+
+    def focus(element)
+      page.execute_script("arguments[0].focus()", element)
+    end
+
+    def recorded_page_keys
+      page.evaluate_script("window.pageKeys")
+    end
 
     def select_item_by_id(id)
       select_item_by(id: id)
